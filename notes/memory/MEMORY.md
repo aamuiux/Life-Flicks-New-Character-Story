@@ -24,3 +24,4 @@
 - [Babar Pach Minute (বাবার অদ্ভুত পাঁচ মিনিট) story](babar-pach-minute-story.md) — new মিতু story (script v2); v1 too fast, v2 (2:58, slower, new opening clock) 2026-12-25, pace approved, thumbnail + SEO delivered; script v1 was too short, pack in real-life jokes
 - [Push after every job](git-push-rule.md) — update HANDOFF.md, then `python scripts/save.py "…"`; everything goes to the user's public GitHub repo
 - [Slow and steady pace](slow-steady-pace.md) — every event lands before the next; slower voices, longer gaps, fewer side jokes, still under 3:00
+- [Mayer Kichu Na (মায়ের অদ্ভুত কিছু না) story](mayer-kichu-na-story.md) — fifth মিতু story; script v1 2026-12-25, awaiting verdict; মা's "কিসু" is a clue (broken tooth), not a typo

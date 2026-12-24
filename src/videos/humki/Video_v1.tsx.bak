@@ -1,0 +1,815 @@
+// "মায়ের অদ্ভুত হুমকি": lost things are afraid of Ma. মিতু records the threat and plays it over a wedding loudspeaker.
+// All timing comes from story/mayer_humki/build.py (timing.json).
+// Clues, never mentioned: the cat leaves when Ma hums; Baba guards the almirah at every threat.
+import React from "react";
+import { AbsoluteFill, Audio, Easing, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
+import { Char, CharProps, INK, Pose, POSES } from "../dorji/chars";
+import { Heart, Sparkle, Sunburst } from "../dorji/set";
+import { HIND } from "../dorji/font";
+import { FrontDoor, Impact, Kitchen, Lap } from "../babama/set";
+import { MituKit } from "../babama/chars";
+import { Cushion, MaKit, Sofa } from "../chokh/chars";
+import { Cup, LowTable, Room, WALL } from "../chokh/set";
+import { Crow } from "../idris/chars";
+import { Alna, Cat, ChorKit, GaanKhata, HalimGoat, HalimKit, HUMKI, HumkiPhone, LoneSandal, Mike, Nyakra, OldTV, RafiqKit, Remote, SaltPack, Scissors, Tiffin } from "./chars";
+import { Chest, DrawerTop, Flood, Garment, Hall, Hand, Leaf, Lost, MaShadow, Note, Note10, Outdoor, Pile, WeddingGate } from "./set";
+import timing from "./timing.json";
+
+const FPS = 60;
+export const HUMKI_FRAMES = timing.total;
+const DROP = 120;
+const END = timing.total / FPS;
+const M = timing.mark;
+const HITS = timing.hits;
+
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const ramp = (t: number, a: number, b: number, from = 0, to = 1) => interpolate(t, [a, b], [from, to], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+const lin = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], clamp);
+const pop = (t: number, at: number, damping = 11) => (t < at ? 0 : spring({ frame: (t - at) * FPS, fps: FPS, config: { damping, stiffness: 190, mass: 0.7 } }));
+const wave = (t: number, f: number, a: number) => Math.sin(t * f) * a;
+const hop = (t: number, f: number, a: number) => Math.abs(Math.sin(t * f)) * a;
+
+type Line = { k: string; who: string; a: number; b: number };
+const LN = timing.lines as Line[];
+const LK: Record<string, Line> = Object.fromEntries(LN.map((l) => [l.k, l]));
+const L = (k: string) => LK[k].a;
+const LE = (k: string) => LK[k].b;
+const envAt = (t: number) => timing.env[Math.floor(t * FPS)] ?? 0;
+const mouthOf = (t: number, who: string) => (LN.some((l) => l.who === who && t >= l.a && t < l.b) ? envAt(t) : 0);
+
+type Cam = { x: number; y: number; z: number };
+type Shot = { cam: Cam; world: React.ReactNode; over?: React.ReactNode };
+const camSeq = (t: number, keys: [number, Cam][], d = 0.5): Cam => {
+  let c = keys[0][1];
+  for (const [at, k] of keys.slice(1)) { const q = ramp(t, at, at + d); c = { x: c.x + (k.x - c.x) * q, y: c.y + (k.y - c.y) * q, z: c.z + (k.z - c.z) * q }; }
+  return c;
+};
+const MID: Cam = { x: 540, y: 960, z: 1 };
+const push = (t: number, a: number, b: number, k = 0.06): Cam => ({ ...MID, z: 1 + k * lin(t, a, b) });
+
+/* ---------- cast ---------- */
+type Who = keyof typeof HUMKI;
+const SEED: Record<Who, number> = { mitu: 1, baba: 2, ma: 3, halim: 4, chor: 5, rafiq: 6 };
+type AP = Omit<CharProps, "frame" | "mouth" | "look"> & { mute?: boolean; open?: number };
+/** muddy shoes: exactly what Ma sees first */
+const Muddy: React.FC = () => <g stroke={INK} strokeLinejoin="round">{[-34, 34].map((x) => <g key={x}><path d={`M${x - 30} -40 H${x + 22} L${x + 26} -22 Q${x + 48} -18 ${x + 44} 4 H${x - 32}Z`} fill="#6b4a2e" strokeWidth={7} /><path d={`M${x - 32} 4 H${x + 44} l8 10 H${x - 40}Z`} fill="#4a3220" strokeWidth={5} /><circle cx={x - 8} cy={-24} r={6} fill="#4a3220" stroke="none" /><circle cx={x + 18} cy={-12} r={5} fill="#4a3220" stroke="none" /></g>)}</g>;
+/** a character with its kit; talks by itself when its line is on (`mute` for the narrator's voice-over) */
+const A = (t: number, who: Who, { mute, open, front, shoes, ...p }: AP & { shoes?: boolean }) => {
+  const m = open ?? (mute ? 0 : mouthOf(t, who));
+  const kit = who === "mitu" ? <MituKit /> : who === "ma" ? <MaKit /> : who === "halim" ? <HalimKit /> : who === "chor" ? <><ChorKit />{shoes && <Muddy />}</> : who === "rafiq" ? <RafiqKit mouth={m} /> : null;
+  return <Char seed={SEED[who]} {...p} look={HUMKI[who]} frame={t * FPS} mouth={m} front={<>{kit}{front}</>} />;
+};
+const LAPS: Partial<Record<Who, { cloth: string; hem?: string; w: number; feet: string }>> = {
+  mitu: { cloth: "#ffd45e", w: 78, feet: "#ff8fb3" }, baba: { cloth: "#3b6fc9", w: 80, feet: HUMKI.baba.skin }, ma: { cloth: "#d23a78", hem: "#ffd34d", w: 92, feet: "#5b4334" },
+};
+const Sit = (t: number, who: Who, p: AP & { s: number }) => {
+  const id = `sit${who}${Math.round(p.x)}`;
+  return (
+    <g>
+      <clipPath id={id}><rect x={p.x - 700} y={p.y - 1300} width={1400} height={1300 - 108 * p.s} /></clipPath>
+      <g clipPath={`url(#${id})`}>{A(t, who, { ...p, y: p.y + 48 * p.s })}</g>
+      <Lap x={p.x} y={p.y} s={p.s} {...LAPS[who]!} />
+    </g>
+  );
+};
+
+const HIPS = POSES.hips;
+const FINGER: Pose = { l: [-66, -200], le: [-158, -232], r: [150, -410], re: [172, -290] };
+const Finger: React.FC = () => <g strokeLinecap="round"><path d="M150 -424 V-458" stroke={INK} strokeWidth={26} /><path d="M150 -424 V-458" stroke={HUMKI.ma.skin} strokeWidth={13} /></g>;
+const PHONE: Pose = { l: [-66, -200], le: [-158, -232], r: [150, -340], re: [165, -230] };
+const Phone: React.FC<{ on?: boolean }> = ({ on }) => <HumkiPhone at={[154, -402]} s={0.86} waves={on ? true : false} />;
+const TVUP: Pose = { l: [-116, -566], le: [-176, -420], r: [116, -566], re: [176, -420] };
+const GUARD: Pose = { l: [-172, -300], le: [-130, -310], r: [172, -300], re: [130, -310] };
+const Sweat = ({ t, x, y, n = 4, w = 200 }: { t: number; x: number; y: number; n?: number; w?: number }) => <g>{Array.from({ length: n }, (_, i) => { const q = (t * 1.3 + i / n) % 1; return <path key={i} transform={`translate(${x - w / 2 + (i * w) / (n - 1)} ${y + q * 90}) scale(1.35)`} d="M0 -20 Q17 5 0 14 Q-17 5 0 -20Z" fill="#7fd4ff" stroke={INK} strokeWidth={5} opacity={1 - q * 0.7} />; })}</g>;
+const Burst: React.FC<{ a: string; b: string; t: number; cy?: number }> = ({ a, b, t, cy = 1250 }) => <Sunburst a={a} b={b} frame={t * FPS} cy={cy} />;
+const Rings: React.FC<{ t: number; x: number; y: number; r?: number; c?: string; side?: number }> = ({ t, x, y, r = 300, c = "#fff", side = 0 }) => <g fill="none" stroke={c} strokeWidth={13} strokeLinecap="round">{[0, 1, 2].map((i) => { const q = (t * 1.5 + i / 3) % 1, R = 70 + q * r; return (side ? [side] : [-1, 1]).map((d) => <path key={`${i}${d}`} opacity={1 - q} d={`M${x + d * R * 0.75} ${y - R * 0.66} A${R} ${R} 0 0 ${d > 0 ? 1 : 0} ${x + d * R * 0.75} ${y + R * 0.66}`} />); })}</g>;
+const Notes: React.FC<{ t: number; x: number; y: number; n?: number; up?: number; w?: number; s?: number; c?: string }> = ({ t, x, y, n = 4, up = 380, w = 260, s = 1.4, c }) => <g>{Array.from({ length: n }, (_, i) => { const q = (t * 0.55 + i / n) % 1; return <g key={i} opacity={q > 0.8 ? (1 - q) * 5 : Math.min(1, q * 8)}><Note x={x + Math.sin(q * 5 + i * 2.1) * w * 0.4 + ((i % 3) - 1) * w * 0.4} y={y - q * up} s={s} two={i % 2 === 0} r={wave(t + i, 4, 14)} c={c ?? ["#ffd62e", "#ff7ba8", "#8ff0d0"][i % 3]} /></g>; })}</g>;
+
+/* ---------- shots ---------- */
+// HOOK: a shadow with one finger up, and a pair of scissors that has seen it
+const V0 = L("T1") - 0.1;
+const hook = (t: number): Shot => {
+  const k = HITS.reduce((s, h, i) => (t >= h ? s + [0.7, 0.8, 1.4][i] * Math.exp(-(t - h) * 9) : s), 0);
+  const back = ramp(t, V0 - 0.15, V0 + 0.4), n = HITS.filter((h) => t >= h).length;
+  const run = lin(t, M.run + 0.1, M.run + 1.55), jump = lin(t, M.run + 1.5, M.run + 1.95), lie = t > M.shoy, sneak = t > M.phire;
+  const out = lin(t, M.phire + 0.1, M.phire + 0.4), away = lin(t, M.phire + 0.4, M.khoj + 0.1);
+  const shX = 300 + 330 * run - 60, gone = ramp(t, M.shoy + 0.25, M.phire - 0.1);
+  const x = run < 1 || !lie ? 330 + 350 * run + 110 * jump : 790 - 150 * out - 900 * away;
+  const y = !lie ? 1700 - 340 * jump - Math.sin(jump * Math.PI) * 200 : 1360 + 340 * out - Math.sin(out * Math.PI) * 160;
+  return {
+    cam: { x: 330 + 210 * back + Math.sin(t * 95) * 10 * k, y: 1440 - 200 * back + Math.cos(t * 80) * 10 * k, z: (2.0 + 0.08 * n) * (1 - back) + 1.02 * back + 0.06 * k },
+    world: (
+      <g>
+        <Hall alna={false} />
+        <rect x={-400} y={-500} width={1880} height={3000} fill="#2a2466" opacity={0.42 * (1 - gone)} />
+        {/* the shadow grows on the wall with every hit */}
+        <MaShadow x={shX + 60 * (1 - back)} y={1420 + 60 * back} s={(0.62 + 0.13 * n) + 1.05 * back} o={0.62 * (1 - gone)} />
+        <Chest x={800} y={1760} s={0.98} open={lie && !sneak ? 1 - ramp(t, M.shoy + 0.15, M.shoy + 0.4) * 0.75 : 1} inside={lie && !sneak && <Scissors at={[95, 6]} s={0.62} r={-90} plain />} />
+        {(!lie || sneak) && <g><Scissors at={[x, y - (t < M.run ? hop(t, 34, 5) : 0)]} s={t < M.run ? 1.35 : 1.25} r={jump > 0 && !lie ? -80 * jump : 0} walk={(run > 0 && run < 1) || away > 0 ? wave(t, 34, 26) : wave(t, 40, 3)} gx={sneak ? 0.8 : t < M.run ? -0.7 : 0.6} gy={t < M.run ? -0.7 : 0} sweat={!sneak} flip={sneak && away > 0} /></g>}
+        {run > 0 && run < 1 && [0, 1, 2].map((i) => { const q = (t * 3 + i / 3) % 1; return <circle key={i} cx={x - 80 - q * 90} cy={1690 - q * 30} r={24 * (1 - q)} fill="#fff" stroke={INK} strokeWidth={5} opacity={1 - q} />; })}
+      </g>
+    ),
+    over: <><AbsoluteFill style={{ background: "#fff", opacity: t >= HITS[2] ? 0.45 * Math.exp(-(t - HITS[2]) * 9) : 0 }} /><HookTitle t={t} /></>,
+  };
+};
+const HookTitle: React.FC<{ t: number }> = ({ t }) => {
+  const out = ramp(t, LE("T1") - 0.05, LE("T1") + 0.25);
+  if (out >= 1) return null;
+  const land = (i: number, from: number) => ({ opacity: t >= HITS[i] || t > END - 0.45 ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
+  const a = land(0, 1.35), b = land(1, 1.6), c = land(2, 1.7);
+  return (
+    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 800, transform: `translateY(${-out * 800}px)` }}>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#000b, #0007 65%, transparent)" }} />
+      <div style={{ position: "absolute", left: 300, top: 245, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 150, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>মায়ের</div>
+      <div style={{ position: "absolute", left: 765, top: 245, opacity: b.opacity, transform: `translate(-50%,-50%) rotate(-4deg) scale(${b.s})` }}>
+        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "4px 44px 22px", fontSize: 126, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>অদ্ভুত</div>
+      </div>
+      <div style={{ position: "absolute", left: 540, top: 490, opacity: c.opacity, transform: `translate(-50%,-50%) rotate(-2deg) scale(${c.s})`, fontSize: 250, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 30) }}>হুমকি</div>
+    </div>
+  );
+};
+
+// setup: the scissors are not there
+const search = (t: number): Shot => {
+  const d = wave(t, 15, 16), up = t > L("T2") && t < L("T2") + 1.3;
+  return {
+    cam: { x: 520, y: 1160, z: 1.06 + 0.05 * lin(t, M.khoj, M.tinbar) },
+    world: (
+      <g>
+        <Hall alna={false} />
+        <Chest x={680} y={1780} s={1.12} open={1} inside={<g>{[[-90, "#ff7ba8", 20], [30, "#6d7fe0", -30], [120, "#ffd34d", 12]].map(([x, c, r], i) => <g key={i} transform={`translate(${(x as number) + d} -6) rotate(${(r as number) + d}) scale(0.62)`}><Garment c={c as string} pants={i === 1} /></g>)}</g>} />
+        {A(t, "mitu", { x: 285, y: 1800, s: 1.22, tilt: up ? 0 : 14, face: up ? "shock" : "flat", gaze: up ? 0 : 1, pose: up ? { l: [-150, -330], le: [-160, -230], r: [150, -330], re: [160, -230] } : { l: [110 + d, -270], le: [10, -210], r: [205 - d, -270], re: [160, -220] } })}
+        {!up && [0, 1, 2].map((i) => { const q = (t * 1.1 + i / 3) % 1; return <g key={i} transform={`translate(${640 - i * 110 - q * 260} ${1300 - Math.sin(q * Math.PI) * 420 + q * 160}) rotate(${q * 300 + i * 80}) scale(0.95)`}><Garment c={["#68b95a", "#ffb62e", "#9b6bd1"][i]} pants={i === 1} /></g>; })}
+      </g>
+    ),
+  };
+};
+const emptyDrawer = (t: number): Shot => ({
+  cam: push(t, M.tinbar, LE("T2") + 0.2, 0.08),
+  world: <DrawerTop missing><g transform={`translate(${250 + wave(t, 11, 90)} ${1640 + wave(t, 7, 24)}) rotate(-62) scale(1.05)`}><Hand skin={HUMKI.mitu.skin} sleeve="#ff7f5c" /></g></DrawerTop>,
+});
+// Ma hums; the cat has heard enough
+const kitchen = (t: number): Shot => {
+  const q = t - M.ranna, walk = lin(q, 0.25, 0.95), leap = lin(q, 1.0, 1.45);
+  return {
+    cam: { x: 520, y: 1010, z: 1.0 + 0.04 * lin(q, 0, 2) },
+    world: (
+      <g>
+        <Kitchen frame={t * FPS} />
+        {A(t, "ma", { x: 760, y: 1800, s: 1.42, face: "happy", mute: true, tilt: wave(t, 5, 5), open: 0.25 + 0.2 * Math.sin(t * 9), pose: { l: [-66, -200], le: [-158, -232], r: [140, -330 + wave(t, 8, 26)], re: [160, -230] }, front: <g transform={`translate(142 ${-336 + wave(t, 8, 26)})`} stroke={INK} strokeLinejoin="round"><path d="M0 26 V-96" strokeWidth={20} /><path d="M0 26 V-96" stroke="#a5653a" strokeWidth={9} /><ellipse cy={-112} rx={26} ry={34} fill="#c98a4a" strokeWidth={7} /></g> })}
+        <Notes t={t} x={800} y={880} n={3} up={420} w={240} />
+        {leap < 1 && <Cat at={[430 - 170 * walk - 60 * leap, 1106 - 440 * Math.sin(leap * 1.7) - (walk < 1 ? hop(q, 16, 8) : 0)]} s={1.25 * (1 - 0.42 * leap)} flip bundle walk={walk > 0 && walk < 1 ? wave(t, 24, 20) : 0} r={leap > 0 ? 24 * (1 - leap) : 0} />}
+      </g>
+    ),
+  };
+};
+const threat = (t: number): Shot => {
+  const k = Math.exp(-Math.max(0, t - M.khobor) * 7) * (t > M.khobor ? 1 : 0);
+  return {
+    cam: { ...MID, x: 540 + wave(t, 90, 14) * k, z: 1.02 + 0.1 * lin(t, L("M1"), LE("M1")) + 0.05 * k },
+    world: (
+      <g>
+        <Burst a="#e0523a" b="#ea6549" t={t} cy={1000} />
+        {A(t, "ma", { x: 520, y: 1920, s: 1.85, face: "angry", tilt: wave(t, 9, 2), pose: { ...FINGER, r: [150, -410 + wave(t, 12, 10)] }, front: <g transform={`translate(0 ${wave(t, 12, 10)})`}><Finger /></g> })}
+      </g>
+    ),
+  };
+};
+const maComes = (t: number): Shot => {
+  const q = lin(t, M.asche, M.eta - 0.1);
+  return {
+    cam: { x: 540, y: 1150, z: 1.05 },
+    world: (
+      <g>
+        <Hall alna={false} />
+        <Chest x={800} y={1780} s={1.05} open={0} />
+        {A(t, "mitu", { x: 470, y: 1800, s: 1.12, face: "sly", gaze: -1, mute: true, pose: { l: [40, -262], le: [-140, -210], r: [-34, -240], re: [140, -210] } })}
+        {A(t, "ma", { x: -160 + 330 * q, y: 1800 - hop(t, 11, 20), s: 1.3, face: "angry", gaze: 1, mute: true, stride: wave(t, 11, 14), pose: FINGER, front: <Finger /> })}
+      </g>
+    ),
+  };
+};
+const found = (t: number): Shot => {
+  const o = ramp(t, M.eta - 0.05, M.eta + 0.35), k = pop(t, M.eta + 0.35, 8);
+  return {
+    cam: { ...MID, z: 1 + 0.06 * lin(t, M.eta, M.chokh) },
+    world: (
+      <g>
+        <DrawerTop><Scissors at={[770, 990]} s={2.1} r={-90} plain />{k > 0 && [[420, 760], [840, 780], [650, 1200], [330, 1090]].map(([x, y], i) => <Sparkle key={i} x={x} y={y} s={(1.7 + wave(t + i, 9, 0.4)) * k} />)}</DrawerTop>
+        {/* the drawer front she pulls with one finger */}
+        <g transform={`translate(0 ${-1050 + 1050 * o})`} stroke={INK} strokeWidth={12} strokeLinejoin="round"><rect x={-60} y={-360} width={1200} height={1850} fill="#c98a55" opacity={1 - o} /><rect x={20} y={1490} width={1040} height={150} rx={18} fill="#c98a55" /><circle cx={540} cy={1565} r={40} fill="#ffd34d" /></g>
+        <g transform={`translate(${860} ${1800 - 60 * o}) rotate(-138)`}><Hand point bangles /></g>
+      </g>
+    ),
+  };
+};
+const market = (t: number): Shot => ({
+  cam: { x: 540, y: 1130, z: 1.12 + 0.05 * lin(t, M.chokh, LE("M2") + 0.4) },
+  world: (
+    <g>
+      <Hall alna={false} />
+      {A(t, "ma", { x: 735, y: 1800, s: 1.36, face: "flat", gaze: -1, pose: { l: [-140, -330], le: [-165, -230], r: [66, -200], re: [158, -232] }, front: <Scissors at={[-146, -250]} s={0.62} plain /> })}
+      {A(t, "mitu", { x: 300, y: 1800, s: 1.14, face: "shock", gaze: 1, mute: true, pose: t > M.chokh + 0.6 ? { l: [-78, -410], le: [-176, -300], r: [78, -410], re: [176, -300] } : POSES.down })}
+    </g>
+  ),
+});
+const swear = (t: number): Shot => {
+  const w = t > LE("T3") + 0.3;
+  return {
+    cam: push(t, L("T3"), LE("T3") + 1),
+    world: (
+      <g>
+        <Burst a="#3f86d8" b="#5297e4" t={t} />
+        {A(t, "mitu", { x: 500, y: 1950, s: 1.75, face: w ? "sheepish" : "shock", gaze: w ? 1 : 0, pose: { l: [18, -262], le: [-140, -200], r: [150, -350], re: [165, -230] }, front: w ? <g><Scissors at={[156, -250]} s={0.7} gx={-0.9} /></g> : <Scissors at={[156, -250]} s={0.7} plain /> })}
+      </g>
+    ),
+  };
+};
+// proof
+const hidePhone = (t: number): Shot => ({
+  cam: { x: 540, y: 1160, z: 1.12 + 0.05 * lin(t, L("T4"), M.bhid) },
+  world: (
+    <g>
+      <Hall alna={false} />
+      {A(t, "mitu", { x: 330, y: 1800, s: 1.25, face: "sly", gaze: 1, tilt: 6, mute: true, pose: { l: [30, -340], le: [-120, -230], r: [170, -330 + 40 * ramp(t, L("T4") + 0.3, L("T4") + 0.9)], re: [160, -230] } })}
+      <Chest x={740} y={1780} s={1.12} open={1} inside={<g><g transform="translate(-60 -4) rotate(10) scale(0.62)"><Garment c="#6d7fe0" /></g><HumkiPhone at={[-40, -70 + 40 * ramp(t, L("T4") + 0.3, L("T4") + 0.9)]} s={0.9} r={-8} waves={false} /><g transform="translate(70 0) rotate(-14) scale(0.62)"><Garment c="#ffb62e" pants /></g></g>} />
+    </g>
+  ),
+});
+const phoneVideo = (t: number): Shot => {
+  const q = lin(t, M.nije - 0.35, M.nije + 0.55), lie = lin(t, M.nije + 0.85, M.nije + 1.1), pant = q >= 1 && lie < 1;
+  return {
+    cam: { ...MID, z: 0.98 + 0.05 * lin(t, M.bhid, LE("T4") + 0.4) },
+    world: (
+      <g>
+        <Burst a="#33548f" b="#3f629f" t={t} cy={960} />
+        <g stroke={INK} strokeLinejoin="round"><rect x={110} y={250} width={860} height={1420} rx={90} fill="#2b2833" strokeWidth={14} /><clipPath id="scr"><rect x={158} y={320} width={764} height={1260} rx={36} /></clipPath></g>
+        <g clipPath="url(#scr)">
+          <rect x={150} y={300} width={800} height={1300} fill="#8a5a36" />{[0, 1, 2, 3, 4].map((i) => <path key={i} d={`M150 ${480 + i * 160} H950`} stroke="#7a4c2f" strokeWidth={10} />)}
+          <path d="M150 1290 H950 V1600 H150Z" fill="#c98a55" stroke={INK} strokeWidth={9} />
+          <g transform="translate(300 1300) rotate(-12) scale(1.3)"><Garment c="#6d7fe0" /></g>
+          <Scissors at={[1100 - 520 * q - 235 * lie, 1430 - (q > 0 && q < 1 ? hop(t, 17, 60) : 0)]} s={2.1 + (pant ? wave(t, 20, 0.05) : 0)} r={90 * lie} walk={q > 0 && q < 1 ? wave(t, 32, 28) : 0} gx={-0.6} gy={pant ? -0.6 : 0} sweat={lie < 0.5} plain={lie >= 1} flip={false} />
+          {q > 0 && <text x={540} y={560} textAnchor="middle" fontSize={82} fontWeight={700} fontFamily={HIND} fill="#fff" stroke={INK} strokeWidth={18} paintOrder="stroke" opacity={pant ? 1 : 0}>হাঁপ... হাঁপ...</text>}
+        </g>
+        <g><circle cx={230} cy={400} r={24} fill="#ff2f45" stroke="#fff" strokeWidth={6} opacity={Math.floor(t * 2.5) % 2 ? 1 : 0.25} /><path d="M290 384 h90 M290 414 h60" stroke="#fff" strokeWidth={12} strokeLinecap="round" opacity={0.85} /></g>
+        <rect x={158} y={320} width={764} height={1260} rx={36} fill="none" stroke={INK} strokeWidth={10} />
+        {[0, 1].map((i) => <g key={i} transform={`translate(${i ? 1010 : 70} 1560) rotate(${i ? -96 : -84}) scale(${i ? 1 : 1} ${i ? -1 : 1})`}><path d="M-600 -70 H40 Q110 -60 110 0 Q110 60 40 70 H-600Z" fill={HUMKI.mitu.skin} stroke={INK} strokeWidth={12} /></g>)}
+      </g>
+    ),
+  };
+};
+// the threat works on Baba too
+const guard = (t: number): Shot => {
+  const k = pop(t, L("T5") + 0.05, 8);
+  return {
+    cam: { x: 520, y: 1130, z: 1.1 + 0.07 * lin(t, L("T5"), M.sheta) },
+    world: (
+      <g>
+        <Hall alna={false} /><Alna at={[400, 1560]} s={1.55} />
+        {A(t, "baba", { x: 400 + (1 - Math.min(1, k)) * 260 + wave(t, 40, 2), y: 1790, s: 1.4, face: "shock", gaze: 1, pose: GUARD })}
+        <Sweat t={t} x={400} y={1060} n={5} w={330} />
+        {A(t, "ma", { x: 890, y: 1810, s: 1.2, face: "angry", gaze: -1, mute: true, open: 0.4 + wave(t, 16, 0.4), pose: { l: [-160, -400], le: [-172, -280], r: [66, -200], re: [158, -232] } })}
+      </g>
+    ),
+  };
+};
+const notNew = (t: number): Shot => ({
+  cam: push(t, M.sheta, LE("T5") + 0.6),
+  world: <g><Burst a="#2c9c8c" b="#3dac9b" t={t} />{A(t, "mitu", { x: 540, y: 1960, s: 1.75, face: "sly", gaze: 0, mute: true, tilt: wave(t, 5, 3), pose: POSES.shrug })}</g>,
+});
+// business
+const record = (t: number): Shot => ({
+  cam: { x: 540, y: 1140, z: 1.08 + 0.05 * lin(t, L("T6"), LE("T6")) },
+  world: (
+    <g>
+      <Hall />
+      {A(t, "baba", { x: 200, y: 1660, s: 1.06, face: "sheepish", gaze: 1, mute: true, pose: GUARD })}
+      {A(t, "ma", { x: 500, y: 1780, s: 1.24, face: "angry", gaze: 1, mute: true, open: 0.4 + wave(t, 15, 0.4), pose: { l: [-66, -200], le: [-158, -232], r: [96, -430 + wave(t, 12, 12)], re: [176, -300] } })}
+      <Rings t={t} x={610} y={1190} r={110} side={1} c="#ffd62e" />
+      {A(t, "mitu", { x: 880, y: 1820, s: 1.16, face: "sly", gaze: -1, mute: true, pose: { l: [-150, -340], le: [-165, -230], r: [66, -200], re: [158, -232] }, front: <HumkiPhone at={[-154, -402]} s={0.9} waves={false} /> })}
+    </g>
+  ),
+});
+const playSofa = (t: number): Shot => {
+  const shake = t < M.remote ? wave(t, 60, 7) * lin(t, L("P1"), LE("P1")) : 0, q = lin(t, M.remote, M.remote + 0.65), hopR = t > M.remote + 0.65 ? hop(t - M.remote - 0.65, 9, 60) * Math.exp(-(t - M.remote - 0.65) * 3) : 0;
+  return {
+    cam: { x: 540, y: 1160, z: 1.05 + 0.05 * lin(t, L("P1"), LE("P1")) },
+    world: (
+      <g>
+        <Hall />
+        <g transform={`translate(${shake} 0)`}><Sofa at={[660, 1660]} w={760} /></g>
+        {A(t, "mitu", { x: 200, y: 1810, s: 1.18, face: q > 0 ? "shock" : "sly", gaze: 1, mute: true, pose: PHONE, front: <Phone on={t < LE("P1") + 0.1} /> })}
+        {q > 0 && <Remote at={[760 - 150 * q, 1440 - Math.sin(q * Math.PI) * 460 + 300 * q - hopR]} s={1.25} r={360 * q} />}
+        <g transform={`translate(${shake} 0) rotate(${q > 0 && q < 0.6 ? -14 * Math.sin(q * 5) : 0} 760 1460)`}><Cushion at={[800, 1470]} s={1.15} r={6} /></g>
+        {q > 0 && q < 0.5 && <Impact x={760} y={1400} s={0.5} q={q * 2} />}
+      </g>
+    ),
+  };
+};
+const remoteIn = (t: number): Shot => {
+  const b = ramp(t, M.tiffin - 0.1, M.tiffin + 0.4);
+  return {
+    cam: { ...MID, z: 1 + 0.05 * lin(t, L("T7"), LE("T7")) },
+    world: (
+      <g>
+        <Burst a="#4aa06a" b="#5bb07b" t={t} cy={1200} />
+        <Remote at={[540 - 260 * b, 1240 - hop(t, 9, 50) * (1 - b)]} s={3.0 - 0.9 * b} r={-8 + wave(t, 8, 5)} />
+        {b > 0 && <g transform={`translate(${1500 - 780 * b} ${1330 - hop(t, 7, 22)}) scale(2.9)`}><Tiffin r={wave(t, 6, 3)} /></g>}
+        {b > 0.6 && [0, 1, 2, 3, 4].map((i) => <g key={i} transform={`translate(${720 + Math.cos(t * 4 + i * 1.3) * 270} ${1010 + Math.sin(t * 5 + i * 2) * 90}) scale(1.7)`} stroke={INK} strokeWidth={3}><ellipse cx={-6} cy={-8} rx={8} ry={5} fill="#dff2fa" transform={`rotate(${wave(t, 60, 30)})`} /><ellipse cx={7} cy={-8} rx={8} ry={5} fill="#dff2fa" /><circle r={7} fill={INK} /></g>)}
+        {b > 0.6 && [0, 1, 2].map((i) => <path key={i} d={`M${600 + i * 120} ${1010 + wave(t + i, 3, 10)} q-34 -50 0 -100 q34 -50 0 -100`} stroke="#b6e08a" strokeWidth={18} fill="none" strokeLinecap="round" opacity={0.9} />)}
+        {b > 0.5 && A(t, "mitu", { x: 210, y: 2060, s: 1.15, face: "sheepish", gaze: 1, mute: true, pose: { l: [-112, -170], r: [8, -400], re: [150, -270] } })}
+      </g>
+    ),
+  };
+};
+// the goat
+const Rope: React.FC<{ x2: number; y2: number; x1?: number; y1?: number }> = ({ x1 = -120, y1 = -280, x2, y2 }) => <g fill="none" strokeLinecap="round"><path d={`M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 60} ${x2} ${y2}`} stroke={INK} strokeWidth={17} /><path d={`M${x1} ${y1} Q${(x1 + x2) / 2} ${Math.max(y1, y2) + 60} ${x2} ${y2}`} stroke="#e0b56a" strokeWidth={8} /></g>;
+const halimDoor = (t: number): Shot => {
+  const o = ramp(t, M.bell + 0.35, M.bell + 0.7), ring = t < M.bell + 0.5;
+  return {
+    cam: { x: 535 + (ring ? wave(t, 50, 4) : 0), y: 1130, z: 1.02 + 0.05 * lin(t, L("H1"), LE("H1")) },
+    world: (
+      <g>
+        <FrontDoor wall={WALL} time="day" open={o} outside={o > 0 && A(t, "halim", { x: 660, y: 1600, s: 1.24, face: "sad", gaze: -1, pose: { l: [-112, -170], r: [116, -290 + wave(t, 5, 8)], re: [150, -210] }, front: <Rope x1={116} y1={-290 + wave(t, 5, 8)} x2={60} y2={-90} /> })} />
+        {A(t, "mitu", { x: 210, y: 1800, s: 1.18, face: t > L("H1") + 1.4 ? "sad" : "smile", gaze: 1, mute: true, pose: POSES.hold })}
+      </g>
+    ),
+  };
+};
+const goats = (t: number): Shot => {
+  const g = lin(t, M.chagol, M.chagol + 0.85), kid = (i: number) => lin(t, M.firlo + 0.05 + i * 0.35, M.firlo + 0.7 + i * 0.35);
+  const run = (q: number) => q > 0 && q < 1;
+  const gx = 1400 - 750 * g;
+  return {
+    cam: camSeq(t, [[0, { x: 540, y: 1130, z: 1.0 }], [L("T8") - 0.1, { x: 550, y: 1170, z: 1.04 }]], 0.6),
+    world: (
+      <g>
+        <Outdoor tree={1} />
+        {A(t, "halim", { x: 330, y: 1700, s: 1.26, face: g >= 1 ? "happy" : "sad", gaze: 1, mute: true, pose: g >= 1 ? { l: [-150, -400 + wave(t, 12, 16)], le: [-165, -270], r: [130, -240], re: [150, -210] } : { l: [-112, -170], r: [130, -250], re: [150, -210] }, front: g < 1 ? <Rope x1={130} y1={-250} x2={90} y2={-60} /> : undefined })}
+        {A(t, "mitu", { x: 910, y: 1630, s: 1.02, face: t > M.firlo ? "shock" : "sly", gaze: -1, mute: true, pose: { l: [-150, -340], le: [-165, -230], r: [66, -200], re: [158, -232] }, front: <HumkiPhone at={[-154, -402]} s={0.9} waves={t < M.chagol + 0.8 ? "left" : false} /> })}
+        <HalimGoat at={[gx, 1740 - (run(g) ? hop(t, 15, 50) : 0)]} s={1.75} sorry={!run(g)} walk={run(g) ? wave(t, 26, 24) : 0} flip />
+        {g >= 1 && <Rope x1={492} y1={1390} x2={470} y2={1520} />}
+        {g >= 1 && <g transform="translate(452 1515)" fill="none"><ellipse rx={50} ry={22} stroke={INK} strokeWidth={17} transform="rotate(60)" /><ellipse rx={50} ry={22} stroke="#e0b56a" strokeWidth={8} transform="rotate(60)" /></g>}
+        {[0, 1].map((i) => kid(i) > 0 && <HalimGoat key={i} kid at={[1500 - (i ? 640 : 840) * kid(i), (i ? 1880 : 1860) - hop(t + i * 0.3, 11, kid(i) < 1 ? 60 : 24)]} s={1.12} walk={wave(t, 24, 18)} flip />)}
+      </g>
+    ),
+  };
+};
+const money = (t: number): Shot => {
+  const n = [0, 1, 2].filter((i) => t > M.taka + 0.35 + i * 0.3).length;
+  return {
+    cam: push(t, M.taka, LE("T8") + 0.5, 0.07),
+    world: (
+      <g>
+        <Burst a="#2f8f9f" b="#41a0b0" t={t} />
+        {A(t, "mitu", { x: 540, y: 1960, s: 1.75, face: n > 2 ? "happy" : "sly", gaze: 1, mute: true, tilt: wave(t, 6, 3), pose: { l: [-66, -200], le: [-158, -232], r: [140, -350], re: [165, -230] }, front: <g transform="translate(140 -360)">{[0, 1, 2].map((i) => i < n && <g key={i} transform={`rotate(${-34 + i * 34}) scale(${pop(t, M.taka + 0.35 + i * 0.3, 9)})`}><Note10 x={0} y={-78} s={1.0} r={-90} /></g>)}<circle r={23} fill={HUMKI.mitu.skin} stroke={INK} strokeWidth={7} /></g> })}
+        {n > 2 && [0, 1, 2, 3].map((i) => <Sparkle key={i} x={[240, 880, 960, 190][i]} y={[1010, 860, 1180, 1300][i]} s={1.9 + wave(t + i, 9, 0.5)} />)}
+      </g>
+    ),
+  };
+};
+// greed
+const wedding = (t: number): Shot => {
+  const plug = ramp(t, LE("T9") - 0.7, LE("T9") - 0.1);
+  return {
+    cam: { x: 560, y: 1080, z: 1.0 + 0.07 * lin(t, L("T9"), L("K1")) },
+    world: (
+      <g>
+        <Outdoor evening><g /></Outdoor>
+        <WeddingGate x={420} y={1440} t={t} s={1.0} />
+        <Mike at={[830, 1560]} s={2.3} />
+        <path d={`M842 1200 Q900 1500 ${640 + 0} 1560`} stroke={INK} strokeWidth={10} fill="none" />
+        {A(t, "mitu", { x: 520, y: 1830, s: 1.2, face: "sly", gaze: 1, mute: true, tilt: 3, pose: { l: [36, -205], le: [-120, -200], r: [150 - 34 * plug, -205], re: [165, -230] }, front: <g><HumkiPhone at={[30, -232]} s={0.74} waves={false} /><g transform={`translate(${136 - 46 * plug} -205)`} stroke={INK} strokeWidth={6}><rect x={-34} y={-10} width={36} height={20} rx={5} fill="#ffd34d" /></g></g> })}
+      </g>
+    ),
+  };
+};
+const mikeBlast = (t: number): Shot => {
+  const e = 0.3 + envAt(t) * 0.7, f = lin(t, M.kak, M.kak + 0.6), quiet = t > LE("K1") + 0.05, k = quiet ? 0 : e;
+  return {
+    cam: { x: 540 + wave(t, 83, 12) * k, y: 1010 + wave(t, 71, 9) * k, z: 1.0 + 0.04 * k },
+    world: (
+      <g>
+        <Outdoor evening tree={quiet ? 1.05 : 1.6 + k * 0.4} />
+        {!quiet && <Rings t={t} x={600} y={940} r={620} side={-1} c="#ffd62e" />}
+        <g transform="translate(1650 0) scale(-1 1)"><Mike at={[840, 1680]} s={2.9 + 0.16 * k} /></g>
+        {Array.from({ length: 16 }, (_, i) => { const q = quiet ? 1 : ((t - L("K1")) * 0.7 + i / 16) % 1; return quiet ? <Leaf key={i} x={-40 + i * 60} y={1660 + (i % 4) * 60} r={i * 40} s={0.9} c={i % 2 ? "#4fa352" : "#c98a3a"} /> : <Leaf key={i} x={260 - q * 600 + (i % 5) * 60} y={900 + (i % 6) * 90 - Math.sin(q * 3) * 160} r={t * 400 + i * 50} s={0.95} c={i % 2 ? "#4fa352" : "#c98a3a"} />; })}
+        {/* the crow on the wire */}
+        <path d="M-400 640 Q300 720 760 610" stroke={INK} strokeWidth={9} fill="none" />
+        {f <= 0 ? <Crow x={390} y={690 + wave(t, 60, 5) * k} s={1.5} frame={t * FPS} bag={false} open={k} tilt={-10} flip={false} /> : <g transform={`translate(390 ${700 + 800 * f * f}) rotate(${180 * f})`}><Crow x={0} y={f >= 1 ? 40 : 60} s={1.5} frame={0} bag={false} open={0.8} /></g>}
+        {f >= 1 && t < M.kak + 1.0 && <Impact x={390} y={1470} s={0.5} q={lin(t, M.kak + 0.6, M.kak + 1.0)} />}
+        {f >= 1 && [0, 1, 2].map((i) => <Sparkle key={i} x={390 + Math.cos(t * 4 + i * 2.1) * 130} y={1370 + Math.sin(t * 4 + i * 2.1) * 34} s={1.2} />)}
+        {quiet && <Leaf x={700 + wave(t, 3, 70)} y={900 + (t - LE("K1")) * 260} r={wave(t, 3, 40)} s={1.2} />}
+      </g>
+    ),
+  };
+};
+const cupShot = (t: number): Shot => {
+  const beat = ((t - L("T10") - 0.15) % 0.8), q = Math.max(0, beat) / 0.8, j = Math.exp(-Math.max(0, beat) * 9) * 10;
+  return {
+    cam: { ...MID, y: 1150, z: 1.16 + 0.1 * lin(t, L("T10") - 0.2, M.tarpor) },
+    world: (
+      <g>
+        <rect x={-400} y={-500} width={1880} height={3000} fill="#5c78b8" /><rect x={-400} y={-500} width={1880} height={1500} fill="#4a64a4" />
+        <path d="M-400 1380 H1480 V2500 H-400Z" fill="#b87040" stroke={INK} strokeWidth={12} /><path d="M-400 1440 H1480" stroke="#9a5a30" strokeWidth={12} />
+        <g transform={`translate(540 ${1330 - j}) scale(5)`}><Cup x={0} y={0} />
+          {[0, 1].map((i) => { const r = (q + i * 0.5) % 1; return <ellipse key={i} cy={-30} rx={6 + 32 * r} ry={1.5 + 8 * r} fill="none" stroke="#f3c08a" strokeWidth={2.4} opacity={1 - r} />; })}</g>
+        {[-1, 1].map((d) => [0, 1].map((i) => <path key={`${d}${i}`} d={`M${540 + d * (400 + i * 60)} ${1200 - i * 30} q${d * 26} 60 0 ${120 + i * 60}`} stroke="#fff" strokeWidth={13} fill="none" strokeLinecap="round" opacity={j / 10} />))}
+      </g>
+    ),
+  };
+};
+const doorShake = (t: number): Shot => {
+  const k = lin(t, M.tarpor, M.bhanga);
+  return {
+    cam: { x: 545 + wave(t, 77, 10 * k), y: 1130 + wave(t, 64, 7 * k), z: 1.02 + 0.1 * k },
+    world: (
+      <g>
+        <g transform={`translate(${wave(t, 70, 5 * k)} 0)`}><FrontDoor wall={WALL} open={0} time="evening" /></g>
+        {[0, 1, 2, 3, 4].map((i) => { const q = (t * 1.6 + i / 5) % 1; return <circle key={i} cx={440 + i * 115} cy={1610 + q * 50} r={(12 + 26 * q) * k} fill="#e9d3a8" stroke={INK} strokeWidth={5} opacity={1 - q} />; })}
+        {A(t, "mitu", { x: 200, y: 1800, s: 1.2, face: "shock", gaze: 1, mute: true, pose: POSES.chest })}
+      </g>
+    ),
+  };
+};
+const burst = (t: number): Shot => {
+  const q = t - M.bhanga, amt = lin(q, -0.05, 0.8);
+  return {
+    cam: { x: 540 + wave(t, 80, 14) * Math.exp(-q * 4), y: 1130, z: 1.06 + 0.05 * lin(q, 0, 2) },
+    world: (
+      <g>
+        <FrontDoor wall={WALL} open={1} time="evening" outside={<Flood t={t} n={14} from={1000} to={380} y0={1440} y1={1600} s={0.85} speed={0.9} seed={3} />} />
+        {A(t, "mitu", { x: 230 - 60 * lin(q, 0, 0.4), y: 1700 - Math.sin(lin(q, 0, 0.5) * Math.PI) * 120, s: 1.1, face: "shock", gaze: 1, mute: true, tilt: -10, pose: POSES.raise })}
+        <Flood t={t} n={26} from={840} to={-160} y0={1610} y1={1960} s={1.25} speed={0.75} amt={amt} />
+        {q < 0.5 && <Impact x={670} y={1150} s={0.9} q={q * 2} />}
+      </g>
+    ),
+  };
+};
+const flooded = (t: number): Shot => ({
+  cam: { x: 540, y: 1120, z: 1.0 + 0.05 * lin(t, L("T11"), M.ek) },
+  world: (
+    <g>
+      <Hall time="evening" />
+      {A(t, "baba", { x: 200, y: 1660, s: 1.06, face: "shock", gaze: 1, mute: true, pose: GUARD })}
+      <Flood t={t} n={16} from={1300} to={-250} y0={1420} y1={1600} s={1.0} speed={0.4} seed={2} />
+      {A(t, "mitu", { x: 640, y: 1790 - hop(t, 9, 60), s: 1.12, face: "shock", gaze: wave(t, 5, 1), mute: true, pose: POSES.headHold })}
+      <Flood t={t} n={26} from={-250} to={1300} y0={1690} y1={1990} s={1.3} speed={0.45} seed={5} />
+    </g>
+  ),
+});
+const buried = (t: number): Shot => {
+  const k = lin(t, M.ek - 0.1, M.ek + 0.9);
+  return {
+    cam: { ...MID, z: 1 + 0.06 * lin(t, M.ek, LE("T11") + 0.5) },
+    world: (
+      <g>
+        <Burst a="#5f8fdc" b="#709ee6" t={t} cy={1200} />
+        {A(t, "mitu", { x: 540, y: 2010, s: 1.75, face: "shock", gaze: 0, mute: true, pose: { l: [-168, -430 + wave(t, 10, 12)], le: [-158, -310], r: [168, -430 - wave(t, 10, 12)], re: [158, -310] } })}
+        <Pile x={540} y={1730} s={1.12} k={k} />
+        {k < 1 && [0, 1, 2, 3].map((i) => { const q = (t * 1.8 + i / 4) % 1; return <LoneSandal key={i} at={[180 + i * 240, 500 + q * 1000]} r={q * 400} s={1.2} c={["#e8434f", "#68b95a", "#ffb62e", "#9b6bd1"][i]} plain />; })}
+      </g>
+    ),
+  };
+};
+const thief = (t: number): Shot => {
+  const u = pop(t, L("C1") - 0.15, 9);
+  return {
+    cam: { ...MID, x: 540 + wave(t, 40, 3), z: 1.0 + 0.06 * lin(t, L("C1"), LE("C1")) },
+    world: (
+      <g>
+        <Burst a="#7a63b8" b="#8b74c6" t={t} cy={1100} />
+        {A(t, "chor", { x: 540, y: 1930 + 500 * (1 - Math.min(1, u)), s: 1.62, face: "shock", gaze: 0, shoes: true, tilt: wave(t, 20, 2), pose: TVUP, front: <OldTV at={[0, -604]} s={0.95} r={wave(t, 16, 3)} /> })}
+        <Sweat t={t} x={540} y={1080} n={5} w={460} />
+        <Flood t={t} n={9} from={1300} to={-250} y0={1860} y1={1990} s={1.5} speed={0.4} seed={4} />
+      </g>
+    ),
+  };
+};
+const Mud: React.FC<{ x: number; y: number }> = ({ x, y }) => <g fill="#7a5638"><ellipse cx={x} cy={y} rx={34} ry={12} /><ellipse cx={x + 40} cy={y + 14} rx={16} ry={8} /></g>;
+const shoesOff = (t: number): Shot => {
+  const face = t < M.ghor, off = t > M.khol, o1 = lin(t, M.khol + 0.15, M.khol + 0.5), o2 = lin(t, M.khol + 0.5, M.khol + 0.85);
+  return {
+    cam: face ? { x: 290, y: 1040, z: 1.45 } : { x: 540, y: 1150, z: 1.05 + 0.04 * lin(t, M.ghor, L("R1")) },
+    world: (
+      <g>
+        <Hall time="evening" alna={false} />
+        {[[560, 1750], [660, 1800], [930, 1720], [980, 1830], [760, 1860]].map(([x, y]) => <Mud key={x} x={x} y={y} />)}
+        {A(t, "chor", { x: 780, y: 1790 - (off ? hop(t, 12, 26) : 0), s: 1.12, face: "sheepish", gaze: -1, mute: true, shoes: !off, tilt: off ? 0 : wave(t, 16, 2), pose: TVUP, front: <OldTV at={[0, -604]} s={0.95} /> })}
+        {off && [o1, o2].map((o, i) => <g key={i} transform={`translate(${700 + i * 90 - 120 * o} ${1790 - Math.sin(o * Math.PI) * 150 + 50 * o}) rotate(${-300 * o}) scale(1.1)`} stroke={INK} strokeLinejoin="round"><path d="M-30 -40 H22 L26 -22 Q48 -18 44 4 H-32Z" fill="#6b4a2e" strokeWidth={7} /></g>)}
+        {A(t, "ma", { x: 300, y: 1800, s: 1.32, face: "angry", gaze: 1, pose: { l: [-66, -200], le: [-158, -232], r: [150, face ? -340 : -300 + wave(t, 9, 12)], re: [165, -230] }, front: <Nyakra at={[152, (face ? -340 : -300 + wave(t, 9, 12)) + 14]} /> })}
+      </g>
+    ),
+  };
+};
+const salt = (t: number): Shot => {
+  const take = ramp(t, M.dao + 0.15, M.dao + 0.55), go = lin(t, M.gelo, M.gelo + 1.5), ma = t > L("M4") - 0.2;
+  return {
+    cam: camSeq(t, [[0, { x: 640, y: 1090, z: 1.24 }], [L("M4") - 0.3, { x: 540, y: 1140, z: 1.06 }]], 0.45),
+    world: (
+      <g>
+        <FrontDoor wall={WALL} open={1} time="evening" outside={<g><Leaf x={520 + ((t * 120) % 500)} y={1100 + wave(t, 3, 60)} r={t * 120} s={0.7} />{A(t, "rafiq", { x: 670, y: 1600, s: 1.24, face: go > 0 ? "shock" : "sad", gaze: ma ? -1 : 0, pose: take < 0.9 ? { l: [-112, -170], r: [44, -210], re: [150, -190] } : POSES.down, front: take < 0.5 ? <SaltPack at={[48, -210]} s={0.85} /> : undefined })}</g>} />
+        {A(t, "ma", { x: (ma ? 250 : -200) - 560 * go, y: 1800 - (go > 0 ? hop(t, 12, 16) : 0), s: 1.3, face: "flat", gaze: go > 0 ? -1 : 1, stride: go > 0 ? wave(t, 12, 14) : 0, pose: take > 0.5 ? { l: [-66, -200], le: [-158, -232], r: [130, -290], re: [160, -210] } : { l: [-66, -200], le: [-158, -232], r: [130 + 70 * ramp(t, M.dao - 0.1, M.dao + 0.2), -290], re: [160, -210] }, front: take > 0.5 ? <SaltPack at={[134, -320]} s={0.85} /> : undefined })}
+      </g>
+    ),
+  };
+};
+
+// pay-off 1: she is matching other people's sandals
+const quietRoom = (t: number, o: { ma?: Partial<AP>; mitu?: Partial<AP>; baba?: Partial<AP>; hold?: boolean } = {}) => (
+  <g>
+    <Hall time="evening" />
+    {A(t, "baba", { x: 200, y: 1660, s: 1.02, face: "sheepish", gaze: 1, mute: true, pose: POSES.down, ...o.baba })}
+    {Sit(t, "ma", { x: 520, y: 1720, s: 1.24, face: "smile", gaze: 0, mute: true, pose: { l: [-70, -225], le: [-150, -220], r: [70, -225], re: [150, -220] }, ...o.ma })}
+    {Sit(t, "mitu", { x: 850, y: 1740, s: 1.08, face: "smile", gaze: -1, mute: true, pose: POSES.hold, ...o.mitu })}
+    {[[280, 1870, 0], [360, 1870, 0], [560, 1880, 1], [640, 1880, 1], [800, 1890, 2]].map(([x, y, c], i) => <LoneSandal key={i} at={[x, y]} s={1.05} plain c={["#4aa3d8", "#e8434f", "#68b95a"][c]} strap={["#ffd34d", "#fff", "#ffd34d"][c]} />)}
+  </g>
+);
+const askMa = (t: number): Shot => ({
+  cam: { x: 545, y: 1200, z: 1.0 + 0.08 * lin(t, L("T12") - 0.8, L("M5")) },
+  world: quietRoom(t, { mitu: { mute: false, face: "sad" }, ma: { gaze: t > LE("T12") - 0.3 ? 1 : 0, face: t > LE("T12") - 0.3 ? "flat" : "smile", front: t < LE("T12") ? <g><LoneSandal at={[-60 + 24 * Math.min(1, Math.max(0, wave(t, 4, 1))), -218]} s={0.85} plain /><LoneSandal at={[70, -218]} s={0.85} c="#ff7ba8" strap="#6a4fc4" plain /></g> : <LoneSandal at={[0, -218]} s={0.85} plain /> } }),
+});
+const songbook = (t: number): Shot => {
+  const b = pop(t, M.gaan - 0.05, 12), fade = t > LE("M5") - 0.9 ? 1 - ramp(t, LE("M5") - 0.9, LE("M5") + 0.1) * 0.65 : 1;
+  return {
+    cam: { ...MID, z: 1.0 + 0.06 * lin(t, L("M5"), LE("M5")) },
+    world: (
+      <g>
+        <rect x={-400} y={-500} width={1880} height={3000} fill="#5a6fae" /><circle cx={540} cy={1200} r={820} fill="#6b80bd" /><circle cx={540} cy={1200} r={560} fill="#8393c9" />
+        {A(t, "ma", { x: 540, y: 2010, s: 1.7, face: "sad", gaze: b > 0 ? 0 : -0.5, pose: POSES.chest })}
+        {b > 0 && <g transform={`translate(800 590) scale(${b})`} opacity={fade}><path d="M-190 60 Q-250 -20 -170 -90 Q-150 -200 -20 -180 Q80 -240 150 -150 Q250 -120 210 -10 Q230 120 110 130 Q30 200 -60 140 Q-170 160 -190 60Z" fill="#fff" stroke={INK} strokeWidth={9} /><circle cx={-150} cy={210} r={28} fill="#fff" stroke={INK} strokeWidth={8} /><circle cx={-190} cy={280} r={16} fill="#fff" stroke={INK} strokeWidth={7} /><GaanKhata at={[10, -20]} s={1.25} r={wave(t, 2, 4)} /></g>}
+      </g>
+    ),
+  };
+};
+const playForMa = (t: number): Shot => ({
+  cam: { x: 550, y: 1200, z: 1.03 },
+  world: quietRoom(t, { ma: { face: "sad", gaze: 1 }, baba: { face: "shock", gaze: 1, pose: GUARD }, mitu: { face: "smile", gaze: -1, pose: { l: [-66, -200], le: [-150, -220], r: [44, -225], re: [150, -205] }, front: <HumkiPhone at={[36, -252]} s={0.72} /> } }),
+});
+/** everybody looks at the door; only a dry leaf comes in */
+const nothing = (t: number): Shot => {
+  const q = lin(t, M.pata + 0.1, M.pata + 1.35);
+  return {
+    cam: { x: 540, y: 1130, z: 1.0 + 0.05 * lin(t, M.ei, M.shore) },
+    world: (
+      <g>
+        <FrontDoor wall={WALL} open={1} time="evening" />
+        <rect x={-400} y={-500} width={1880} height={3000} fill="#2a2a66" opacity={0.12} />
+        {q > 0 && <Leaf x={740 - 90 * q + wave(t, 5, 50) * (1 - q)} y={1000 + 740 * q} r={wave(t, 5, 40) * (1 - q)} s={1.7} />}
+        {A(t, "chor", { x: 120, y: 1690, s: 0.98, face: "flat", gaze: 1, mute: true, pose: POSES.down })}
+        {A(t, "mitu", { x: 345, y: 1840, s: 1.12, face: q >= 1 ? "sad" : "shock", gaze: 1, mute: true, pose: { l: [-66, -200], le: [-158, -232], r: [120, -260], re: [150, -210] }, front: <HumkiPhone at={[124, -300]} s={0.8} waves={false} /> })}
+        <HalimGoat at={[960, 1850]} s={1.25} flip />
+      </g>
+    ),
+  };
+};
+const fromAlmirah = (t: number): Shot => {
+  const step = ramp(t, M.shore + 0.1, M.shore + 0.95), up = ramp(t, M.tule - 0.4, M.tule - 0.05), down = ramp(t, M.tule + 0.1, M.tule + 0.7);
+  return {
+    cam: camSeq(t, [[0, { x: 520, y: 1130, z: 1.08 }], [M.tule - 0.5, { x: 530, y: 1100, z: 1.14 }]], 0.7),
+    world: (
+      <g>
+        <Hall time="evening" alna={false} /><Alna at={[400, 1540]} s={1.25} />
+        {down <= 0 && <GaanKhata at={[400, 790 + 0]} s={0.95} wrapped />}
+        {A(t, "baba", { x: 400 + 290 * step, y: 1800, s: 1.34, face: down > 0 ? "smile" : "sheepish", gaze: t > M.tule + 0.5 ? 1 : -1, pose: { l: down > 0 ? [-120 + 60 * down, -560 + 320 * down] : up > 0 ? [-112 - 30 * up, -170 - 420 * up] : POSES.down.l, le: up > 0 ? [-160, -330 + 100 * down] : [-130, -230], r: down > 0.6 ? [60, -240] : [112, -170], re: [140, -220] }, front: down > 0 ? <GaanKhata at={[-120 + 120 * down, -610 + 355 * down]} s={0.85} wrapped /> : undefined })}
+      </g>
+    ),
+  };
+};
+const touched = (t: number): Shot => ({
+  cam: { ...MID, z: 1.02 + 0.08 * lin(t, L("M6") - 0.4, LE("M6") + 0.3) },
+  world: (
+    <g>
+      <rect x={-400} y={-500} width={1880} height={3000} fill="#5b9fb0" /><circle cx={540} cy={1200} r={800} fill="#74b3bd" /><circle cx={540} cy={1200} r={540} fill="#9accc8" />
+      {A(t, "ma", { x: 540, y: 1960, s: 1.85, face: "sad", pose: { l: [-60, -210], le: [-150, -210], r: [60, -210], re: [150, -210] }, front: <g><GaanKhata at={[0, -200]} s={0.92} wrapped r={wave(t, 1.5, 2)} />{[-40, 40].map((x, i) => { const q = (t * 0.55 + i * 0.45) % 1; return <g key={x}><ellipse cx={x} cy={-414} rx={13} ry={6} fill="#aee6ff" stroke={INK} strokeWidth={3} /><path transform={`translate(${x} ${-406 + q * 62}) scale(0.8)`} d="M0 -16 Q14 4 0 12 Q-14 4 0 -16Z" fill="#7fd4ff" stroke={INK} strokeWidth={4} opacity={1 - q} /></g>; })}</g> })}
+    </g>
+  ),
+});
+const carefully = (t: number): Shot => ({
+  cam: push(t, L("B2") - 0.3, LE("B2") + 0.4, 0.08),
+  world: (
+    <g>
+      <Burst a="#d98f3a" b="#e29d4d" t={t} />
+      {A(t, "baba", { x: 540, y: 1960, s: 1.78, face: "sheepish", gaze: 1, tilt: 6, pose: { l: [-92, -452 + wave(t, 12, 6)], le: [-186, -338], r: [66, -200], re: [158, -232] } })}
+      <Sweat t={t} x={600} y={1040} n={3} w={260} />
+    </g>
+  ),
+});
+// pay-off 2
+const inhale = (t: number): Shot => {
+  const o = ramp(t, M.khule + 0.1, M.khule + 0.5), br = ramp(t, L("G1") - 0.65, L("G1") - 0.02);
+  return {
+    cam: { x: 540, y: 1140, z: 1.05 + 0.05 * br },
+    world: (
+      <g>
+        <Hall time="evening" />
+        {A(t, "rafiq", { x: 910, y: 1640, s: 1.0, face: "smile", gaze: -1, mute: true, pose: POSES.hold })}
+        {A(t, "chor", { x: 185, y: 1650, s: 1.0, face: "happy", gaze: 1, mute: true, pose: POSES.hold })}
+        {A(t, "ma", { x: 540, y: 1760, s: 1.3, face: "happy", mute: true, squash: -1.2 * br, pose: { l: [-60, -250 - 30 * br], le: [-150, -220], r: [60 + 90 * br, -250 - 110 * br], re: [150, -220] }, front: o < 0.5 ? <GaanKhata at={[0, -240]} s={0.75} wrapped /> : <GaanKhata at={[-50, -250 - 20 * br]} s={0.72} r={-6} /> })}
+        <HalimGoat at={[250, 1900]} s={1.1} />
+        {A(t, "mitu", { x: 860, y: 1850, s: 1.05, face: "happy", gaze: -1, mute: true, pose: POSES.hold })}
+      </g>
+    ),
+  };
+};
+const sing = (t: number): Shot => {
+  const e = envAt(t), g = t > M.gaaa;
+  return {
+    cam: { ...MID, x: 540 + wave(t, 70, g ? 14 : 4) * e, z: 1.02 + 0.06 * lin(t, L("G1"), M.gaaa) + (g ? 0.08 : 0) },
+    world: (
+      <g>
+        <Burst a={g ? "#d23a5a" : "#7f58c8"} b={g ? "#e04d6b" : "#8f69d6"} t={t * (g ? 4 : 1)} cy={1050} />
+        <Rings t={t} x={540} y={1130} r={560} c="#ffd62e" />
+        {A(t, "ma", { x: 540, y: 1930, s: 1.8, face: "happy", tilt: wave(t, 7, 5), pose: { l: [-60, -240], le: [-150, -220], r: [160, -390 + wave(t, 8, 20)], re: [168, -260] }, front: <GaanKhata at={[-60, -230]} s={0.75} r={-8} /> })}
+        {[0, 1, 2, 3].map((i) => <Note key={i} x={[150, 930, 110, 960][i] + wave(t + i, 17, 16)} y={[860, 920, 1250, 1330][i] + wave(t + i, 13, 22)} s={1.9} r={wave(t + i, 15, 40)} two={i % 2 === 0} c={["#8ff0d0", "#ffd62e", "#ff9ac0", "#fff"][i]} />)}
+      </g>
+    ),
+  };
+};
+const glass = (t: number): Shot => {
+  const k = lin(t, M.kach, M.kach + 0.25);
+  return {
+    cam: { x: 720 + wave(t, 80, 10), y: 860, z: 1.5 },
+    world: (
+      <g>
+        <Hall time="evening" alna={false} crack={k} />
+        {k > 0 && Array.from({ length: 9 }, (_, i) => { const q = t - M.kach, a = i * 0.7; return <path key={i} transform={`translate(${890 + Math.cos(a) * 420 * q} ${730 + Math.sin(a) * 300 * q + 900 * q * q}) rotate(${q * 500 + i * 40})`} d="M-20 16 L4 -24 L22 14Z" fill="#dff4ff" stroke={INK} strokeWidth={5} />; })}
+        {A(t, "chor", { x: 560, y: 1450, s: 1.1, face: "shock", gaze: 0, mute: true, pose: POSES.headHold })}
+        <Rings t={t} x={330} y={900} r={260} side={1} c="#ffd62e" />
+      </g>
+    ),
+  };
+};
+const flee = (t: number): Shot => {
+  const q = t - M.pala, X = (d: number, v = 330) => -260 - d + q * v;
+  const run = { l: [-150, -420 + wave(t, 20, 20)] as [number, number], le: [-165, -290] as [number, number], r: [160, -420 - wave(t, 20, 20)] as [number, number], re: [168, -290] as [number, number] };
+  const h = (o: number) => hop(t + o, 15, 46);
+  return {
+    cam: { x: 540 + wave(t, 60, 7), y: 1130, z: 1.03 },
+    world: (
+      <g>
+        <Outdoor evening tree={0} />
+        <Flood t={t} n={22} from={-250} to={1350} y0={1440} y1={1560} s={1.05} speed={0.7} amt={lin(q, 0, 0.8)} seed={1} />
+        {A(t, "rafiq", { x: X(850, 410), y: 1660 - h(0.2), s: 1.12, face: "shock", gaze: 1, mute: true, stride: wave(t, 20, 30), pose: run })}
+        {A(t, "chor", { x: X(-420), y: 1690 - h(0.1), s: 1.1, face: "shock", gaze: 1, mute: true, stride: wave(t + 0.1, 20, 30), pose: TVUP, front: <OldTV at={[0, -604]} s={0.95} r={wave(t, 18, 6)} /> })}
+        <HalimGoat at={[X(60, 370), 1760 - h(0.3)]} s={1.6} walk={wave(t, 28, 26)} />
+        <HalimGoat kid at={[X(420, 390), 1830 - h(0.5)]} s={1.05} walk={wave(t, 28, 26)} /><HalimGoat kid at={[X(760, 400), 1800 - h(0.4)]} s={1.05} walk={wave(t, 28, 26)} />
+        <Flood t={t} n={30} from={-250} to={1350} y0={1830} y1={2000} s={1.35} speed={0.75} amt={lin(q, 0, 0.7)} seed={6} />
+        <Notes t={t * 1.4} x={90} y={1150} n={4} up={500} w={260} s={1.5} />
+      </g>
+    ),
+  };
+};
+// ...and one of them comes back: three years are three years
+const saltBack = (t: number): Shot => {
+  const q = t - M.lobon, come = lin(q, 0, 0.6), go = lin(q, 0.95, 1.5), has = q > 0.75;
+  return {
+    cam: { x: 540, y: 1150, z: 1.1 },
+    world: (
+      <g>
+        <Hall time="evening" crack={1} />
+        {!has && <SaltPack at={[600, 1500]} s={1.1} />}<LowTable x={600} y={1560} w={420} />
+        {A(t, "rafiq", { x: go > 0 ? 400 - 800 * go : -200 + 600 * come, y: 1800 - (go > 0 ? hop(t, 18, 40) : hop(t, 14, 12)), s: 1.24, face: go > 0 ? "shock" : "sheepish", gaze: go > 0 ? -1 : 1, mute: true, stride: go > 0 ? wave(t, 20, 30) : come < 1 ? wave(t, 14, 14) : 0, pose: { l: [-112, -170], r: has ? [120, -300] : [120 + 50 * lin(q, 0.55, 0.75), -250], re: [160, -210] }, front: has ? <SaltPack at={[124, -340]} s={0.85} /> : undefined })}
+      </g>
+    ),
+  };
+};
+const Cotton: React.FC = () => <g stroke={INK} strokeWidth={5}>{[-1, 1].map((d) => <g key={d} transform={`translate(${d * 112} -420)`} fill="#fff"><circle r={20} /><circle cx={d * 14} cy={-12} r={15} /><circle cx={d * 15} cy={12} r={14} /></g>)}</g>;
+const MA_SING: Pose = { l: [-60, -240], le: [-150, -220], r: [156, -370], re: [165, -250] };
+const cotton = (t: number): Shot => {
+  const m = t > L("T15") - 0.15;
+  return {
+    cam: camSeq(t, [[0, { x: 480, y: 1150, z: 1.14 }], [L("B3") + 0.75, { x: 330, y: 1130, z: 1.45 }], [L("T15") - 0.25, { x: 540, y: 1170, z: 1.05 }]], 0.45),
+    world: (
+      <g>
+        <Hall time="evening" crack={1} alna={false} />
+        <Sofa at={[380, 1660]} w={680} />
+        {Sit(t, "baba", { x: 330, y: 1660, s: 1.2, face: "smile", gaze: m ? 1 : 0, tilt: wave(t, 3, 4), pose: POSES.hold, front: <Cotton /> })}
+        {m && Sit(t, "mitu", { x: 590, y: 1680, s: 1.06, face: "flat", gaze: -1, pose: POSES.headHold })}
+        {A(t, "ma", { x: 900, y: 1800, s: 1.2, face: "happy", mute: true, open: 0.5 + wave(t, 8, 0.4), tilt: wave(t, 4, 5), pose: { ...MA_SING, r: [150, -370 + wave(t, 6, 16)] }, front: <GaanKhata at={[-60, -230]} s={0.72} r={-8} /> })}
+        <Notes t={t} x={880} y={1040} n={3} up={360} w={220} s={1.2} />
+      </g>
+    ),
+  };
+};
+const herFace = (t: number): Shot => {
+  const b = t > M.koto - 0.05;
+  return {
+    cam: { ...MID, z: 1.0 + 0.09 * lin(t, b ? M.koto : L("B4"), b ? M.pordin : M.koto) },
+    world: b ? (
+      <g>
+        <rect x={-400} y={-500} width={1880} height={3000} fill="#6a8fd0" /><circle cx={700} cy={1150} r={800} fill="#7fa1db" /><circle cx={700} cy={1150} r={540} fill="#a3bfe9" />
+        {A(t, "ma", { x: 730, y: 1980, s: 1.7, face: "happy", mute: true, open: 0.55 + wave(t, 7, 0.4), tilt: wave(t, 3.4, 5), pose: MA_SING, front: <g><GaanKhata at={[-60, -230]} s={0.72} r={-8} />{[-68, 68].map((x) => <ellipse key={x} cx={x} cy={-396} rx={17} ry={11} fill="#ef6f6f" opacity={0.5} />)}</g> })}
+        {A(t, "baba", { x: 230, y: 2050, s: 1.45, face: "smile", gaze: 1, tilt: 4, pose: POSES.chest, front: <Cotton /> })}
+        {[0, 1, 2].map((i) => { const q = (t * 0.5 + i / 3) % 1; return <Heart key={i} x={400 + i * 60 + wave(t + i, 3, 24)} y={1150 - q * 420} s={2.2} o={1 - q} />; })}
+        <Notes t={t} x={860} y={980} n={3} up={420} w={240} s={1.4} />
+      </g>
+    ) : (
+      <g>
+        <rect x={-400} y={-500} width={1880} height={3000} fill="#4f9a9a" /><circle cx={540} cy={1100} r={780} fill="#66adab" /><circle cx={540} cy={1100} r={520} fill="#93cbc2" />
+        {A(t, "ma", { x: 540, y: 1960, s: 2.0, face: "happy", mute: true, open: 0.55 + wave(t, 7, 0.4), tilt: wave(t, 3.4, 5), pose: MA_SING, front: <g>{[-68, 68].map((x) => <ellipse key={x} cx={x} cy={-396} rx={17} ry={11} fill="#ef6f6f" opacity={0.5} />)}<GaanKhata at={[-60, -230]} s={0.72} r={-8} /></g> })}
+        <Notes t={t} x={540} y={900} n={4} up={420} w={700} s={1.6} />
+      </g>
+    ),
+  };
+};
+// next morning
+const sneakOut = (t: number): Shot => {
+  const go = lin(t, M.pordin + 0.15, M.jome), frozen = t > M.jome && t < M.fera, back = lin(t, M.fera, M.fera + 1.55), sh = ramp(t, M.fera + 0.3, M.fera + 1.3);
+  const x = back > 0 ? 600 - 160 * back : 60 + 540 * go;
+  return {
+    cam: { x: 520, y: 1220, z: camSeq(t, [[0, { ...MID, z: 1.2 }], [M.jome, { ...MID, z: 1.36 }], [M.fera, { ...MID, z: 1.16 }]], 0.25).z },
+    world: (
+      <g>
+        <Room bare h={8} />
+        <MaShadow x={740} y={1700} s={0.7 + 1.3 * sh} o={0.55 * sh} />
+        <Chest x={190} y={1640} s={0.86} open={0.9} />
+        {t > M.jome && t < M.jome + 0.38 && <Impact x={600} y={1380} s={1.0} q={(t - M.jome) / 0.4} />}
+        <Scissors at={[x, 1800 - (go > 0 && go < 1 ? hop(t, 12, 22) : back > 0 ? hop(t, 9, 14) : 0)]} s={1.6} walk={(go < 1 && !frozen) || (back > 0 && back < 1) ? wave(t, frozen ? 0 : back > 0 ? 9 : 14, 22) : 0} gx={back > 0 ? -0.6 : frozen ? 0 : 0.9} gy={back > 0 ? 0.9 : frozen ? -0.6 : 0} bundle={back < 0.15} sweat={frozen || back > 0} />
+        {back >= 0.15 && <g transform={`translate(${760} 1830)`} stroke={INK} strokeLinejoin="round"><path d="M-90 0 L60 -40" strokeWidth={17} /><path d="M-90 0 L60 -40" stroke="#a5653a" strokeWidth={8} /><path d="M20 -70 Q0 0 60 8 Q120 0 100 -66 Q64 -90 20 -70Z" fill="#e8434f" strokeWidth={7} /></g>}
+      </g>
+    ),
+  };
+};
+
+const AV: React.FC<{ id: string; t: number; who: Who; x: number; y: number; r: number; face: CharProps["face"]; bg: string; s: number; gaze?: number; front?: React.ReactNode }> = ({ id, t, who, x, y, r, face, bg, s, gaze, front }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <circle r={r + 12} fill="#fffdf6" /><clipPath id={id}><circle r={r} /></clipPath><circle r={r} fill={bg} />
+    <g clipPath={`url(#${id})`}>{A(t, who, { x: 0, y: r * 0.16 + 428 * r * 0.0058, s: r * 0.0058, face, gaze, mute: true, front })}</g>
+    <circle r={r} fill="none" stroke={INK} strokeWidth={10} />
+  </g>
+);
+const endCard = (t: number): Shot => {
+  if (t > END - 0.45) return hook(0); // back to the first frame: the loop
+  const a = M.loop;
+  return {
+    cam: MID,
+    world: (
+      <g>
+        <Burst a="#2f5aa8" b="#3d69b8" t={t} cy={1000} />
+        <AV id="avm" t={t} who="ma" x={540} y={880} r={280} face="angry" bg="#ffe3a3" s={pop(t, a + 0.1, 10)} />
+        {[["mitu", "sly", "#bfe6f5", 210], ["baba", "sheepish", "#d5efc0", 540], ["rafiq", "smile", "#e4dbf5", 870]].map(([w, f, c, x], i) => <AV key={i} id={`av${i}`} t={t} who={w as Who} x={x as number} y={1350 + (i === 1 ? 50 : 0) + wave(t + i, 2, 6)} r={150} face={f as CharProps["face"]} bg={c as string} s={pop(t, a + 0.25 + i * 0.1, 11)} front={w === "baba" ? <Cotton /> : undefined} />)}
+      </g>
+    ),
+    over: (
+      <>
+        <div style={{ position: "absolute", top: 215, width: 1080, textAlign: "center", fontSize: 124, fontWeight: 700, lineHeight: 1.22, transform: `rotate(-2deg) scale(${pop(t, a, 9)})`, ...outlined("#fff", 24) }}>আপনার মায়ের<br /><span style={outlined("#ffd62e", 24)}>হুমকি কোনটা?</span></div>
+        <div style={{ position: "absolute", top: 1705, left: 540, transform: `translateX(-50%) scale(${pop(t, a + 0.7, 10)})`, background: "#e02f3c", color: "#fff", border: `9px solid ${INK}`, borderRadius: 70, padding: "8px 54px 20px", fontSize: 72, fontWeight: 700, whiteSpace: "nowrap", boxShadow: "0 12px 0 #0006" }}>কমেন্টে লিখুন</div>
+      </>
+    ),
+  };
+};
+
+const SHOTS: [number, (t: number) => Shot][] = [
+  [0, hook], [M.khoj, search], [M.tinbar - 0.05, emptyDrawer], [M.ranna, kitchen], [L("M1") - 0.12, threat], [M.asche, maComes], [M.eta - 0.1, found], [M.chokh - 0.08, market], [L("T3") - 0.15, swear],
+  [L("T4") - 0.15, hidePhone], [M.bhid - 0.08, phoneVideo], [L("T5") - 0.15, guard], [M.sheta - 0.08, notNew], [L("T6") - 0.15, record], [L("P1") - 0.15, playSofa], [L("T7") - 0.12, remoteIn],
+  [M.bell - 0.1, halimDoor], [M.baje - 0.05, goats], [M.taka - 0.08, money], [L("T9") - 0.25, wedding], [L("K1") - 0.1, mikeBlast], [L("T10") - 0.2, cupShot], [M.tarpor - 0.05, doorShake], [M.bhanga, burst],
+  [L("T11") - 0.1, flooded], [M.ek - 0.1, buried], [L("C1") - 0.2, thief], [L("M3") - 0.1, shoesOff], [M.ghor - 0.05, shoesOff], [L("R1") - 0.6, salt],
+  [L("T12") - 0.75, askMa], [L("M5") - 0.15, songbook], [L("T13") - 0.15, playForMa], [M.ei - 0.05, nothing], [M.shore, fromAlmirah], [L("M6") - 0.3, touched], [L("B2") - 0.15, carefully], [M.khule, inhale],
+  [L("G1") - 0.03, sing], [M.kach - 0.12, glass], [M.kach + 0.75, sing], [M.pala, flee], [M.lobon, saltBack], [L("B3") - 0.5, cotton], [L("B4") - 0.15, herFace], [M.koto - 0.05, herFace], [M.pordin, sneakOut], [M.loop, endCard],
+];
+
+/* ---------- overlay text ---------- */
+function outlined(fill: string, stroke: number): React.CSSProperties {
+  return { color: fill, WebkitTextStroke: `${stroke}px ${INK}`, paintOrder: "stroke fill", textShadow: "0 10px 0 #0004" };
+}
+const BigWords: React.FC<{ t: number }> = ({ t }) => {
+  const w = timing.big.find((b) => t >= b.a && t < (b.text.includes("বছর") ? Math.min(b.b, L("T12") - 0.77) : b.b));
+  if (!w) return null;
+  const s = pop(t, w.a - 0.03, w.soft ? 14 : 9), shake = Math.sin((t - w.a) * 55) * 12 * Math.exp(-(t - w.a) * 6);
+  return (
+    <>
+      <div style={{ position: "absolute", left: 0, top: 130, width: 1080, height: 520, opacity: 0.55, background: "radial-gradient(ellipse 60% 50% at 50% 50%, #0b0f2499 0%, #0b0f2444 55%, transparent 80%)" }} />
+      <div style={{ position: "absolute", top: 375, left: 10, width: 1060, textAlign: "center", whiteSpace: "pre-line", fontSize: w.size, lineHeight: 1.18, fontWeight: 700, transform: `translate(${shake}px, -50%) rotate(-3deg) scale(${interpolate(s, [0, 1], [1.3, 1])})`, ...outlined("#fff", 26) }}>
+        {w.text.split(/(\*[^*]+\*)/).map((p, i) => <span key={i} style={p.startsWith("*") ? outlined("#ffd62e", 26) : undefined}>{p.replace(/\*/g, "")}</span>)}
+      </div>
+    </>
+  );
+};
+
+/** room shots are lifted so the people stand higher; one person on a sunburst comes closer */
+const LIFTED = [search, maComes, market, hidePhone, guard, record, playSofa, halimDoor, goats, doorShake, burst, flooded, shoesOff, salt, askMa, playForMa, nothing, fromAlmirah, inhale, flee, saltBack, cotton, sneakOut];
+const SOLO = [swear, notNew, money, carefully];
+const CLOSE = [thief, buried, songbook, sing, mikeBlast];
+const NEAR = [threat, touched, herFace, remoteIn];
+
+export const HumkiVideo: React.FC = () => {
+  const t = useCurrentFrame() / FPS;
+  const idx = SHOTS.reduce((best, [a], i) => (t >= a ? i : best), 0);
+  const [a0, make] = SHOTS[idx];
+  const shot = make(t);
+  const [up, zoom] = LIFTED.includes(make) ? [195, 1.07] : SOLO.includes(make) ? [300, 1.2] : CLOSE.includes(make) ? [130, 1.05] : NEAR.includes(make) ? [270, 1.1] : [0, 1];
+  const cam = { ...shot.cam, y: shot.cam.y + up, z: shot.cam.z * zoom };
+  return (
+    <AbsoluteFill style={{ fontFamily: HIND, background: "#1a2048" }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <g transform={`translate(540 ${960 + DROP}) scale(${cam.z}) translate(${-cam.x} ${-cam.y})`}>{shot.world}</g>
+      </svg>
+      <AbsoluteFill style={{ boxShadow: "inset 0 0 220px #1a1a3040" }} />
+      {shot.over}
+      <BigWords t={t} />
+      {a0 > 0 && t - a0 < 0.08 && <AbsoluteFill style={{ background: "#fff", opacity: 0.35 * (1 - (t - a0) / 0.08) }} />}
+      <Audio src={staticFile("humki/mix.wav")} />
+    </AbsoluteFill>
+  );
+};

@@ -1,0 +1,65 @@
+{
+ "total": 6028,
+ "scenes": [
+  {
+   "from": 0,
+   "frames": 450
+  },
+  {
+   "from": 450,
+   "frames": 330
+  },
+  {
+   "from": 780,
+   "frames": 174
+  },
+  {
+   "from": 954,
+   "frames": 204
+  },
+  {
+   "from": 1158,
+   "frames": 510
+  },
+  {
+   "from": 1668,
+   "frames": 702,
+   "cut": 360
+  },
+  {
+   "from": 2370,
+   "frames": 156
+  },
+  {
+   "from": 2526,
+   "frames": 612,
+   "cut": 342
+  },
+  {
+   "from": 3138,
+   "frames": 324,
+   "cut": 162
+  },
+  {
+   "from": 3462,
+   "frames": 468
+  },
+  {
+   "from": 3930,
+   "frames": 588,
+   "cut": 108
+  },
+  {
+   "from": 4518,
+   "frames": 372
+  },
+  {
+   "from": 4890,
+   "frames": 348
+  },
+  {
+   "from": 5238,
+   "frames": 790
+  }
+ ]
+}

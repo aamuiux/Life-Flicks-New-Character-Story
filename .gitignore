@@ -1,0 +1,29 @@
+node_modules/
+__pycache__/
+*.pyc
+.claude/settings.local.json
+.env*
+*.log
+# reference videos made by other people: keep them out of the public repo
+/tipu/ref/
+# out/: only finished work goes to git (final videos, thumbnails, sheets, SEO text); test frames and old versions stay on the PC
+/out/*/*/
+!/out/tipu/upload/
+/out/**/*.mp4
+/out/**/*.jpg
+/out/**/*.txt
+/out/**/*.json
+/out/all.done
+/out/**/*check*.png
+/out/chokh/z.png
+!/out/tipu/upload/*
+!/out/*/thumbnail_*.jpg
+# final videos: every title carries "অদ্ভুত", so new ones are picked up by themselves
+!/out/*/*অদ্ভুত*.mp4
+!/out/bondhu/bondhu_v9_loud.mp4
+!/out/dorji/dorji_mama_full_v2.mp4
+!/out/muri/muri_v1_loud.mp4
+!/out/pakhi/pakhi_full_loud.mp4
+!/out/kitchen/gosholer-age-ranna_9x16_60fps.mp4
+!/out/sandal/new-sandal_9x16_60fps.mp4
+!/out/rafi/ke-kosto-keu-bojhe-na_v2_9x16.mp4

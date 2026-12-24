@@ -1,0 +1,25 @@
+- [Pakhi (caged bird) video](pakhi-video.md) — love vs control reel; full video sent 2026-12-09 (no demo feedback came), VO differs from script
+- [Dorji Mama video](dorji-mama-video.md) — flat 2D reel; v2 with outro 2:40 rendered 2026-12-09, awaiting feedback; Mama always with sewing machine + thread box, no pencil
+- [Bondhu (বন্ধুকে দেওয়া এক অদ্ভুত স্বীকৃতি) video](bondhu-video.md) — v7: title-line hook, narrator voice = Rahat 2026-12-11; titles always carry "অদ্ভুত"
+- [Sunburst backgrounds](sunburst-backgrounds.md) — use short colour-matched ray backgrounds on punchy beats; keep heavy emotional moments plain
+- [Low text load](low-text-load.md) — no running bottom captions; labels fade after ~2.5 s; keep music/SFX ≥10 dB under voice
+- [Visual rules](visual-rules.md) — no repeated text, labels once, contrast, no empty screens, short montages, avatars for named people, avatar outro
+- [Hind Siliguri font](font-hind-siliguri.md) — use for all Bengali text in this project; loader in src/videos/dorji/font.ts
+- [First 3 s hook](first-3s-hook.md) — open every reel with the title/trigger line itself, spoken + on screen, within 1–2 s; mystery stories: suspense hit sound first, then voice
+- [Minimal credits](minimal-credits.md) — 1 ElevenLabs take only; least tokens/credits for best output
+- [Self-audit before sending](self-audit.md) — contact-sheet the whole render and fix all weak screens myself before sending
+- [Muri (জব্বার মামার অদ্ভুত ভাঙা মুড়ি) video](muri-video.md) — v1 2026-12-11; per-character ElevenLabs voices, one take each
+- [Tipu (টিপুর অদ্ভুত রিচার্জ) video](tipu-video.md) — v1 2026-12-12; built to match 3 reference videos (style notes inside), big-word halo for contrast
+- [Nuru Mama series](nuru-mama-series.md) — recurring নুরু মামা (Kupjoler Manush voice, curly hair + gamchha, নুরু টি স্টল); code in src/videos/nuru, babul/build.py
+- [Gofur (গফুর মিয়ার অদ্ভুত এক টাকা) video](gofur-video.md) — all-new characters; v3 (suspense-hit opening, "ডিগ্রি ছাড়া বিজ্ঞানী", 1:35) 2026-12-23, thumbnail + SEO delivered
+- [Village women in saree](village-women-saree.md) — khala/mother characters wear a saree with head covered, never a frock
+- [Story writer style](story-writer-style.md) — STANDING BAR: level and type of the user's reference book (absurd idea taken logically to the end + mystery + human humour), never cloned; pass the 6 questions in story/WRITER_GUIDE.md before sending any story
+- [Script test rules](script-test-rules.md) — smoke + dryness test and 4-part blueprint before AND after every script
+- [SEO title and metadata](seo-title-metadata.md) — SEO text, mp4 filename and embedded title all use the exact video title
+- [Idris (ইদ্রিস পিয়নের অদ্ভুত কাক) video](idris-video.md) — video (2:14), thumbnail + SEO delivered 2026-12-24; umbrella in the window is a hidden clue
+- [Hatem (হাতেম মিস্ত্রির অদ্ভুত কুয়া) story](hatem-video.md) — script 2026-12-24, awaiting verdict; keep "গলু" (the clue)
+- [Baba-Ma (বাবা-মায়ের অদ্ভুত ঝগড়া) video](baba-ma-video.md) — user's own real-life idea; মিতু = Niharika; v4 (2:44), thumbnail + SEO delivered 2026-12-24; no goat ears/horns or nose ring; light voice tags only, no stretched spelling; keep their lines
+- [Mayer Chokh (মায়ের অদ্ভুত চোখের ভাষা) story](mayer-chokh-video.md) — real-life family story the user asked for; v2 (2:13) 2026-12-24 with মিতু as the child instead of টুটুল + big joke texts on solo shots; thumbnail + SEO delivered 2026-12-24
+- [Mayer Humki (মায়ের অদ্ভুত হুমকি) story](mayer-humki-story.md) — video v1 rejected 2026-12-24 (too exaggerated, not funny enough); keep মিতু stories in ordinary home life; video v2 (2:10), thumbnail + SEO delivered 2026-12-24; মিতু = Snigdha
+- [Babar Pach Minute (বাবার অদ্ভুত পাঁচ মিনিট) story](babar-pach-minute-story.md) — new মিতু story, script v2 + design accepted, voices (2:17) made 2026-12-24, awaiting voice verdict (script v1 was too short; pack in real-life jokes)
+- [Push after every job](git-push-rule.md) — update HANDOFF.md, then `python scripts/save.py "…"`; everything goes to the user's public GitHub repo

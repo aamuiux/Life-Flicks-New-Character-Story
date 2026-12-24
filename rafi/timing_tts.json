@@ -1,0 +1,53 @@
+{
+ "total": 1500,
+ "scenes": [
+  {
+   "from": 0,
+   "frames": 150
+  },
+  {
+   "from": 150,
+   "frames": 108
+  },
+  {
+   "from": 258,
+   "frames": 108
+  },
+  {
+   "from": 366,
+   "frames": 126
+  },
+  {
+   "from": 492,
+   "frames": 126
+  },
+  {
+   "from": 618,
+   "frames": 108
+  },
+  {
+   "from": 726,
+   "frames": 144
+  },
+  {
+   "from": 870,
+   "frames": 108
+  },
+  {
+   "from": 978,
+   "frames": 114
+  },
+  {
+   "from": 1092,
+   "frames": 114
+  },
+  {
+   "from": 1206,
+   "frames": 150
+  },
+  {
+   "from": 1356,
+   "frames": 144
+  }
+ ]
+}

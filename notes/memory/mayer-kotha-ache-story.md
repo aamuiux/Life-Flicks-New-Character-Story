@@ -23,4 +23,4 @@ Script at `story/mayer_kotha_ache/SCRIPT.md`. The user rejected [[mayer-kichu-na
 
 **Video v1 (2026-12-25, 2:49, no changes asked):** `KothaVideo`, code `src/videos/kotha/Video.tsx`, timing and sound `story/mayer_kotha_ache/build.py`. Added beyond the script: "আম্মা কোর্ট" courtroom, countdown before the slides, eggs on the shelves next morning, closing joke text "জমা আছে কই?!".
 
-**Thumbnail + SEO (2026-12-25, delivered):** `src/videos/kotha/Thumb.tsx` (KothaThumb; মিতু with projector eyes, crow slide, angry মা, label "ভালো নামে ডাকছে!" because "কথা" is already in the title), `out/kotha/SEO.md`. Do not reveal the salami twist in captions.
+**Thumbnail + SEO (2026-12-25, delivered):** `src/videos/kotha/Thumb.tsx` (KothaThumb; v2 after the user asked to fix the eyes: মিতু with big normal frightened eyes instead of projector lamps, crow slide as her thought, মা with wide glaring eyes; label "ভালো নামে ডাকছে!" because "কথা" is already in the title), `out/kotha/SEO.md`. Do not reveal the salami twist in captions.

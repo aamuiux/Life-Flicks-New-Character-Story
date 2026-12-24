@@ -1,6 +1,6 @@
 ---
 name: babar-pach-minute-story
-description: "\"বাবার অদ্ভুত পাঁচ মিনিট\": মিতু family story, video v2 (2:58, slower) made 2026-12-25, awaiting verdict"
+description: "\"বাবার অদ্ভুত পাঁচ মিনিট\": মিতু family story, video v2 (2:58, slower) 2026-12-25, pace approved; thumbnail + SEO not made yet"
 metadata:
   node_type: memory
   type: project

@@ -47,7 +47,7 @@ const push = (c: Cam, t: number, a: number, b: number, k = 0.05): Cam => ({ ...c
 /* ---------- cast ---------- */
 type Who = "mitu" | "ma" | "baba" | "babaHome";
 const SEED: Record<Who, number> = { mitu: 1, baba: 2, ma: 3, babaHome: 4 };
-const KIT: Partial<Record<Who, React.ReactNode>> = { mitu: <MituKit />, ma: <MaKit /> };
+const KIT: Partial<Record<Who, React.ReactNode>> = { mitu: <MituKit neat />, ma: <MaKit /> };
 type AP = Omit<CharProps, "frame" | "mouth" | "look"> & { open?: number };
 const A = (t: number, who: Who, { open, front, ...p }: AP) => <Char seed={SEED[who]} {...p} look={KOTHA[who] as Look} frame={t * FPS} mouth={open ?? mouthOf(t, who)} front={<>{KIT[who]}{front}</>} />;
 const LAPS = { mitu: { cloth: "#ffd45e", w: 78, feet: "#ff8fb3" }, baba: { cloth: KOTHA.baba.legs, w: 80, feet: "#5b4334" } };
@@ -100,15 +100,13 @@ const hook = (t: number): Shot => {
 };
 const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   const land = (i: number, from: number) => ({ opacity: t >= HITS[i] || t > END - 0.45 ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
-  const a = land(0, 1.35), b = land(1, 1.6), c = land(2, 1.7);
+  const a = land(0, 1.35), b = land(1, 1.35), c = land(2, 1.15);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 800 }}>
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#000b, #0007 60%, transparent)" }} />
-      <div style={{ position: "absolute", left: 290, top: 235, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 150, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>মায়ের</div>
-      <div style={{ position: "absolute", left: 750, top: 235, opacity: b.opacity, transform: `translate(-50%,-50%) rotate(-4deg) scale(${b.s})` }}>
-        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "10px 40px 14px", fontSize: 126, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>ভয়ংকর</div>
-      </div>
-      <div style={{ position: "absolute", left: 540, top: 470, opacity: c.opacity, transform: `translate(-50%,-50%) rotate(-2deg) scale(${c.s})`, fontSize: 130, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 22) }}>একটা কথা আছে</div>
+      <div style={{ position: "absolute", left: 540, top: 215, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 164, fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap", ...outlined("#fff", 24) }}>তোর সাথে</div>
+      <div style={{ position: "absolute", left: 276, top: 450, opacity: b.opacity, transform: `translate(-50%,-50%) scale(${b.s})`, fontSize: 200, fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>কথা</div>
+      <div style={{ position: "absolute", left: 736, top: 450, opacity: c.opacity, transform: `translate(-50%,-50%) scale(${c.s})`, fontSize: 200, fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>আছে!</div>
     </div>
   );
 };

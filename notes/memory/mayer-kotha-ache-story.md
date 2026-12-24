@@ -29,4 +29,6 @@ Script at `story/mayer_kotha_ache/SCRIPT.md`. The user rejected [[mayer-kichu-na
 
 **Thumbnail v3 (2026-12-25, the user's request):** big text is Ma's own line "তোর সাথে কথা আছে!" instead of the title, because repeating the title was weak and roundabout; label "ভালো নামে ডাকছে!" stays. Title, file names, video and SEO title unchanged.
 
-**Thumbnail v4 (2026-12-25, the user's request):** the three stray hairs on মিতু's bun removed (`<MituKit neat />`). Use `neat` in later মিতু thumbnails too; the videos still have the hairs.
+**Thumbnail v4 (2026-12-25, the user's request):** the three stray hairs on মিতু's bun removed (`<MituKit neat />`). Use `neat` in later মিতু thumbnails too.
+
+**Video v3 (2026-12-25, the user asked to change the video's start the same way as the thumbnail):** opening text is "তোর সাথে / কথা / আছে!" on the three hits instead of the title, and মিতু's stray hairs are gone in the whole video. The title is now only in the file name, the metadata and the SEO. 2:49, same voices and sound.

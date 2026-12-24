@@ -1,4 +1,4 @@
-// Cover for "মায়ের অদ্ভুত একটা কথা": Ma has said the one sentence, and wide-eyed মিতু already sees the first slide of the day.
+// Cover for "মায়ের ভয়ংকর একটা কথা আছে": Ma has said the one sentence, and wide-eyed মিতু already sees the first slide of the day.
 // Everything important sits in the 1080x1350 centre crop (y 285-1635).
 import React from "react";
 import { AbsoluteFill } from "remotion";
@@ -34,9 +34,9 @@ export const KothaThumb: React.FC = () => (
       <Char look={KOTHA.mitu} x={345} y={1985} s={2.08} frame={30} seed={1} face="shock" tilt={0} pose={{ l: [-140, -300], le: [-134, -220], r: [140, -300], re: [134, -220] }} front={<><MituKit />{WideEyes}</>} />
       <T x={300} y={447} size={150} fill="#fff">মায়ের</T>
       <g transform="translate(0 16) rotate(-3 765 380)" style={SH}>
-        <rect x={545} y={290} width={440} height={184} rx={36} fill="#e02f3c" stroke={INK} strokeWidth={11} /><text x={765} y={408} fontSize={126} fill="#fff" textAnchor="middle" fontFamily={FONT} fontWeight={700}>অদ্ভুত</text>
+        <rect x={545} y={290} width={440} height={184} rx={36} fill="#e02f3c" stroke={INK} strokeWidth={11} /><text x={765} y={420} fontSize={122} fill="#fff" textAnchor="middle" fontFamily={FONT} fontWeight={700}>ভয়ংকর</text>
       </g>
-      <T y={676} size={196} fill="#ffd62e">একটা কথা</T>
+      <T y={650} size={140} fill="#ffd62e">একটা কথা আছে</T>
       <g transform="rotate(-1.5 540 1556)">
         <rect x={70} y={1496} width={940} height={122} rx={34} fill="#fffaf0" stroke={INK} strokeWidth={10} style={SH} />
         <text x={540} y={1585} fontSize={90} fill={INK} textAnchor="middle" fontFamily={FONT} fontWeight={700}>ভালো নামে <tspan fill="#d8222f">ডাকছে!</tspan></text>

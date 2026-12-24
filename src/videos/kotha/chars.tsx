@@ -1,4 +1,4 @@
-// Characters and props of "মায়ের অদ্ভুত একটা কথা". The family is the one of the earlier মিতু videos; new: the slide machine in the head.
+// Characters and props of "মায়ের ভয়ংকর একটা কথা আছে". The family is the one of the earlier মিতু videos; new: the slide machine in the head.
 import React from "react";
 import { INK, Look, P } from "../dorji/chars";
 import { HIND } from "../dorji/font";

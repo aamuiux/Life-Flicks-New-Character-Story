@@ -1,4 +1,4 @@
-# Timing, sound effects, music and mix for "মায়ের অদ্ভুত একটা কথা". The sound library is the one from story/mayer_humki/build.py.
+# Timing, sound effects, music and mix for "মায়ের ভয়ংকর একটা কথা আছে". The sound library is the one from story/mayer_humki/build.py.
 # Run after assemble_vo.py, from the repo root:  python story/mayer_kotha_ache/build.py
 # Writes src/videos/kotha/timing.json and public/kotha/mix.wav.
 import json, os, subprocess
@@ -71,7 +71,7 @@ BIG = [
     ("*যা খুশি* ভুনা?!", L("M6") + 0.5, E("M6") + 0.55, False, 165),
     ("সব উত্তর *ভুল!*", L("M8") + 0.9, E("M8") + 0.6, False, 170),
     ("এবার *মায়ের* পালা!", M["jome"] - 1.35, M["jome"] - 0.02, False, 138),
-    ("জমা আছে *কই?!*", L("T14") + 0.7, M["loop"] - 0.1, False, 148),
+    ("জমা আছে *কই?!*", L("T14") + 0.7, M["loop"] - 0.1, False, 132),
     ("*রাতে...*", M["rate"], E("M9") + 0.75, True, 220),
 ]
 # small signs that tell where we are: (text, start, end)

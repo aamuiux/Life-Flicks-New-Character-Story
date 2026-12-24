@@ -1,4 +1,4 @@
-// "মায়ের অদ্ভুত একটা কথা", script v3: "তোর সাথে কথা আছে" starts a slide show of the day's sins in every head it is said to.
+// "মায়ের ভয়ংকর একটা কথা আছে", script v3: "তোর সাথে কথা আছে" starts a slide show of the day's sins in every head it is said to.
 // All timing comes from story/mayer_kotha_ache/build.py (timing.json).
 // Clues, never mentioned: the white sleeve in the bucket, the empty Eid envelope in the smallest bag, the new pressure cooker, egg.
 import React from "react";
@@ -106,9 +106,9 @@ const HookTitle: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#000b, #0007 60%, transparent)" }} />
       <div style={{ position: "absolute", left: 290, top: 235, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 150, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>মায়ের</div>
       <div style={{ position: "absolute", left: 750, top: 235, opacity: b.opacity, transform: `translate(-50%,-50%) rotate(-4deg) scale(${b.s})` }}>
-        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "4px 44px 22px", fontSize: 126, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>অদ্ভুত</div>
+        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "10px 40px 14px", fontSize: 126, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>ভয়ংকর</div>
       </div>
-      <div style={{ position: "absolute", left: 540, top: 470, opacity: c.opacity, transform: `translate(-50%,-50%) rotate(-2deg) scale(${c.s})`, fontSize: 200, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>একটা কথা</div>
+      <div style={{ position: "absolute", left: 540, top: 470, opacity: c.opacity, transform: `translate(-50%,-50%) rotate(-2deg) scale(${c.s})`, fontSize: 130, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 22) }}>একটা কথা আছে</div>
     </div>
   );
 };
@@ -543,7 +543,7 @@ const maShow = (t: number): Shot => {
     cam: push({ x: 540, y: 980, z: 1 }, t, M.jome, LE("M13") + 0.3, 0.05),
     world: (
       <g>
-        <Kitchen frame={t * FPS} lids={false} stove={0} />{on && <Tint c="#1a1740" o={0.42} />}
+        <Kitchen frame={t * FPS} lids={false} stove={0} />{[600, 800].map((y) => [0, 1, 2, 3, 4].map((i) => <Egg key={`${y}${i}`} at={[520 + i * 110, y - 46]} s={1.05} />))}{on && <Tint c="#1a1740" o={0.42} />}
         {on && <><Beam from={[600, 1050]} to={[540, 500]} w={756} h={588} /><Slide at={[540, 500]} s={2.1 * (0.75 + 0.25 * pop(t, M.klik + 0.05, 12))}><rect x={-154} y={-114} width={308} height={228} fill="#d9d2f3" stroke="none" /><Envelope at={[-84, 12]} s={0.6} r={-6} /><g transform={`translate(${-84 + 168 * q} ${-34 - 60 * Math.sin(q * Math.PI)}) rotate(${q * 30}) scale(${1 - 0.6 * q})`} opacity={q < 1 ? 1 : 0} {...J}><rect x={-46} y={-26} width={92} height={54} rx={5} fill="#8fd8a6" strokeWidth={5} /><circle r={13} fill="#dff5e4" strokeWidth={4} /></g>{q > 0 && <g transform={`translate(78 56) scale(${pop(t, M.klik + 1.6, 9)})`}><Cooker s={0.5} shine={false} /></g>}</Slide></>}
         {A(t, "ma", { x: 600, y: 1720, s: 1.56, face: on ? "sheepish" : "shock", tilt: 5 + wave(t, 30, 1), lift: 1, pose: FREEZE, front: on ? <LampEyes /> : undefined })}
         <Cooker at={[190, 1640]} s={1.15} />

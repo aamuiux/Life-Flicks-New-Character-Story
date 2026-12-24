@@ -1,6 +1,6 @@
 ---
 name: mayer-kotha-ache-story
-description: "\"মায়ের অদ্ভুত একটা কথা\": fifth মিতু story from the user's own idea (কথা আছে তোর সাথে = slide show of the day's deeds); script v3 (shortened) 2026-12-25 accepted, design accepted, voices accepted, video v1 (2:49) kept as is, thumbnail + SEO delivered"
+description: "\"মায়ের ভয়ংকর একটা কথা আছে\": fifth মিতু story from the user's own idea (কথা আছে তোর সাথে = slide show of the day's deeds); script v3 (shortened) 2026-12-25 accepted, design accepted, voices accepted, video v1 (2:49) kept as is, thumbnail + SEO delivered"
 metadata:
   type: project
 ---
@@ -24,3 +24,5 @@ Script at `story/mayer_kotha_ache/SCRIPT.md`. The user rejected [[mayer-kichu-na
 **Video v1 (2026-12-25, 2:49, no changes asked):** `KothaVideo`, code `src/videos/kotha/Video.tsx`, timing and sound `story/mayer_kotha_ache/build.py`. Added beyond the script: "আম্মা কোর্ট" courtroom, countdown before the slides, eggs on the shelves next morning, closing joke text "জমা আছে কই?!".
 
 **Thumbnail + SEO (2026-12-25, delivered):** `src/videos/kotha/Thumb.tsx` (KothaThumb; v2 after the user asked to fix the eyes: মিতু with big normal frightened eyes instead of projector lamps, crow slide as her thought, মা with wide glaring eyes; label "ভালো নামে ডাকছে!" because "কথা" is already in the title), `out/kotha/SEO.md`. Do not reveal the salami twist in captions.
+
+**Title changed (2026-12-25):** was "মায়ের অদ্ভুত একটা কথা". The user asked for "... কথা আছে", then said they do not want the word "অদ্ভুত" here and to use something else; I chose "ভয়ংকর" (awaiting their verdict). This is an exception for this video only; other titles keep "অদ্ভুত". Video v2 has the new opening title, eggs kept on the shelf in maShow, and a smaller "জমা আছে কই?!".

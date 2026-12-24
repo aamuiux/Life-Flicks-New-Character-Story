@@ -13,8 +13,7 @@ os.makedirs("public/minute", exist_ok=True)
 clip = json.load(open(HERE / "lines.json"))
 PRE = 1.75                     # the reel opens on three hits; the voice starts after them
 HITS = [0.0, 0.45, 0.95]       # the title lands word by word on these
-# extra silence before these lines, for something to happen on screen
-PAUSE = {"T3": 1.2, "T6": 0.6, "B3": 0.7, "B4": 0.4, "M5": 1.0, "M6": 1.7, "M9": 0.9, "D1": 1.0, "T11": 0.5, "B8": 0.5, "M10": 0.4, "K1": 0.5, "T12": 1.0, "G1": 0.9}
+PAUSE = {}                     # all pauses are in assemble_vo.py
 raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(HERE / "vo_full.wav"), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
 v = np.frombuffer(raw, np.float32).astype(np.float64)
 pieces, shift = [], PRE
@@ -29,37 +28,38 @@ LK = {l["k"]: l for l in lines}
 L = lambda k: LK[k]["a"]
 E = lambda k: LK[k]["b"]
 # story beats: (line, second in its take)
-M = {k: round(clip[l]["at"] + s - clip[l]["src"], 2) for k, (l, s) in {
+def when(l, s):
+    c = clip[l]; a, b = [m for m in c["map"] if m[0] <= s + 0.12][-1]
+    return c["at"] + b + max(0, s - a) / c["tempo"]
+M = {k: round(when(l, s), 2) for k, (l, s) in {
     "ekghonta": ("T1", 1.76), "achha": ("T3", 6.88), "tarpor": ("T3", 8.44), "chuti": ("T4", 12.88), "hari": ("T5", 16.48), "ekta": ("T5", 18.16), "tinjon": ("T5", 19.52),
-    "abaralu": ("M1", 0.96), "jibone": ("T6", 23.76), "roast": ("M3", 7.68), "tai": ("T7", 26.93), "sharibo": ("M4", 9.64), "opor": ("T8", 31.20), "morao": ("B5", 8.40),
+    "abaralu": ("M1", 0.96), "jibone": ("T6", 23.76), "roast": ("M3", 7.68), "tai": ("T7", 26.93), "morao": ("B5", 8.40),
     "dhorle": ("M8", 17.12), "surjo": ("T9", 34.24), "ekhon": ("D2", 4.16), "apnader": ("K1", 3.44), "ar": ("T13", 46.32), "chhoto": ("T13", 47.60), "borpach": ("G1", 1.60),
 }.items()}
 def mark(k, x): M[k] = round(x, 2)
-mark("ghum", E("B2") + 0.35)          # day turns to night, মিতু falls asleep by the board
-mark("khata", L("T3") - 1.35)         # her book of five minutes
+mark("ghum", E("B2") + 0.95)          # day turns to night, মিতু falls asleep by the board
+mark("khata", L("T3") - 2.0)          # her book of five minutes, long enough to read
 mark("dorja", L("T3") - 0.1)          # Ma at the neighbour's door
-mark("card", E("M1") + 0.4)           # tonight's invitation
-mark("mochha", L("T6") - 0.75)        # Baba wipes the clock
-mark("tool", E("M2") + 0.35)          # clue: Ma climbs down with the old battery
-mark("dupur", L("B3") - 1.0)          # lunch, clock at two
-mark("kata", M["tai"] + 0.75)         # her finger on the clock hand
-mark("hashi", E("T7") + 0.3)
-mark("haat", E("M4") + 0.3)           # an arm comes out of the hill
-mark("fita", L("B4") - 0.55); mark("abar", E("T8") + 0.25)
-mark("dhulo", L("M5") - 1.75)         # she blows the dust off
-mark("notun", E("B5") + 0.25)         # wrapped again
-mark("chor", M["notun"] + 1.45)       # three people, one guilty smile
-mark("dour1", E("M6") + 0.1); mark("dour2", E("M7") + 0.1); mark("kere", L("M8") - 0.5)
-mark("jatra", L("T9") - 0.85)
-mark("gate", L("M9") - 1.65); mark("kone", E("M9") + 0.2)
-mark("jome", E("D2") + 0.1)           # all three freeze
-mark("plus1", E("T11") - 0.55); mark("plus2", E("B8") + 0.02); mark("plus3", E("M10") + 0.02)
-mark("upohar", L("K1") - 0.95); mark("chhad", E("K1") + 0.15)
-mark("faka", E("K1") + 1.45)          # the empty hall
-mark("khela", E("B9") + 0.75); mark("alo", M["ar"] - 0.15)
-mark("pet", E("T13") + 0.45)          # ten at night, empty stomachs
-mark("phone", L("G1") - 0.9); mark("takano", E("G1") + 0.1); mark("loop", E("T14") + 0.75)
-END = M["loop"] + 4.6
+mark("card", E("M1") + 0.7)           # tonight's invitation
+mark("mochha", L("T6") - 1.0)         # Baba wipes the clock
+mark("tool", E("M2") + 0.7)           # clue: Ma climbs down with the old battery
+mark("dupur", L("B3") - 1.2)          # lunch, clock at two
+mark("kata", M["tai"] + 0.85)         # her finger on the clock hand
+mark("hashi", E("T7") + 0.5)
+mark("dhulo", L("M5") - 2.2)          # she blows the dust off
+mark("notun", E("B5") + 0.5)          # wrapped again
+mark("chor", M["notun"] + 1.4)        # three people, one guilty smile
+mark("dour1", E("M6") + 0.25); mark("kere", L("M8") - 0.6)
+mark("jatra", L("T9") - 1.2)
+mark("gate", L("M9") - 2.1); mark("kone", E("M9") + 0.55)
+mark("jome", E("D2") + 0.9)           # all three freeze
+mark("plus1", E("T11") + 0.05); mark("plus2", E("B8") + 0.15); mark("plus3", E("M10") + 0.15)
+mark("upohar", L("K1") - 1.4); mark("chhad", E("K1") + 0.45)
+mark("faka", E("K1") + 2.1)           # the empty hall
+mark("khela", E("B9") + 1.1); mark("alo", M["ar"] - 0.45)
+mark("pet", E("T13") + 1.1)           # ten at night, empty stomachs
+mark("borpach", L("G1") + 0.75); mark("phone", L("G1") - 1.1); mark("takano", E("G1") + 0.4); mark("loop", E("T14") + 1.0)
+END = M["loop"] + 4.2
 total, N = int(END * FPS), int(END * SR)
 voice = np.zeros(N); own = {}
 for k, i, x in pieces: voice[i:i + len(x)] += x * 1.2; own[k] = x
@@ -68,38 +68,33 @@ for k, i, x in pieces: voice[i:i + len(x)] += x * 1.2; own[k] = x
 BIG = [
     ("*রাস্তায়?!*", L("B1") + 0.55, E("B1") + 0.5, False, 230),
     ("আচ্ছা, *আসি!*", M["achha"], M["tarpor"] - 0.1, True, 170),
-    ("গল্প *শেষ হয় না!*", M["tarpor"] + 0.9, E("T3") + 0.4, False, 150),
     ("স্কুল *ছুটি!*", M["chuti"], E("T4") + 0.6, False, 200),
-    ("*১টা* আলু!", M["ekta"], M["tinjon"] - 0.05, False, 200),
     ("*৩টা* চামচ!", M["tinjon"], E("T5") + 0.4, False, 190),
     ("*আবার* আলু?!", M["abaralu"], E("M1") + 0.2, False, 185),
     ("জীবনে *প্রথম!*", M["jibone"], E("T6") + 0.25, False, 180),
     ("*খিদাই* নাই?", L("B3"), E("B3") + 0.25, True, 190),
     ("রাতে *রোস্ট!*", M["roast"], E("M3") + 0.4, False, 190),
     ("*চুপিচুপি...*", M["tai"] + 0.1, M["kata"] - 0.05, True, 190),
-    ("একটা *শাড়িও না!*", M["sharibo"] - 0.1, E("M4") + 0.2, False, 145),
-    ("*ফিতা* গায়েব!", L("B4") + 0.3, E("B4") + 0.15, False, 185),
-    ("*অপারেশন!*", M["opor"], E("T8") + 0.2, False, 210),
     ("কে *দিছিল?*", L("M5") + 0.9, E("M5") + 0.25, True, 190),
     ("মোড়াও, *দাও!*", M["morao"], E("B5") + 0.15, False, 175),
     ("*গ্যাস?!*", L("M6"), M["dour1"] + 0.6, False, 230),
-    ("*তালা?!*", L("M7"), M["dour2"] + 0.6, False, 230),
     ("ফোন *জব্দ!*", M["dhorle"], E("M8") + 0.3, False, 190),
     ("রাত ৮টায় *রোদ?!*", M["surjo"], E("T9") + 0.3, False, 138),
     ("বাবার *আত্মীয়!*", L("T10") + 1.15, E("T10") + 0.7, False, 180),
     ("সবার *আগে!*", L("M9") + 0.85, E("M9") + 0.1, False, 200),
     ("*বাঁশ?!*", L("D1") + 0.65, E("D1") + 0.2, False, 240),
-    ("বাজে *পাঁচটা!*", M["ekhon"], M["jome"] + 0.6, False, 190),
-    ("*আমিই* দিছিলাম!", L("K1") + 1.6, M["apnader"] - 0.08, False, 165),
-    ("*আপনাদের* বিয়েতে!", M["apnader"], M["chhad"] - 0.05, False, 155),
+    ("বাজে *পাঁচটা!*", M["ekhon"], M["jome"] - 0.05, False, 190),
+    ("*আমিই* দিছিলাম!", L("K1") + 1.8, M["apnader"] + 0.9, False, 165),
     ("সবচেয়ে *ছোট*\n৩ ঘণ্টা", M["chhoto"], E("T13") + 0.35, True, 150),
     ("আরও *৩ দান!*", L("T14") + 0.6, M["loop"] - 0.1, False, 190),
 ]
+# small signs that tell where we are: (text, start, end)
+SIGN = [("গত বিয়ে", L("T5") - 0.9, L("T5") + 1.6), ("দাওয়াতের দিন, সকাল", M["mochha"] + 0.05, M["mochha"] + 2.6), ("দুপুর", M["dupur"] + 0.05, M["dupur"] + 2.2)]
 BIG = sorted(BIG, key=lambda x: x[1])
 hop = SR // FPS
 rms = np.sqrt(np.convolve(voice ** 2, np.ones(hop * 2) / (hop * 2), "same"))
 env = np.convolve(np.clip(rms[::hop][:total] / np.percentile(rms[rms > 0.01], 90), 0, 1), [0.25, 0.5, 0.25], "same")
-json.dump({"total": total, "lines": lines, "mark": M, "hits": HITS, "big": [{"text": x[0], "a": round(x[1], 2), "b": round(x[2], 2), "soft": x[3], "size": x[4]} for x in BIG],
+json.dump({"total": total, "lines": lines, "mark": M, "hits": HITS, "sign": [{"text": a, "a": round(b, 2), "b": round(c, 2)} for a, b, c in SIGN], "big": [{"text": x[0], "a": round(x[1], 2), "b": round(x[2], 2), "soft": x[3], "size": x[4]} for x in BIG],
            "env": [round(float(x), 2) for x in env]}, open("src/videos/minute/timing.json", "w", encoding="utf-8"), ensure_ascii=False)
 
 # ---------- sound effects (synthesized) ----------
@@ -257,50 +252,46 @@ def spin(d): t = tt(d); return edges(sweep(300, 1500, d) * 0.3 + noise(600, 3000
 
 for h, g in zip(HITS, (0.6, 0.7, 0.8)): add(thug(), h, g, sting)
 add(suck(), HITS[2] - 0.37, 0.5, sting); add(dung(), HITS[2], 0.55, sting)
-add(tictoc(1.6, 4), 0.05, 0.35, sting); add(stretch(1.5), M["ekghonta"] - 0.1, 0.8); add(boing(), E("T1") + 0.05, 0.7)
+add(tictoc(M["ekghonta"], 2), 0.05, 0.35, sting); add(tictoc(1.7, 11), M["ekghonta"], 0.9); add(spin(1.7), M["ekghonta"], 0.5); add(bell2(), E("T1") + 0.1, 0.6)  # five minutes tick, then the hand runs a whole hour
 add(bubbles(E("B1") - L("B1") + 1.2), L("B1") - 0.2, 0.3, amb); add(water(1.0), E("B1") + 0.1, 0.5)
 add(pop(), L("T2") - 0.3, 0.6); add(patter(1.0, 6), L("B2") - 0.2, 0.6); add(thunk(), E("B2") + 0.15, 0.4)
-add(spin(0.9), M["ghum"] + 0.05, 0.6); add(tictoc(M["khata"] - M["ghum"], 3), M["ghum"], 0.8); add(crickets(M["khata"] - M["ghum"]), M["ghum"], 0.8, amb); add(snore(), M["ghum"] + 1.0, 0.7)
+add(spin(0.9), M["ghum"] + 0.05, 0.6); add(tictoc(M["khata"] - M["ghum"], 3), M["ghum"], 0.8); add(crickets(M["khata"] - M["ghum"]), M["ghum"], 0.8, amb); add(snore(), M["ghum"] + 1.3, 0.7)
 add(whoosh(), M["khata"] - 0.05, 0.6); add(paper(), M["khata"] + 0.1, 0.8); add(ding(), M["khata"] + 0.5, 0.4)
 add(creak(), M["dorja"] - 0.05, 0.5); add(blah(E("T3") - M["tarpor"] + 0.7), M["tarpor"], 0.5, amb); add(blah(E("T3") - M["tarpor"] + 0.6, 1.25), M["tarpor"] + 0.1, 0.4, amb); add(snore(), E("T3") - 0.1, 0.5)
 add(scrub(M["chuti"] - L("T4") + 0.2), L("T4") - 0.3, 0.5); add(bell2(), M["chuti"] - 0.1, 0.7); add(lock(), M["chuti"] + 0.5, 0.8); add(sad(), E("T4") + 0.15, 0.4)
 add(clang(0.8), L("T5") + 0.9, 0.5); add(scrub(1.2, 3), M["hari"], 0.6); add(caw(), M["hari"] + 0.9, 0.4)
-add(ding(), M["ekta"], 0.6); add(whoosh(), M["tinjon"], 0.6); add(clink(), M["tinjon"] + 0.55, 0.9); add(clink(), M["tinjon"] + 0.7, 0.7)
+add(ding(), M["ekta"], 0.6); add(whoosh(), M["tinjon"], 0.6); add(clink(), M["tinjon"] + 0.9, 0.9); add(clink(), M["tinjon"] + 1.05, 0.7)
 add(hit(), L("M1") - 0.03, 0.5); add(stamp(), M["abaralu"], 0.6)
 add(whoosh(), M["card"] - 0.05, 0.6); add(soft(), M["card"] + 0.15, 0.7); add(paper(0.3), M["card"] + 0.1, 0.5)
 add(birds(2.2), M["mochha"], 0.5, amb); add(hum(), M["mochha"] - 0.02, 0.6); add(scrub(E("T6") - M["mochha"], 3), M["mochha"], 0.5); add(ding(), M["jibone"], 0.5)
 add(thunk(), L("M2") - 0.15, 0.3); add(boing(), E("M2") + 0.05, 0.35)
-for i in range(3): add(step(), M["tool"] + 0.25 + i * 0.4, 1.1)
-add(tictoc(1.4), M["tool"], 0.5); add(lock(), M["tool"] + 1.4, 0.4)
+for i in range(3): add(step(), M["tool"] + 0.4 + i * 0.5, 1.1)
+add(tictoc(1.4), M["tool"], 0.5); 
 add(tictoc(1.0), M["dupur"], 0.7); add(clink(), M["dupur"] + 0.4, 0.6); add(clink(), L("M3") - 0.2, 0.9); add(clink(), L("M3") + 0.9, 0.6); add(ding(), M["roast"], 0.5)
-for i in range(4): add(step(), L("T7") + 0.1 + i * 0.4, 0.8)
-add(tictoc(1.2, 3), M["kata"] - 0.3, 0.5); add(spin(0.8), M["kata"] + 0.15, 0.45); add(lock(), M["kata"] + 1.0, 0.8); add(boing(), M["hashi"] + 0.05, 0.5)
-add(whoosh(), L("M4") - 0.35, 0.5); add(thunk(), L("M4") - 0.2, 0.5); add(paper(0.6), M["haat"], 0.6); add(pop(), M["haat"] + 0.35, 1.0); add(boing(), M["haat"] + 0.4, 0.6)
-for i in range(6): add(step(), M["fita"] + i * 0.3, 1.0)
-add(low(boing(), 1200), L("B4") + 0.4, 0.4); add(zing(0.8), M["opor"], 0.5); add(heart(), L("T8") - 0.25, 0.7)
-add(sweep(1300, 250, 0.5) * np.linspace(1, 0.3, int(0.5 * SR)) * 0.4, M["abar"] + 0.35, 0.9); add(sad(), M["abar"] + 0.75, 0.45)
-add(thunk(), M["dhulo"], 0.8); add(blow(), M["dhulo"] + 0.45, 1.1); add(boing(), M["dhulo"] + 1.2, 0.5)
+for i in range(4): add(step(), L("T7") + 0.1 + i * 0.5, 0.35)
+add(tictoc(1.2, 3), M["kata"] - 0.3, 0.35); add(spin(1.2), M["kata"] + 0.2, 0.2); add(lock(), M["kata"] + 1.45, 0.8); add(boing(), M["hashi"] + 0.05, 0.5)
+add(thunk(), M["dhulo"], 0.8); add(blow(), M["dhulo"] + 0.75, 1.1); add(boing(), M["dhulo"] + 1.55, 0.5)
 add(paper(), M["morao"], 0.7); add(paper(0.5), M["notun"] - 0.1, 0.9); add(fanfare(), M["notun"] + 0.3, 0.45)
-add(tictoc(1.4), M["chor"], 0.7); add(zing(1.1), M["chor"] + 0.35, 0.5); add(ding(), M["chor"] + 0.9, 0.35)
+add(tictoc(1.4), M["chor"], 0.7); add(zing(1.1), M["chor"] + 0.35, 0.5); add(ding(), M["chor"] + 1.0, 0.35)
 add(tring(), L("M6") - 0.75, 0.9)
-for k in ("dour1", "dour2"): add(patter(0.62, 13), M[k], 1.0); add(whoosh(), M[k] + 0.55, 0.6)
+add(patter(1.3, 12), M["dour1"], 1.0); add(whoosh(), M["dour1"] + 0.6, 0.6)
 add(sweep(300, 150, 0.7) * np.sin(np.pi * tt(0.7) / 0.7) * 0.4, M["dour1"] + 0.45, 0.6)
 add(whoosh(), M["kere"], 0.8); add(slap() * 0.5, M["kere"] + 0.15, 0.6); add(lock(), M["dhorle"] - 0.15, 0.9)
 add(tring(), M["jatra"] + 0.05, 0.8); add(birds(4.5), M["jatra"], 0.35, amb); add(fire(E("T10") - M["jatra"] + 1) * 0.5, M["jatra"], 0.15, amb)
 add(boing(), L("T10") + 1.1, 0.6)
 add(tring(), M["gate"], 0.7); add(thunk(), M["gate"] + 0.55, 0.5); add(ding(), L("M9") + 0.85, 0.5)
-add(scream(), M["kone"] + 0.12, 0.75); add(patter(0.7, 13), M["kone"] + 0.8, 0.9); add(thunk(), M["kone"] + 1.45, 0.9)
+add(scream(), M["kone"] + 0.12, 0.75); add(patter(0.8, 13), M["kone"] + 1.0, 0.9); add(thunk(), M["kone"] + 1.8, 0.9)
 add(clink(), L("D1") - 0.2, 0.5); add(boing(), E("D1") + 0.02, 0.4)
 add(suck(), M["ekhon"] - 0.35, 0.5); add(hit(), M["ekhon"] + 0.55, 0.6); add(tictoc(1.5, 2), M["jome"] + 0.3, 1.0); add(caw(), M["jome"] + 0.8, 0.4)
-for i, k in enumerate(("plus1", "plus2", "plus3")): add(spin(0.45), M[k], 0.8); add(stamp(), M[k] + 0.4, 0.6 + 0.1 * i); add(ding(), M[k] + 0.45, 0.5)
-add(patter(0.4, 7), M["upohar"], 0.6); add(paper(), M["upohar"] + 0.45, 1.0); add(zing(), L("K1") + 0.7, 0.4); add(hit(), M["apnader"], 0.5)
+for i, k in enumerate(("plus1", "plus2", "plus3")): add(spin(0.8), M[k] + 0.2, 0.8); add(stamp(), M[k] + 1.0, 0.6 + 0.1 * i); add(ding(), M[k] + 1.05, 0.5)
+add(patter(0.5, 7), M["upohar"], 0.6); add(paper(), M["upohar"] + 0.85, 1.0); add(zing(), L("K1") + 0.7, 0.4); add(hit(), M["apnader"], 0.5)
 add(caw(), M["chhad"] + 0.35, 0.5); add(sad(), M["chhad"] + 0.15, 0.4)
 add(rub(), M["faka"] + 0.95, 0.8); add(rub(), M["faka"] + 1.25, 0.6); add(low(thunk(), 900), M["faka"] + 1.75, 0.5)
 add(paper(0.35), L("T12") - 0.45, 0.4); add(soft(), L("T12") - 0.2, 0.5); add(soft(), E("B9") + 0.1, 0.6)
-add(dice(), M["khela"] + 0.1, 1.0); add(clap(0.6), M["khela"] + 0.7, 0.8); add(dice(), L("T13") + 1.4, 0.7); add(boing(), L("T13") + 2.3, 0.3)
-add(soft(), M["alo"], 0.6); add(crowd(E("T13") - M["alo"] + 0.8), M["alo"], 0.7, amb); add(lock(), M["alo"] + 0.3, 0.5)
-for i, p in enumerate((1.0, 1.35, 0.8)): add(growl(p, 1.0), M["pet"] + 0.1 + i * 0.32, 0.9)
-add(lock(), M["phone"] + 0.45, 0.8); add(bubbles(1.4), M["borpach"] - 0.3, 0.3, amb); add(pop(), M["borpach"] - 0.05, 0.5)
+add(dice(), M["khela"] + 0.1, 1.0); add(clap(0.6), M["khela"] + 0.7, 0.8); add(dice(), L("T13") + 1.4, 0.7); add(boing(), L("T13") + 2.6, 0.3)
+add(soft(), M["alo"], 0.6); add(crowd(E("T13") - M["alo"] + 0.8), M["alo"], 0.7, amb); add(lock(), M["alo"] + 0.6, 0.5)
+for i, p in enumerate((1.0, 1.35, 0.8)): add(growl(p, 1.0), M["pet"] + 0.1 + i * 0.45, 0.9)
+add(lock(), M["phone"] + 0.6, 0.8); add(bubbles(1.4), M["borpach"] - 0.3, 0.3, amb); add(pop(), M["borpach"] - 0.05, 0.5)
 add(boing(), M["takano"] + 0.3, 0.5); add(dice(), L("T14") - 0.55, 1.0)
 add(whoosh(), M["loop"] - 0.1, 0.8); add(ding(), M["loop"] + 0.1, 0.5); add(thug(), END - 0.45, 0.6, sting)
 for x in BIG: add(pop(), x[1], 0.3)
@@ -337,9 +328,8 @@ section(L("T5") - 0.2, L("M1") - 0.1, SNEAK, 1.7, "sneak", 0.9)
 section(M["card"], L("M2") - 0.1, HAPPY, 1.3, "sneak", 1.1)
 section(M["tool"], M["dupur"], SNEAK, 1.2, "sneak", 1.0)
 section(L("B3"), L("T7") - 0.1, HAPPY, 1.6, "sneak", 0.9)
-section(L("T7"), L("M4") - 0.4, SNEAK, 1.2, "sneak", 1.1)
-section(L("M4"), M["dhulo"], HAPPY, 1.1, "sneak", 1.1)
-section(L("M5"), M["chor"], HAPPY, 1.4, "sneak", 1.0)
+section(L("T7") - 0.6, M["dhulo"] - 0.1, SNEAK, 1.2, "sneak", 1.1)
+section(M["dhulo"], M["chor"], HAPPY, 1.4, "sneak", 1.0)
 section(M["chor"], L("M6") - 0.4, SNEAK, 1.0, "sneak", 1.1)
 section(L("M6") - 0.3, M["jatra"], HAPPY, 0.95, "sneak", 1.1)
 section(M["jatra"], M["gate"], HAPPY, 1.4, "sneak", 1.0)
@@ -348,7 +338,7 @@ section(L("D1") - 0.2, M["ekhon"], SNEAK, 1.7, "sneak", 0.8)
 section(M["plus1"], M["upohar"], SNEAK, 1.0, "sneak", 1.0)
 section(L("K1"), M["chhad"], HAPPY, 1.4, "sneak", 0.9)
 section(L("T12") - 0.5, M["khela"] + 0.2, WARM, 3.0, "pad", 1.0)
-section(M["khela"], M["pet"] - 0.05, WARM, 2.4, "piano", 1.5)
+section(M["khela"], M["pet"] - 0.05, WARM, 2.4, "piano", 1.2)
 section(L("G1") - 0.2, M["loop"], SNEAK, 1.3, "sneak", 0.9)
 section(M["loop"], END, HAPPY, 1.3, "sneak", 1.2)
 
@@ -370,6 +360,6 @@ subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-
 q = lambda x, a, b: round(20 * np.log10(np.sqrt(np.mean(x[int(a * SR):int(b * SR)] ** 2)) + 1e-9), 1)
 print("hits", [q(full, h, h + 0.4) for h in HITS], "| first line", q(full, L("T1"), E("T1")), "| whole voice", q(full, L("T2"), E("T14")))
 print("frames", total, "end", round(END, 2)); print(M)
-over = [(l["k"], round(20 * np.log10(np.sqrt(np.mean(bed[int(l["a"] * SR):int(l["b"] * SR)] ** 2)) / np.sqrt(np.mean(voice[int(l["a"] * SR):int(l["b"] * SR)] ** 2))), 1)) for l in lines]
+over = [(l["k"], round(20 * np.log10(np.sqrt(np.mean(bed[int(l["a"] * SR):int(l["b"] * SR)] ** 2)) / np.sqrt(np.mean(voice[int(l["a"] * SR):int(l["b"] * SR)] ** 2))), 1)) for l in lines if l["k"] != "B9"]
 print("bed under each line (dB), loudest first:", [(k, float(d)) for k, d in sorted(over, key=lambda z: -z[1])[:8]])
 

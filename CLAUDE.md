@@ -27,6 +27,7 @@ The repo is **public**: no passwords, keys, email addresses, private files, othe
 - **Voices:** ElevenLabs `eleven_v4`, one take per character, never repeat a generation to retry, light voice tags, plain spelling. মিতু = Snigdha raised 3.73 semitones.
 - **Text:** Hind Siliguri; no running captions; no word shown twice; labels once; short big joke texts on solo shots; strong contrast.
 - **Picture:** no empty screens; sunbursts only on punchy beats, emotional moments plain; women in saree with head covered, no nose ring; no goat ears or horns on মিতু; avatar outro + "কমেন্টে লিখুন"; under 3:00.
+- **Pace:** slow and steady. Each event finishes and rests before the next starts; if it does not fit under 3:00, drop side jokes instead of rushing.
 - **Sound:** music and effects at least 10 dB under the voice; a sound that a line mentions must be heard.
 - **Before sending a render:** contact-sheet the whole video, fix every weak screen, and check the length, the sound and the title tag.
 

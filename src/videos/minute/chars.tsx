@@ -91,6 +91,18 @@ export const RubberClock: React.FC<At & { melt?: number }> = ({ melt = 1, ...p }
     </g>
   );
 };
+/** hook clock: the marked slice is "five minutes"; the hand carries it round to a whole hour. `m` = minute the hand points at (5..60) */
+export const MarkedClock: React.FC<At & { m: number; glow?: number }> = ({ m, glow = 0, ...p }) => {
+  const a = (Math.min(m, 59.99) * 6 * Math.PI) / 180, R = 72, full = m >= 59.9;
+  return (
+    <g transform={tf(p)} {...J}>
+      <circle r={96} fill="#e8434f" strokeWidth={8} /><circle r={R + 4} fill="#fff" strokeWidth={5} />
+      {full ? <circle r={R} fill="#ffd034" stroke="none" /> : <path d={`M0 0 V${-R} A${R} ${R} 0 ${m > 30 ? 1 : 0} 1 ${Math.sin(a) * R} ${-Math.cos(a) * R}Z`} fill="#ffd034" strokeWidth={3 + 2 * glow} />}
+      {Array.from({ length: 12 }, (_, i) => <path key={i} transform={`rotate(${i * 30})`} d="M0 -64 V-54" strokeWidth={i % 3 ? 5 : 8} />)}
+      <path transform={`rotate(${m / 2})`} d="M0 6 V-34" strokeWidth={11} /><g transform={`rotate(${m * 6})`}><path d="M0 12 V-56" strokeWidth={12} /><path d="M0 8 V-54" stroke="#e02f3c" strokeWidth={5} /></g><circle r={8} fill={INK} stroke="none" />
+    </g>
+  );
+};
 /** মিতু's book of five minutes */
 export const Namta: React.FC<At> = (p) => (
   <g transform={tf(p)} {...J}>

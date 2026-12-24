@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 44100
+TEMPO = 0.91  # v2: everybody speaks a little slower, same pitch
 HERE = Path(__file__).parent
 # starts of the lines in each take. T = মিতু, M = মা, B = বাবা, D = decorator, K = bride's father, G = groom (heard through a phone)
 STARTS = {
@@ -20,18 +21,21 @@ FX = {
     "mitu": ("mitu", f"rubberband=pitch={2 ** (3.73 / 12):.4f}:pitchq=quality"),  # Snigdha raised 3.73 semitones, the মিতু the user picked
     "bor": ("bor", "highpass=f=350,lowpass=f=3600,acompressor=threshold=-24dB:ratio=3"),
 }
-# numbers are pauses in seconds: longer ones leave room for a picture, a look or a sound
-ORDER = ["T1", 0.6, "B1", 1.2, "T2", 0.3, "B2", 2.0, "T3", 0.8, "T4", 1.3, "T5", 0.9, "M1", 1.6,
-         "T6", 0.5, "M2", 1.9, "B3", 0.4, "M3", 1.4, "T7", 1.7,
-         "M4", 1.4, "B4", 0.3, "T8", 1.6, "M5", 0.5, "B5", 1.9,
-         "M6", 1.3, "M7", 1.4, "M8", 1.3, "T9", 0.6, "B6", 0.5, "T10", 1.6,
-         "M9", 0.8, "D1", 0.4, "B7", 0.5, "D2", 1.6, "T11", 0.7, "B8", 0.9, "M10", 1.6, "K1", 2.4,
-         "T12", 1.1, "B9", 2.2, "T13", 2.2, "G1", 1.4, "T14", 1.6]
-assert sorted(y for x in ORDER if not isinstance(x, (int, float)) for y in ([x] if isinstance(x, str) else x)) == sorted(LINES)
+# numbers are pauses in seconds: every event finishes, then a breath, then the next one
+ORDER = ["T1", 1.4, "B1", 1.8, "T2", 0.5, "B2", 5.0, "T3", 1.4, "T4", 1.9, "T5", 1.3, "M1", 3.6,
+         "T6", 0.8, "M2", 3.8, "B3", 0.7, "M3", 2.2, "T7", 3.8, "M5", 0.9, "B5", 4.8,
+         "M6", 2.1, "M8", 2.0, "T9", 0.9, "B6", 1.1, "T10", 3.1,
+         "M9", 2.7, "D1", 0.7, "B7", 0.7, "D2", 2.8, "T11", 2.3, "B8", 2.3, "M10", 3.4, "K1", 4.8,
+         "T12", 1.4, "B9", 3.0, "T13", 4.3, "G1", 2.3, "T14", 1.6]
+DROPPED = {"M4", "B4", "T8", "M7"}  # saree hill, pajama string, the lock: side jokes, cut in v2 so the rest can breathe
+# extra silence inside a line, before the word at this second of the take
+BREAK = {"T1": [(1.76, 0.3)], "T3": [(8.44, 0.4)], "T5": [(16.48, 0.3), (18.16, 0.45), (19.52, 0.45)], "M3": [(7.0, 0.0)], "T7": [(26.93, 0.45)],
+         "M8": [(17.12, 0.25)], "D2": [(4.16, 0.45)], "K1": [(3.44, 0.4)], "T13": [(46.32, 0.6)]}
+assert sorted([x for x in ORDER if isinstance(x, str)] + list(DROPPED)) == sorted(LINES)
 
 def load(n):
     src, fx = FX.get(n, (n, "anull"))
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(HERE / "vo" / f"{src}.mp3"), "-af", fx, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(HERE / "vo" / f"{src}.mp3"), "-af", fx + f",rubberband=tempo={TEMPO}:pitchq=quality", "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).astype(np.float64)
 
 def level(a):
@@ -48,28 +52,30 @@ def quiet(a, t):
     return c[np.argmin([np.sum(a[int(x * SR):int(x * SR) + n] ** 2) for x in c])] + 0.01
 
 def cut(k):
+    """the line, slowed, with its inner breaths; also [second in the take, second in the line] pairs for the picture"""
     take, s, e = LINES[k]
-    a = audio[take]; s, e = quiet(a, s), quiet(a, e)
+    a = audio[take]; s, e = quiet(a, s / TEMPO), quiet(a, e / TEMPO)
     x = a[int(s * SR):int(e * SR)].copy()
     env = np.flatnonzero(np.abs(x) > 0.01)
     i, j = max(env[0] - int(0.04 * SR), 0), min(env[-1] + int(0.10 * SR), len(x))
     edge = [np.sqrt((x[p:p + 441] ** 2).mean()) for p in (i, max(j - 441, 0))]  # should be near zero: no clipped word
-    x = x[i:j]; f = int(0.012 * SR)
-    x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
-    return x * np.clip(0.12 / level(x), 0.6, 1.8), s + i / SR, max(edge)
+    x = x[i:j] * np.clip(0.12 / level(x[i:j]), 0.6, 1.8); s += i / SR; f = int(0.012 * SR)
+    at = [0] + [int((quiet(a, b / TEMPO) - s) * SR) for b, d in BREAK.get(k, []) if d] + [len(x)]
+    gaps = [0] + [d for _, d in BREAK.get(k, []) if d]
+    y, m, n = [], [], 0
+    for q, g in enumerate(gaps):
+        z = x[at[q]:at[q + 1]].copy(); z[:f] *= np.linspace(0, 1, f); z[-f:] *= np.linspace(1, 0, f)
+        if q: edge.append(np.sqrt((x[at[q] - 220:at[q] + 220] ** 2).mean()))
+        y += [np.zeros(int(g * SR)), z]; n += int(g * SR); m.append([round((s + at[q] / SR) * TEMPO, 3), round(n / SR, 3)]); n += len(z)
+    return np.concatenate(y), s * TEMPO, max(edge), m
 
 out, where, t = [], {}, 0.0
 for it in ORDER:
     if isinstance(it, (int, float)):
         out.append(np.zeros(int(it * SR))); t += it; continue
-    parts = []
-    for k in [it] if isinstance(it, str) else it:
-        x, src, edge = cut(k)
-        where[k] = {"take": LINES[k][0], "src": round(src, 3), "at": round(t, 3), "dur": round(len(x) / SR, 3), "edge": round(edge, 3)}
-        parts.append(x)
-    y = np.zeros(max(map(len, parts)))
-    for x in parts: y[:len(x)] += x * (1 if len(parts) == 1 else 0.75)
-    out.append(y); t += len(y) / SR
+    x, src, edge, m = cut(it)
+    where[it] = {"take": LINES[it][0], "src": round(src, 3), "at": round(t, 3), "dur": round(len(x) / SR, 3), "edge": round(edge, 3), "map": m, "tempo": TEMPO}
+    out.append(x); t += len(x) / SR
 mix = np.concatenate(out)
 mix = (mix / max(1, np.abs(mix).max() / 0.95)).astype(np.float32)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", str(HERE / "vo_full.wav")], input=mix.tobytes(), check=True)

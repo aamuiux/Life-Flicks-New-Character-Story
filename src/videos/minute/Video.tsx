@@ -9,10 +9,10 @@ import { HIND } from "../dorji/font";
 import { Clock, FrontDoor, Lap, Table, Time } from "../babama/set";
 import { MituKit } from "../babama/chars";
 import { Handbag, MaKit, CHOKH, RonirMaKit } from "../chokh/chars";
-import { Garment, Room } from "../chokh/set";
+import { Room } from "../chokh/set";
 import { Ladder, Rickshaw } from "../bondhu/set";
 import { Hand, Note } from "../humki/set";
-import { CupSet, Dice, EarPhone, FacePack, Fist, Foam, Gate, GiftBox, Goti, KoneKit, KonerBabaKit, LetterHo, Ludo, MINUTE, Namta, OnePotato, Pajama, RubberClock, SareeHill, Spoon, Stage } from "./chars";
+import { CupSet, Dice, EarPhone, FacePack, Fist, Foam, Gate, GiftBox, Goti, KoneKit, KonerBabaKit, LetterHo, Ludo, MINUTE, Namta, OnePotato, MarkedClock, Spoon, Stage } from "./chars";
 import { Bath, Battery, Chair, CLOCK, Home, Invite, Plate, Pot, Road, School, Stool, SunBaba, WedHall } from "./set";
 import timing from "./timing.json";
 
@@ -90,27 +90,32 @@ const SchoolBag: React.FC = () => <g {...J}><path d="M-50 -322 L-62 -190 M50 -32
 const Sky: React.FC<{ warm?: boolean }> = ({ warm }) => <g><rect x={-400} y={-500} width={1880} height={3000} fill={warm ? "#a9e0f2" : "#8fd6f5"} /><circle cx={150} cy={690} r={78} fill="#ffd62e" stroke={INK} strokeWidth={8} /><path d="M-400 1330 Q100 1230 540 1310 T1480 1290 V2600 H-400Z" fill="#8acb72" stroke={INK} strokeWidth={8} /><path d="M-400 1560 Q540 1500 1480 1560 V2600 H-400Z" fill="#e2c795" stroke={INK} strokeWidth={8} /></g>;
 
 /* ---------- hook ---------- */
-const V0 = L("T1") - 0.1;
-const HOOK_OUT = LE("T1") + 0.2;
+const HOOK_OUT = LE("T1") + 0.95;
+const BN = "০১২৩৪৫৬৭৮৯";
+/** five minutes stay marked on the clock; on "এক ঘণ্টা" the hand runs all the way round */
 const hook = (t: number): Shot => {
-  const k = HITS.reduce((s, h, i) => (t >= h ? s + [0.7, 0.8, 1.4][i] * Math.exp(-(t - h) * 9) : s), 0);
-  const back = ramp(t, V0 - 0.1, V0 + 0.6), n = HITS.filter((h) => t >= h).length;
-  const melt = 0.12 * n + 0.75 * ramp(t, M.ekghonta - 0.1, M.ekghonta + 1.25) + (t > V0 ? wave(t, 9, 0.04) : 0);
+  const k = HITS.reduce((s, h, i) => (t >= h ? s + [0.6, 0.7, 1.2][i] * Math.exp(-(t - h) * 9) : s), 0);
+  const q = ramp(t, M.ekghonta, M.ekghonta + 1.7), m = 5 + 55 * q, said = t > L("T1") && t < M.ekghonta, done = pop(t, M.ekghonta + 1.7, 9), hour = t >= M.ekghonta + 1.7;
+  const mins = Math.round(m).toString().replace(/\d/g, (d) => BN[+d]);
   return {
-    cam: { x: 390 + 150 * back + Math.sin(t * 95) * 10 * k, y: 1180 - 210 * back + Math.cos(t * 80) * 10 * k, z: (1.75 + 0.08 * n) * (1 - back) + 1.0 * back + 0.06 * k },
+    cam: { x: 540 + Math.sin(t * 95) * 9 * k, y: 1000 + Math.cos(t * 80) * 9 * k, z: 1.04 + 0.05 * k },
     world: (
       <g>
         <Room bare />
-        <rect x={-400} y={-500} width={1880} height={3000} fill="#2a2466" opacity={0.62 - 0.3 * back} />
-        {A(t, "mitu", { x: 300, y: 2010, s: 1.5, face: "shock", gaze: 1, open: 0, tilt: 8, pose: POSES.headHold })}
-        <g transform={`rotate(${wave(t, 40, 1.4) * Math.min(1, k)} 400 1040)`}><RubberClock at={[400, 1040]} s={3.05} melt={melt} /></g>
+        <rect x={-400} y={-500} width={1880} height={3000} fill="#2a2466" opacity={0.42} />
+        {A(t, "mitu", { x: 270, y: 2200, s: 1.45, face: q > 0.25 ? "shock" : "smile", gaze: 1, open: 0, tilt: q > 0.25 ? 6 : 0, pose: q > 0.25 ? POSES.headHold : POSES.down })}
+        <MarkedClock at={[540, 985]} s={3.5} m={m} glow={said ? hop(t, 6, 1) : 0} />
+        <g transform={`translate(745 1560) rotate(-4) scale(${hour ? 0.9 + 0.2 * done : 1 + (said ? hop(t, 6, 0.05) : 0)})`}>
+          <rect x={-235} y={-105} width={470} height={210} rx={44} fill={hour ? "#e02f3c" : "#ffd034"} stroke={INK} strokeWidth={14} />
+          <text y={46} textAnchor="middle" fontSize={hour ? 138 : m >= 9.5 ? 106 : 122} fontWeight={700} fontFamily={HIND} fill={hour ? "#fff" : INK}>{hour ? "১ ঘণ্টা" : `${mins} মিনিট`}</text>
+        </g>
       </g>
     ),
-    over: <><AbsoluteFill style={{ background: "#fff", opacity: t >= HITS[2] ? 0.45 * Math.exp(-(t - HITS[2]) * 9) : 0 }} /><HookTitle t={t} /></>,
+    over: <><AbsoluteFill style={{ background: "#fff", opacity: t >= HITS[2] ? 0.4 * Math.exp(-(t - HITS[2]) * 9) : 0 }} /><HookTitle t={t} /></>,
   };
 };
 const HookTitle: React.FC<{ t: number }> = ({ t }) => {
-  const out = ramp(t, LE("T1") - 0.05, LE("T1") + 0.2);
+  const out = ramp(t, HOOK_OUT - 0.25, HOOK_OUT);
   if (out >= 1) return null;
   const land = (i: number, from: number) => ({ opacity: t >= HITS[i] || t > END - 0.45 ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
   const a = land(0, 1.35), b = land(1, 1.6), c = land(2, 1.7);
@@ -134,7 +139,7 @@ const foamCall = (t: number): Shot => ({
 const askLudo = (t: number): Shot => {
   const go = ramp(t, L("B2") + 0.75, M.ghum), y = 1800 - hop(t, 9, 14) * (go > 0 && go < 1 ? 1 : 0);
   return {
-    cam: push(HM, t, L("T2") - 0.3, M.ghum),
+    cam: push(HM, t, L("T2") - 0.8, M.ghum),
     world: (
       <g>
         <Home h={4} />
@@ -145,7 +150,7 @@ const askLudo = (t: number): Shot => {
   };
 };
 const fellAsleep = (t: number): Shot => {
-  const q = lin(t, M.ghum, M.ghum + 1.0), time: Time = q < 0.3 ? "day" : q < 0.7 ? "evening" : "night";
+  const q = lin(t, M.ghum + 0.2, M.ghum + 1.6), time: Time = q < 0.3 ? "day" : q < 0.7 ? "evening" : "night";
   return {
     cam: push(HM, t, M.ghum, M.khata),
     world: (
@@ -153,7 +158,7 @@ const fellAsleep = (t: number): Shot => {
         <Home h={4 + Math.floor(6 * q)} m={((6 * q) % 1) * 60} time={time} />
         <Ludo at={[760, 1750]} s={2.3} flat /><Goti at={[700, 1740]} s={1.7} c="#e8434f" /><Goti at={[850, 1770]} s={1.7} c="#ffd034" /><Dice at={[590, 1836]} s={1.5} r={14} />
         {Sit(t, "mitu", { x: 330, y: 1810, s: 1.7, face: "sleepy", tilt: 14 + wave(t, 2, 3), open: 0, pose: { l: [-112, -190], r: [112, -190] } })}
-        <rect x={-400} y={-500} width={1880} height={3000} fill="#1b1c58" opacity={0.5 * ramp(t, M.ghum + 0.3, M.ghum + 1)} />
+        <rect x={-400} y={-500} width={1880} height={3000} fill="#1b1c58" opacity={0.5 * ramp(t, M.ghum + 0.5, M.ghum + 1.5)} />
         <Zzz t={t} x={480} y={1080} />
       </g>
     ),
@@ -177,7 +182,7 @@ const doorChat = (t: number): Shot => {
         <FrontDoor open={1} time={late > 0.75 ? "night" : late > 0.4 ? "evening" : "day"} wall={["#ffc9a3", "#f0a981", "#ffd8bb"]} />
         <Char look={neighbour} seed={7} x={720} y={1640} s={1.55} frame={t * FPS} face="happy" mouth={talk ? hop(t, 13, 0.8) : 0} gaze={-1} pose={talk ? { l: [-150, -330 + wave(t, 9, 30)], r: [66, -200], re: [158, -232] } : POSES.hipR} front={<RonirMaKit />} />
         {A(t, "ma", { x: 390, y: 1770, s: 1.75, face: bye ? "smile" : "happy", gaze: bye ? -1 : 1, open: bye ? hop(t, 9, 0.7) : talk ? hop(t + 1, 11, 0.8) : 0, stride: bye ? 14 : 5, pose: bye ? { l: [-170, -430 + wave(t, 16, 26)], le: [-164, -300], r: [112, -170] } : { l: [-112, -170], r: [156, -320 + wave(t, 10, 34)], re: [160, -230] } })}
-        {talk && Array.from({ length: 4 }, (_, i) => { const at = M.tarpor + 0.15 + i * 0.5; return <Chat key={i} x={[180, 510, 890, 700][i]} y={[870, 800, 805, 715][i] - late * 12} s={pop(t, at, 10) * 0.88} c={i % 2 ? "#8ff0d0" : "#ffe27a"} n={i + Math.floor(t * 5)} />; })}
+        {talk && Array.from({ length: 4 }, (_, i) => { const at = M.tarpor + 0.2 + i * 0.75; return <Chat key={i} x={[180, 510, 890, 700][i]} y={[870, 800, 805, 715][i] - late * 12} s={pop(t, at, 10) * 0.88} c={i % 2 ? "#8ff0d0" : "#ffe27a"} n={i + Math.floor(t * 5)} />; })}
         {Sit(t, "mitu", { x: 850, y: 1900, s: 1.35, face: talk ? "sleepy" : "flat", tilt: talk ? 10 + wave(t, 2.4, 9) : 0, open: 0, pose: BELLY, front: <SchoolBag /> })}
       </g>
     ),
@@ -195,10 +200,10 @@ const schoolShut = (t: number): Shot => ({
   world: <g><Sky /><School x={540} y={1560} s={1.12} />{A(t, "mitu", { x: 540, y: 1890 - 60 * Math.exp(-Math.max(0, t - M.chuti) * 7), s: 1.35, face: t > M.chuti + 0.6 ? "sheepish" : "shock", open: 0, pose: t > M.chuti + 0.6 ? POSES.shrug : POSES.headHold, front: <SchoolBag /> })}</g>,
 });
 const lastWedding = (t: number): Shot => {
-  const q = ramp(t, L("T5") - 0.3, L("T5") + 1.1), see = t > M.hari - 0.3, st = q < 1 ? wave(t, 11, 16) : 0, y = 1790 - (q < 1 ? hop(t, 11, 12) : 0);
+  const q = ramp(t, L("T5") - 0.9, L("T5") + 1.0), see = t > M.hari - 0.3, st = q < 1 ? wave(t, 11, 16) : 0, y = 1790 - (q < 1 ? hop(t, 11, 12) : 0);
   const scrubX = wave(t, 16, 30);
   return {
-    cam: { x: 480 + 40 * lin(t, L("T5"), M.ekta), y: 1310, z: 1.2 },
+    cam: { x: 480 + 40 * lin(t, L("T5") - 0.9, M.ekta), y: 1310, z: 1.2 },
     world: (
       <g>
         <WedHall lit={0} gy={690} />
@@ -215,7 +220,7 @@ const lastWedding = (t: number): Shot => {
 };
 const potato = (t: number): Shot => ({
   cam: push(MID, t, M.ekta, L("M1"), 0.07),
-  world: <g><rect x={-400} y={-500} width={1880} height={3000} fill="#e8434f" />{Array.from({ length: 13 }, (_, i) => <g key={i}><rect x={-400 + i * 160} y={-500} width={64} height={3000} fill="#fff" opacity={0.28} /><rect x={-400} y={-500 + i * 200} width={1880} height={80} fill="#fff" opacity={0.28} /></g>)}<g transform={`translate(${t > M.tinjon + 0.5 && t < M.tinjon + 1 ? wave(t, 60, 10) : 0} 0)`}><OnePotato at={[540, 1110]} s={3.9 * (0.6 + 0.4 * pop(t, M.ekta - 0.05, 10))} k={ramp(t, M.tinjon, M.tinjon + 0.55)} /></g></g>,
+  world: <g><rect x={-400} y={-500} width={1880} height={3000} fill="#e8434f" />{Array.from({ length: 13 }, (_, i) => <g key={i}><rect x={-400 + i * 160} y={-500} width={64} height={3000} fill="#fff" opacity={0.28} /><rect x={-400} y={-500 + i * 200} width={1880} height={80} fill="#fff" opacity={0.28} /></g>)}<g transform={`translate(${t > M.tinjon + 0.9 && t < M.tinjon + 1.4 ? wave(t, 60, 10) : 0} 0)`}><OnePotato at={[540, 1110]} s={3.9 * (0.6 + 0.4 * pop(t, M.ekta - 0.05, 10))} k={ramp(t, M.tinjon, M.tinjon + 0.95)} /></g></g>,
 });
 const potatoThreat = (t: number): Shot => ({
   cam: { ...push(MID, t, L("M1"), LE("M1"), 0.08), x: 540 + wave(t, 90, 12) * Math.exp(-Math.max(0, t - M.abaralu) * 6) * (t > M.abaralu ? 1 : 0) },
@@ -226,7 +231,7 @@ const potatoThreat = (t: number): Shot => ({
 const card = (t: number): Shot => ({ cam: push(MID, t, M.card, M.mochha, 0.06), world: <g><Burst a="#2fa89a" b="#3fb8a9" t={t} cy={960} /><Invite x={540} y={960 - 1500 * (1 - pop(t, M.card - 0.02, 13))} s={1.42} r={-4 + 6 * (1 - pop(t, M.card, 9))} /></g> });
 const ST = { x: 610, y: 1800, s: 1.45, top: 1800 - 236 * 1.45 };
 const wipe = (t: number): Shot => {
-  const w = wave(t, 9, 1), ma = ramp(t, L("M2") - 0.55, L("M2") - 0.05), hx = (CLOCK.x + 40 * w - ST.x) / 1.55, hy = (CLOCK.y + 34 * Math.cos(t * 9) - ST.top) / 1.55;
+  const w = wave(t, 9, 1), ma = ramp(t, L("M2") - 0.75, L("M2") - 0.05), hx = (CLOCK.x + 40 * w - ST.x) / 1.55, hy = (CLOCK.y + 34 * Math.cos(t * 9) - ST.top) / 1.55;
   const sus = t > LE("T6") + 0.1;
   return {
     cam: push(HM, t, M.mochha, M.tool, 0.04),
@@ -245,7 +250,7 @@ const wipe = (t: number): Shot => {
 };
 /** clue: nobody says a word about this */
 const maBattery = (t: number): Shot => {
-  const q = [0.3, 0.7].reduce((s, d) => s + ramp(t, M.tool + d, M.tool + d + 0.22) / 2, 0), out = ramp(t, M.tool + 1.0, M.dupur + 0.3);
+  const q = [0.45, 0.95].reduce((s, d) => s + ramp(t, M.tool + d, M.tool + d + 0.28) / 2, 0), out = ramp(t, M.tool + 1.5, M.dupur + 0.35);
   return {
     cam: push(HM, t, M.tool, M.dupur, 0.05),
     world: (
@@ -258,7 +263,7 @@ const maBattery = (t: number): Shot => {
   };
 };
 const lunch = (t: number): Shot => {
-  const take = (i: number) => ramp(t, L("M3") + 0.1 + i * 0.4, L("M3") + 0.42 + i * 0.4), glad = t > L("M3") - 0.15;
+  const take = (i: number) => ramp(t, L("M3") + 0.2 + i * 0.5, L("M3") + 0.65 + i * 0.5), glad = t > L("M3") - 0.15;
   return {
     cam: push(HM, t, M.dupur, M.roast, 0.05),
     world: (
@@ -291,7 +296,7 @@ const roast = (t: number): Shot => {
   };
 };
 const tiptoe = (t: number): Shot => {
-  const a = L("T7") - 0.35, walk = lin(t, a, a + 1.35), up = ramp(t, a + 1.45, a + 1.8), back = ramp(t, a + 1.9, a + 2.3);
+  const a = L("T7") - 0.7, k0 = M.kata - 1.35, walk = lin(t, a, k0), up = ramp(t, k0 + 0.1, k0 + 0.55), back = ramp(t, k0 + 0.65, k0 + 1.1);
   return {
     cam: push(HM, t, a, M.kata, 0.1),
     world: (
@@ -304,76 +309,22 @@ const tiptoe = (t: number): Shot => {
   };
 };
 const cutClock = (t: number): Shot => {
-  const q = ramp(t, M.kata + 0.15, M.kata + 0.95), a = ((30 + 60 * q) * 6 * Math.PI) / 180, s = 5, tip = [540 + Math.sin(a) * 50 * s, 1030 - Math.cos(a) * 50 * s];
+  const q = ramp(t, M.kata + 0.2, M.kata + 1.4), a = ((30 + 60 * q) * 6 * Math.PI) / 180, s = 5, tip = [540 + Math.sin(a) * 50 * s, 1030 - Math.cos(a) * 50 * s];
   return {
     cam: push(MID, t, M.kata, M.hashi, 0.06),
     world: <g><Room plain /><Clock x={540} y={1030} s={s} h={2} m={30 + 60 * q} /><g transform={`translate(${tip[0] + 45} ${tip[1] + 335}) rotate(-90) scale(1.25)`}><Hand point skin={MINUTE.mitu.skin} sleeve="#ff7f5c" /></g></g>,
   };
 };
-const slyMitu = (t: number): Shot => ({ cam: push(MID, t, M.hashi, L("M4"), 0.08), world: <g><Burst a="#35a06a" b="#45b07a" t={t} />{A(t, "mitu", { x: 540, y: 1790, s: 2.2, face: "sly", open: 0, tilt: wave(t, 5, 5), pose: { l: [-30, -290 + wave(t, 16, 9)], le: [-140, -220], r: [30, -290 - wave(t, 16, 9)], re: [140, -220] } })}</g> });
+const slyMitu = (t: number): Shot => ({ cam: push(MID, t, M.hashi, M.dhulo, 0.08), world: <g><Burst a="#35a06a" b="#45b07a" t={t} />{A(t, "mitu", { x: 540, y: 1790, s: 2.2, face: "sly", open: 0, tilt: wave(t, 5, 5), pose: { l: [-30, -290 + wave(t, 16, 9)], le: [-140, -220], r: [30, -290 - wave(t, 16, 9)], re: [140, -220] } })}</g> });
 
 /* ---------- getting ready ---------- */
-const hill = (t: number): Shot => {
-  const shake = t > LE("M4") - 0.1 ? wave(t, 38, 9) : 0, arm = t > M.haat + 0.35;
-  return {
-    cam: push(HM, t, L("M4") - 0.4, M.fita, 0.05),
-    world: (
-      <g>
-        <Room plain />
-        <SareeHill at={[490 + shake, 1700]} s={4.3} arm={arm} />
-        {A(t, "ma", { x: 310, y: 1860, s: 1.7, face: arm ? "shock" : "sad", gaze: arm ? 1 : 0, tilt: arm ? 0 : wave(t, 4, 5), pose: arm ? POSES.chest : POSES.shrug })}
-      </g>
-    ),
-  };
-};
-const babaBare: Look = { ...MINUTE.babaParty, legs: MINUTE.baba.skin, shorts: "#3f9be0", barefoot: MINUTE.baba.skin };
-const hopping = (t: number): Shot => {
-  const h = hop(t, 10.5, 60);
-  return {
-    cam: push(HM, t, M.fita, L("T8")),
-    world: (
-      <g>
-        <Room plain /><Clock x={830} y={800} s={1.3} h={5} m={40} />
-        {A(t, "baba", { x: 400, y: 1820 - h, s: 1.85, look: babaBare, face: "shock", tilt: wave(t, 10, 5), stride: wave(t, 10.5, 9), pose: { l: [-92, -196], le: [-160, -250], r: [92, -196], re: [160, -250] }, front: <><g transform="translate(0 -120)"><g transform="scale(1.7 1.35)"><Garment c="#ffffff" pants /></g><path d="M-18 -96 q-20 -26 -38 -6" stroke={INK} strokeWidth={13} fill="none" /><path d="M-18 -96 q-20 -26 -38 -6" stroke="#e8434f" strokeWidth={6} fill="none" /></g><Fist at={[-86, -200]} skin={MINUTE.baba.skin} /><Fist at={[86, -200]} skin={MINUTE.baba.skin} /></> })}
-        {A(t, "mitu", { x: 850, y: 1840, s: 1.5, face: "flat", gaze: -1, open: 0, party: true, pose: POSES.hips })}
-      </g>
-    ),
-  };
-};
-const Pen: React.FC<{ s?: number }> = ({ s = 1 }) => <g transform={`scale(${s})`} {...J}><rect x={-13} y={-110} width={26} height={100} rx={7} fill="#3f9be0" strokeWidth={7} /><path d="M-13 -110 L0 -142 L13 -110Z" fill="#ffd34d" strokeWidth={6} /><path d="M0 -10 q-30 44 10 70 q34 26 4 66" stroke={INK} strokeWidth={13} fill="none" /><path d="M0 -10 q-30 44 10 70 q34 26 4 66" stroke="#e8434f" strokeWidth={6} fill="none" /></g>;
-const surgeon = (t: number): Shot => ({
-  cam: push(MID, t, L("T8") - 0.3, M.abar, 0.08),
-  world: (
-    <g>
-      <Burst a="#3f8fc4" b="#4f9fd2" t={t} />
-      {A(t, "mitu", { x: 540, y: 1790, s: 2.15, party: true, face: "angry", tilt: wave(t, 3, 2), pose: { l: [-150, -400], le: [-168, -280], r: [150, -400], re: [168, -280] }, front: <>
-        <g transform="translate(0 -428)" {...J}><path d="M-104 -44 C-110 -150 110 -150 104 -44 Q0 -84 -104 -44Z" fill="#8fe0c8" strokeWidth={7} /><rect x={-15} y={-114} width={30} height={42} fill="#e02f3c" stroke="none" /><rect x={-22} y={-104} width={44} height={20} fill="#e02f3c" stroke="none" /></g>
-        <g transform="translate(150 -400)"><Pen /></g><g transform="translate(-150 -400)" {...J}><path d="M-22 -110 L6 0 M18 -112 L2 0" strokeWidth={17} /><path d="M-22 -110 L6 0 M18 -112 L2 0" stroke="#cfd6e2" strokeWidth={7} /></g><Fist at={[150, -400]} skin={MINUTE.mitu.skin} /><Fist at={[-150, -400]} skin={MINUTE.mitu.skin} /></> })}
-    </g>
-  ),
-});
-const swallowed = (t: number): Shot => {
-  const q = ramp(t, M.abar + 0.05, M.abar + 0.5), d = "M430 700 Q330 560 250 700 Q200 830 110 760";
-  return {
-    cam: MID,
-    world: (
-      <g>
-        <rect x={-400} y={-500} width={1880} height={3000} fill="#f4b545" />
-        <g transform="translate(540 900) scale(4.6 6)"><g {...J} strokeWidth={3}><path d="M-86 -72 H86 L100 90 H16 L0 14 L-16 90 H-100Z" fill="#fff" /><path d="M-87 -50 H87" fill="none" /></g></g>
-        <g transform="translate(0 -130)"><path d={d} fill="none" stroke={INK} strokeWidth={46} strokeLinecap="round" pathLength={100} strokeDasharray={`${100 * (1 - q)} 200`} opacity={q < 0.98 ? 1 : 0} /><path d={d} fill="none" stroke="#e8434f" strokeWidth={24} strokeLinecap="round" pathLength={100} strokeDasharray={`${100 * (1 - q)} 200`} opacity={q < 0.98 ? 1 : 0} />
-        <ellipse cx={430} cy={690} rx={36} ry={22} fill="#3a3340" stroke={INK} strokeWidth={8} /></g>
-        {A(t, "baba", { x: 290, y: 1990, s: 1.5, party: true, face: "shock", open: 0, pose: POSES.headHold })}{A(t, "mitu", { x: 790, y: 1960, s: 1.35, party: true, face: "shock", open: 0, pose: POSES.headHold })}
-      </g>
-    ),
-  };
-};
 const mix = (c: string, k = 0.72) => { const n = parseInt(c.slice(1), 16), f = (v: number, w: number) => Math.round(v + (w - v) * k); return `rgb(${f(n >> 16, 240)},${f((n >> 8) & 255, 234)},${f(n & 255, 220)})`; };
 const hex = (c: string) => "#" + (c.match(/\d+/g) ?? []).map((v) => Number(v).toString(16).padStart(2, "0")).join("");
 const powder = (l: Look): Look => ({ ...l, skin: hex(mix(l.skin, 0.6)), hair: "#e9e2d3", top: hex(mix(l.top)), saree: l.saree && { cloth: hex(mix(l.saree.cloth)), border: hex(mix(l.saree.border)) } });
 const PW = { mitu: powder(MINUTE.mituParty), ma: powder(MINUTE.maParty), baba: powder(MINUTE.babaParty) };
 const Flour: React.FC = () => <g {...J}>{[[-84, -500, 22], [-46, -528, 26], [0, -536, 28], [46, -528, 26], [84, -500, 22]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="#f3ecdc" strokeWidth={5} />)}<path d="M-50 -528 Q0 -556 50 -528 L70 -496 Q0 -520 -70 -496Z" fill="#f3ecdc" stroke="none" /></g>;
 const dust = (t: number): Shot => {
-  const on = t > M.dhulo + 0.85, q = (t - M.dhulo - 0.5) / 1.0, blow = t > M.dhulo + 0.4 && !on, p = (w: "mitu" | "ma" | "baba") => (on ? PW[w] : lookOf(w, true));
+  const on = t > M.dhulo + 1.2, q = (t - M.dhulo - 0.8) / 1.3, blow = t > M.dhulo + 0.65 && !on, p = (w: "mitu" | "ma" | "baba") => (on ? PW[w] : lookOf(w, true));
   return {
     cam: push(HM, t, M.dhulo, L("B5")),
     world: (
@@ -396,7 +347,7 @@ const wrapped = (t: number): Shot => { const k = pop(t, M.notun + 0.02, 9); retu
 const guiltyThree = (t: number): Shot => {
   const g = (i: number) => Math.sin(t * 6 + i * 1.7);
   return {
-    cam: push(HM, t, M.chor, L("M6") - 1.0, 0.07),
+    cam: push(HM, t, M.chor, L("M6") - 1.2, 0.07),
     world: <g><Room plain /><Clock x={540} y={800} s={1.9} h={7} m={30} />{A(t, "baba", { x: 200, y: 1810, s: 1.65, party: true, face: "sly", gaze: g(0), open: 0, pose: POSES.hipR })}{A(t, "ma", { x: 880, y: 1810, s: 1.65, party: true, face: "sly", gaze: g(1), open: 0, pose: { l: [-66, -200], le: [-158, -232], r: [112, -170] } })}{A(t, "mitu", { x: 540, y: 1840, s: 1.5, party: true, face: "sly", gaze: g(2), open: 0, front: <Bag /> })}</g>,
   };
 };
@@ -409,10 +360,10 @@ const Trio = (t: number, { ma = true, faces = ["smile", "flat", "smile"], cough 
 );
 const Street: React.FC = () => <g><rect x={-400} y={-500} width={1880} height={3000} fill="#a9e0f2" /><g {...J}><rect x={-220} y={420} width={620} height={1080} fill="#ffc98a" strokeWidth={9} /><path d="M-260 420 H440" strokeWidth={34} /><rect x={20} y={960} width={230} height={540} fill="#a8683a" strokeWidth={9} /><circle cx={215} cy={1240} r={14} fill="#ffd34d" strokeWidth={5} />{[-150, 150].map((x) => <rect key={x} x={x} y={600} width={170} height={210} fill="#8fd6f5" strokeWidth={9} />)}<path d="M700 1500 V1040 H1500 V1500Z" fill="#8acb72" strokeWidth={9} />{[[780, 980, 120], [980, 900, 150], [1140, 1000, 110]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="#4fa352" strokeWidth={9} />)}</g><rect x={-400} y={1500} width={1880} height={1000} fill="#d9c9a8" stroke={INK} strokeWidth={9} /></g>;
 const leaving = (t: number): Shot => {
-  const run = [[M.dour1, L("M7") - 0.45], [M.dour2, M.kere + 0.1]].find(([a, b]) => t >= a && t < b), seat = 430 + 150 * 1.2;
+  const run = [[M.dour1, M.kere + 0.1]].find(([a, b]) => t >= a && t < b), seat = 430 + 150 * 1.2;
   let node: React.ReactNode = null;
   if (run) {
-    const [a, b] = run, m = (a + b) / 2, q = t < m ? ramp(t, a, a + 0.42) : 1 - ramp(t, b - 0.42, b);
+    const [a, b] = run, m = (a + b) / 2, q = t < m ? ramp(t, a, a + 0.6) : 1 - ramp(t, b - 0.6, b);
     node = A(t, "ma", { x: seat + (-300 - seat) * q, y: 1860 - hop(t, 18, 34), s: 1.45, party: true, face: "shock", gaze: t < m ? -1 : 1, open: 0, tilt: t < m ? -9 : 9, stride: wave(t, 22, 32), pose: { l: [-150, -330 + wave(t, 22, 40)], r: [150, -330 - wave(t, 22, 40)] } });
   }
   return {
@@ -461,7 +412,7 @@ const Yard: React.FC<{ t: number; ho?: boolean; done?: boolean }> = ({ t, ho = t
   </g>
 );
 const arrive = (t: number): Shot => {
-  const q = ramp(t, M.gate, M.gate + 1.0), st = q < 1 ? wave(t, 12, 18) : 0, y = 1900 - (q < 1 ? hop(t, 12, 12) : 0);
+  const q = ramp(t, M.gate, M.gate + 1.6), st = q < 1 ? wave(t, 12, 18) : 0, y = 1900 - (q < 1 ? hop(t, 12, 12) : 0);
   return {
     cam: push({ ...HM, y: 1150 }, t, M.gate, M.kone, 0.04),
     world: (
@@ -475,8 +426,8 @@ const arrive = (t: number): Shot => {
   };
 };
 const brideRuns = (t: number): Shot => {
-  const q = lin(t, M.kone + 0.8, M.kone + 1.6), sh = t < M.kone + 0.8 ? wave(t, 80, 9) : 0;
-  return { cam: { ...push(MID, t, M.kone, L("D1"), 0.1), x: 540 + sh }, world: <g><Burst a="#e85c92" b="#f06fa1" t={t} />{q > 0 && <g transform={`translate(${470 - 60 * q} ${980 + 760 * q * q}) rotate(${q * 420}) scale(2.3)`} {...J}><circle r={24} fill="#8ed16f" strokeWidth={5} /><circle r={16} fill="#dff5c8" stroke="none" /></g>}{[0, 1, 2].map((i) => q > 0 && <Puff key={i} x={500 + i * 170 * q} y={1720} q={lin(t, M.kone + 0.8 + i * 0.1, M.kone + 1.3 + i * 0.1)} s={0.55} />)}<Char look={MINUTE.koneMask} seed={9} x={540 + 1100 * q} y={1790 - (q > 0 ? hop(t, 20, 40) : 0)} s={2.1} frame={t * FPS} tilt={q > 0 ? 14 : wave(t, 40, 3)} stride={q > 0 ? wave(t, 26, 34) : 0} pose={POSES.raise} front={<FacePack mouth={0.7 + wave(t, 40, 0.3)} />} /></g> };
+  const q = lin(t, M.kone + 1.0, M.kone + 2.0), sh = t < M.kone + 1.0 ? wave(t, 80, 9) : 0;
+  return { cam: { ...push(MID, t, M.kone, L("D1"), 0.1), x: 540 + sh }, world: <g><Burst a="#e85c92" b="#f06fa1" t={t} />{q > 0 && <g transform={`translate(${470 - 60 * q} ${980 + 760 * q * q}) rotate(${q * 420}) scale(2.3)`} {...J}><circle r={24} fill="#8ed16f" strokeWidth={5} /><circle r={16} fill="#dff5c8" stroke="none" /></g>}{[0, 1, 2].map((i) => q > 0 && <Puff key={i} x={500 + i * 170 * q} y={1720} q={lin(t, M.kone + 1.0 + i * 0.1, M.kone + 1.6 + i * 0.1)} s={0.55} />)}<Char look={MINUTE.koneMask} seed={9} x={540 + 1100 * q} y={1790 - (q > 0 ? hop(t, 20, 40) : 0)} s={2.1} frame={t * FPS} tilt={q > 0 ? 14 : wave(t, 40, 3)} stride={q > 0 ? wave(t, 26, 34) : 0} pose={POSES.raise} front={<FacePack mouth={0.7 + wave(t, 40, 0.3)} />} /></g> };
 };
 const dekoAsks = (t: number): Shot => ({
   cam: push(MID, t, L("D1") - 0.2, L("B7"), 0.05),
@@ -485,7 +436,7 @@ const dekoAsks = (t: number): Shot => ({
 const toEat = (t: number): Shot => ({ cam: push(MID, t, L("B7") - 0.12, L("D2")), world: <g><Burst a="#3f8fc4" b="#4f9fd2" t={t} />{A(t, "ma", { x: 890, y: 1780, s: 1.6, party: true, face: "happy", gaze: -1, open: 0 })}{A(t, "mitu", { x: 175, y: 1790, s: 1.4, party: true, face: "happy", gaze: 1, open: 0, front: <Bag /> })}{A(t, "baba", { x: 530, y: 1800, s: 2.0, party: true, face: "happy", pose: { l: [-66, -200], le: [-158, -232], r: [70, -240 + wave(t, 12, 12)], re: [160, -240] } })}</g> });
 const fiveNow = (t: number): Shot => { const k = pop(t, M.ekhon - 0.03, 9); return { cam: { ...push(MID, t, M.ekhon, M.jome, 0.1), x: 540 + wave(t, 90, 16) * Math.exp(-Math.max(0, t - M.ekhon) * 6) }, world: <g><Burst a="#d8443c" b="#e2574e" t={t} cy={1130} /><Clock x={540} y={1140} s={5 * k} h={5} m={0} /></g> }; };
 const frozen = (t: number): Shot => {
-  const f = M.jome; // nobody moves, not even to blink
+  const f = M.jome + 0.5; // nobody moves, not even to blink
   return {
     cam: { ...HM, z: HM.z * (1 + 0.16 * lin(t, M.jome, L("T11"))) },
     world: <g><Sky warm /><Gate at={[GT.x, GT.y]} s={GT.s} />{A(f, "baba", { x: 205, y: 1850, s: 1.6, party: true, face: "shock", open: 0, gaze: 0, pose: POSES.hipR })}{A(f, "ma", { x: 880, y: 1850, s: 1.6, party: true, face: "shock", open: 0 })}{A(f, "mitu", { x: 540, y: 1870, s: 1.45, party: true, face: "shock", open: 0, pose: HOLD, front: <GiftBox at={[0, -178]} s={1.05} /> })}<rect x={-400} y={-500} width={1880} height={3000} fill="#5f7fc0" opacity={0.34 * ramp(t, M.jome, M.jome + 0.4)} /></g>,
@@ -498,13 +449,13 @@ const confess = (who: "mitu" | "baba" | "ma", bg: [string, string]) => (t: numbe
 const cMitu = confess("mitu", ["#5fae7c", "#79c293"]), cBaba = confess("baba", ["#4f8fc0", "#6aa6d2"]), cMa = confess("ma", ["#c9558a", "#d9709f"]);
 /** quick memory: who did it, and the clock goes once round */
 const flash = (n: 0 | 1 | 2) => (t: number): Shot => {
-  const a = [M.plus1, M.plus2, M.plus3][n], q = ramp(t, a + 0.05, a + 0.5), k = pop(t, a + 0.4, 8), who = (["mitu", "baba", "ma"] as const)[n];
+  const a = [M.plus1, M.plus2, M.plus3][n], q = ramp(t, a + 0.2, a + 1.0), k = pop(t, a + 1.0, 8), who = (["mitu", "baba", "ma"] as const)[n];
   return {
-    cam: push(MID, t, a, a + 1.4, 0.05),
+    cam: push(MID, t, a, a + 2.4, 0.05),
     world: (
       <g>
         <Room plain />
-        <Clock x={600} y={860} s={3.0} h={4 + n} m={60 * q} />
+        <Clock x={600} y={860} s={3.0} h={5 + n} m={60 * q} />
         {A(t, who, { x: 300, y: n === 2 ? 1880 : 1850, s: n === 0 ? 1.75 : 1.8, face: "sly", gaze: 1, open: 0, pose: n === 2 ? { l: [-112, -170], r: [150, -390], re: [172, -270] } : { l: [-112, -170], r: [138, -440], re: [172, -310] }, front: n === 1 ? <g transform={`translate(${142 + wave(t, 12, 12)} -462)`}><path d="M-44 -30 Q0 -44 42 -28 Q50 4 38 34 Q0 22 -40 30Z" fill="#ffd45e" stroke={INK} strokeWidth={7} /></g> : n === 2 ? <><Battery x={150} y={-440} s={1.05} r={12} /><Fist at={[150, -390]} skin={MINUTE.ma.skin} /></> : undefined })}
         <rect x={-400} y={-500} width={1880} height={3000} fill="#c98a3c" opacity={0.2} />
         <g transform={`translate(790 1480) rotate(-8) scale(${k})`}><circle r={190} fill="#e02f3c" stroke={INK} strokeWidth={14} /><text y={78} textAnchor="middle" fontSize={230} fontWeight={700} fontFamily={HIND} fill="#fff" stroke={INK} strokeWidth={18} paintOrder="stroke">+১</text></g>
@@ -514,9 +465,9 @@ const flash = (n: 0 | 1 | 2) => (t: number): Shot => {
 };
 const plus1 = flash(0), plus2 = flash(1), plus3 = flash(2);
 const giveGift = (t: number): Shot => {
-  const q = ramp(t, M.upohar + 0.05, M.upohar + 0.4), torn = t > M.upohar + 0.55, spark = pop(t, L("K1") - 0.1, 9), sk = MINUTE.konerBaba.skin;
+  const q = ramp(t, M.upohar + 0.1, M.upohar + 0.6), torn = t > M.upohar + 0.95, spark = pop(t, L("K1") - 0.1, 9), sk = MINUTE.konerBaba.skin;
   return {
-    cam: push({ ...HM, y: 1200 }, t, M.upohar, L("K1") + 1.45, 0.06),
+    cam: push({ ...HM, y: 1200 }, t, M.upohar, L("K1") + 1.6, 0.06),
     world: (
       <g>
         <WedHall lit={0} fill="#f3d6c0" gy={600} />
@@ -530,26 +481,26 @@ const giveGift = (t: number): Shot => {
 };
 const itWasMine = (t: number): Shot => {
   const sk = MINUTE.konerBaba.skin, you = t > M.apnader - 0.05;
-  return { cam: { ...push(MID, t, L("K1") + 1.45, M.chhad, 0.08) }, world: <g><Burst a="#8a4fc0" b="#9a60cc" t={t} />{A(t, "konerBaba", { x: 540, y: 1780, s: 2.05, face: "happy", tilt: wave(t, 6, 5), pose: you ? { l: [-60, -216], le: [-150, -220], r: [168, -360 + wave(t, 12, 16)], re: [165, -260] } : { l: [-50, -216], le: [-140, -210], r: [50, -216], re: [140, -210] }, front: <><CupSet at={[0, -200]} s={1.2} /><Fist at={[-104, -184]} skin={sk} />{!you && <Fist at={[104, -184]} skin={sk} />}</> })}</g> };
+  return { cam: { ...push(MID, t, L("K1") + 1.6, M.chhad, 0.08) }, world: <g><Burst a="#8a4fc0" b="#9a60cc" t={t} />{A(t, "konerBaba", { x: 540, y: 1780, s: 2.05, face: "happy", tilt: wave(t, 6, 5), pose: you ? { l: [-60, -216], le: [-150, -220], r: [168, -360 + wave(t, 12, 16)], re: [165, -260] } : { l: [-50, -216], le: [-140, -210], r: [50, -216], re: [140, -210] }, front: <><CupSet at={[0, -200]} s={1.2} /><Fist at={[-104, -184]} skin={sk} />{!you && <Fist at={[104, -184]} skin={sk} />}</> })}</g> };
 };
 const ceiling = (t: number): Shot => {
-  const up = ramp(t, M.chhad + 0.05, M.chhad + 0.35);
+  const up = ramp(t, M.chhad + 0.1, M.chhad + 0.6);
   const roll = <g transform="translate(0 -428)" {...J}>{[-40, 40].map((x) => <g key={x}><circle cx={x} cy={-4} r={25} fill="#fff" strokeWidth={7} /><circle cx={x} cy={-4 - 14 * up} r={9} fill={INK} stroke="none" /></g>)}</g>;
-  return { cam: push({ ...HM, y: 1200 }, t, M.chhad, M.faka, 0.07), world: <g><WedHall lit={0} fill="#f3d6c0" gy={600} />{A(t, "baba", { x: 225, y: 1820, s: 1.8, party: true, face: "sheepish", open: 0, tilt: -9 * up, pose: { l: [-40, -330], le: [-150, -240], r: [112, -170] }, front: roll })}{A(t, "ma", { x: 850, y: 1820, s: 1.8, party: true, face: "sheepish", open: 0, tilt: 9 * up, front: roll, pose: POSES.hold })}{A(t, "mitu", { x: 540, y: 1850, s: 1.45, party: true, face: "flat", open: 0, gaze: t > M.chhad + 0.7 ? 1 : -1, front: <Bag /> })}</g> };
+  return { cam: push({ ...HM, y: 1200 }, t, M.chhad, M.faka, 0.07), world: <g><WedHall lit={0} fill="#f3d6c0" gy={600} />{A(t, "baba", { x: 225, y: 1820, s: 1.8, party: true, face: "sheepish", open: 0, tilt: -9 * up, pose: { l: [-40, -330], le: [-150, -240], r: [112, -170] }, front: roll })}{A(t, "ma", { x: 850, y: 1820, s: 1.8, party: true, face: "sheepish", open: 0, tilt: 9 * up, front: roll, pose: POSES.hold })}{A(t, "mitu", { x: 540, y: 1850, s: 1.45, party: true, face: "flat", open: 0, gaze: t > M.chhad + 1.0 ? 1 : -1, front: <Bag /> })}</g> };
 };
 
 /* ---------- the five minutes ---------- */
 const Rows: React.FC = () => <g>{[[1390, 0.8, 6], [1500, 1.0, 5]].map(([y, s, n], r) => Array.from({ length: n }, (_, i) => <Chair key={`${r}${i}`} x={540 + (i - (n - 1) / 2) * 235 * s} y={y} s={s} c={["#e8434f", "#c9354f"][r]} />))}</g>;
 const emptyHall = (t: number): Shot => {
-  const pat = t > M.faka + 0.85, sit = ramp(t, M.faka + 0.1, M.faka + 0.7);
+  const pat = t > M.faka + 0.9, sit = ramp(t, M.faka + 0.1, M.faka + 0.7);
   return {
-    cam: { x: 540, y: 1240, z: 1.14 + 0.1 * lin(t, M.faka, L("T12") - 0.5) },
+    cam: { x: 540, y: 1240, z: 1.14 + 0.1 * lin(t, M.faka, L("T12") - 0.7) },
     world: <g><WedHall lit={0} fill="#e6d3b6" gy={640} /><Rows />{A(t, "baba", { x: 540, y: 1810, s: 1.65, party: true, face: pat ? "sad" : "flat", open: 0, gaze: pat ? 1 : wave(t, 3, 1), tilt: 4 * sit, pose: pat ? { l: [-112, -170], r: [70 + wave(t, 13, 10), -178], re: [160, -240] } : POSES.down })}</g>,
   };
 };
 const FoldedBoard: React.FC = () => <g {...J}><rect x={-62} y={-54} width={124} height={108} rx={8} fill="#fffdf5" strokeWidth={8} /><rect x={-50} y={-42} width={42} height={36} rx={4} fill="#e8434f" strokeWidth={5} /><rect x={8} y={-42} width={42} height={36} rx={4} fill="#3f9be0" strokeWidth={5} /><rect x={-50} y={8} width={42} height={34} rx={4} fill="#45b35c" strokeWidth={5} /><rect x={8} y={8} width={42} height={34} rx={4} fill="#ffd034" strokeWidth={5} /><path d="M62 -46 L74 -36 V60 H-46 L-54 52" fill="none" strokeWidth={6} /></g>;
 const askFive = (t: number): Shot => {
-  const a = L("T12") - 0.55, q = ramp(t, a, a + 0.4), nod = t > L("B9") - 0.15, sk = MINUTE.mitu.skin;
+  const a = L("T12") - 0.7, q = ramp(t, a, a + 0.55), nod = t > L("B9") - 0.15, sk = MINUTE.mitu.skin;
   return {
     cam: push({ ...HM, y: 1220, z: 1.12 }, t, a, M.khela, 0.07),
     world: (
@@ -582,21 +533,21 @@ const playing = (t: number): Shot => ({
   world: <g><WedHall lit={0} t={t} fill="#f7e2b0" gy={600} /><g transform="translate(460 1480) scale(1.28)">{Players(t)}</g></g>,
 });
 const gateDone = (t: number): Shot => {
-  const put = t > M.alo + 0.32;
+  const put = t > M.alo + 0.6;
   return { cam: { x: 585, y: 990, z: 1.2 }, world: <g><Yard t={t} ho={!put} done={put} /><rect x={-400} y={-500} width={1880} height={3000} fill="#2a2a78" opacity={0.2} />{put && Array.from({ length: 15 }, (_, i) => <circle key={i} cx={110 + i * 60} cy={690} r={17} fill={Math.floor(t * 8 + i) % 2 ? "#fff3a0" : "#ff7ba8"} stroke={INK} strokeWidth={5} />)}</g> };
 };
-const PAN = M.alo + 0.95;
+const PAN = M.alo + 1.5;
 const fullHall = (t: number): Shot => {
-  const q = ramp(t, PAN + 0.4, PAN + 1.15);
+  const q = ramp(t, PAN + 0.5, PAN + 1.5);
   return {
     cam: { x: 460 + 215 * q, y: 1250 - 40 * q, z: 1.15 - 0.25 * q },
-    world: <g><WedHall lit={1} t={t} fill="#ffe7ae" />{Guests(t, 0.35 + 0.65 * lin(t, PAN - 0.3, PAN + 0.6), 1500)}<g transform="translate(460 1480) scale(1.28)">{Players(t)}</g><Char look={MINUTE.kone} seed={9} x={1105} y={1800} s={1.62} frame={t * FPS} face="flat" gaze={t > PAN + 1.5 && t < PAN + 2.0 ? 0 : -1} pose={{ l: [-18, -214], le: [-126, -222], r: [18, -222], re: [126, -222] }} front={<KoneKit />} /></g>,
+    world: <g><WedHall lit={1} t={t} fill="#ffe7ae" />{Guests(t, 0.35 + 0.65 * lin(t, PAN - 0.3, PAN + 0.6), 1500)}<g transform="translate(460 1480) scale(1.28)">{Players(t)}</g><Char look={MINUTE.kone} seed={9} x={1105} y={1800} s={1.62} frame={t * FPS} face="flat" gaze={t > PAN + 2.1 && t < PAN + 2.8 ? 0 : -1} pose={{ l: [-18, -214], le: [-126, -222], r: [18, -222], re: [126, -222] }} front={<KoneKit />} /></g>,
   };
 };
 
 /* ---------- ten at night ---------- */
 const hungry = (t: number): Shot => {
-  const s = (i: number) => (t > M.pet + 0.1 + i * 0.32 && t < M.pet + 1.1 + i * 0.32 ? wave(t, 70, 6) : 0);
+  const s = (i: number) => (t > M.pet + 0.1 + i * 0.45 && t < M.pet + 1.2 + i * 0.45 ? wave(t, 70, 6) : 0);
   const wavy = (x: number, y: number, i: number) => s(i) !== 0 && <g {...J} fill="none">{[-1, 1].map((d) => [0, 1].map((j) => <path key={`${d}${j}`} d={`M${x + d * (120 + j * 40)} ${y - 60 - j * 14} q${d * 24} 30 0 60 t0 60`} stroke="#fff" strokeWidth={12} />))}</g>;
   return {
     cam: push(HM, t, M.pet, M.phone, 0.05),
@@ -621,7 +572,7 @@ const speaker = (t: number): Shot => {
 /** the very first picture again, with another man in it */
 const groomFoam = (t: number): Shot => ({ cam: push(MID, t, M.borpach - 0.1, M.takano, 0.04), world: <g><Bath />{A(t, "bor", { x: 520, y: 1770, s: 2.1, tilt: wave(t, 3, 3), face: t > LE("G1") ? "sly" : "smile", pose: CALL, front: onPhone(MINUTE.bor.skin) })}<Bubbles t={t} /></g> });
 const lookRound = (t: number): Shot => {
-  const a = M.takano, roll = t > L("T14") - 0.7, g = Math.floor((t - a) / 0.45) % 2 ? 1 : -1, dq = lin(t, L("T14") - 0.55, L("T14") + 0.05), say = t > L("T14") - 0.1;
+  const a = M.takano, roll = t > L("T14") - 0.7, g = Math.floor((t - a) / 0.6) % 2 ? 1 : -1, dq = lin(t, L("T14") - 0.55, L("T14") + 0.05), say = t > L("T14") - 0.1;
   return {
     cam: push(HM, t, a, M.loop, 0.09),
     world: (
@@ -659,13 +610,13 @@ const endCard = (t: number): Shot => {
 };
 
 const SHOTS: [number, (t: number) => Shot][] = [
-  [0, hook], [HOOK_OUT, foamCall], [L("T2") - 0.3, askLudo], [M.ghum, fellAsleep], [M.khata, book], [M.dorja, doorChat], [L("T4") - 0.3, brushing], [M.chuti - 0.12, schoolShut], [L("T5") - 0.3, lastWedding], [M.ekta - 0.1, potato], [L("M1") - 0.12, potatoThreat],
-  [M.card, card], [M.mochha, wipe], [M.tool, maBattery], [M.dupur, lunch], [M.roast - 0.1, roast], [L("T7") - 0.35, tiptoe], [M.kata, cutClock], [M.hashi, slyMitu],
-  [L("M4") - 0.4, hill], [M.fita, hopping], [L("T8") - 0.3, surgeon], [M.abar, swallowed], [M.dhulo, dust], [L("B5") - 0.15, dontRecall], [M.notun, wrapped],
-  [M.chor, guiltyThree], [L("M6") - 1.0, leaving], [M.kere, phoneTaken], [M.jatra, ride], [L("T10") - 0.2, sunRelative],
+  [0, hook], [HOOK_OUT, foamCall], [L("T2") - 0.8, askLudo], [M.ghum, fellAsleep], [M.khata, book], [M.dorja, doorChat], [L("T4") - 0.6, brushing], [M.chuti - 0.12, schoolShut], [L("T5") - 0.9, lastWedding], [M.ekta - 0.1, potato], [L("M1") - 0.3, potatoThreat],
+  [M.card, card], [M.mochha, wipe], [M.tool, maBattery], [M.dupur, lunch], [M.roast - 0.1, roast], [L("T7") - 0.7, tiptoe], [M.kata, cutClock], [M.hashi, slyMitu],
+  [M.dhulo, dust], [L("B5") - 0.15, dontRecall], [M.notun, wrapped],
+  [M.chor, guiltyThree], [L("M6") - 1.2, leaving], [M.kere, phoneTaken], [M.jatra, ride], [L("T10") - 0.2, sunRelative],
   [M.gate, arrive], [M.kone, brideRuns], [L("D1") - 0.2, dekoAsks], [L("B7") - 0.12, toEat], [L("D2") - 0.15, dekoAsks], [M.ekhon - 0.05, fiveNow], [M.jome, frozen],
-  [L("T11") - 0.2, cMitu], [M.plus1, plus1], [L("B8") - 0.2, cBaba], [M.plus2, plus2], [L("M10") - 0.2, cMa], [M.plus3, plus3], [M.upohar, giveGift], [L("K1") + 1.45, itWasMine], [M.chhad, ceiling],
-  [M.faka, emptyHall], [L("T12") - 0.55, askFive], [M.khela, playing], [M.alo, gateDone], [PAN, fullHall], [M.pet, hungry], [M.phone, speaker], [M.borpach - 0.1, groomFoam], [M.takano, lookRound], [M.loop, endCard],
+  [L("T11") - 0.3, cMitu], [M.plus1, plus1], [L("B8") - 0.3, cBaba], [M.plus2, plus2], [L("M10") - 0.3, cMa], [M.plus3, plus3], [M.upohar, giveGift], [L("K1") + 1.6, itWasMine], [M.chhad, ceiling],
+  [M.faka, emptyHall], [L("T12") - 0.7, askFive], [M.khela, playing], [M.alo, gateDone], [PAN, fullHall], [M.pet, hungry], [M.phone, speaker], [M.borpach - 0.1, groomFoam], [M.takano, lookRound], [M.loop, endCard],
 ];
 
 /* ---------- overlay text ---------- */
@@ -686,6 +637,14 @@ const BigWords: React.FC<{ t: number }> = ({ t }) => {
   );
 };
 
+/** where and when we are, once per place */
+const Sign: React.FC<{ t: number }> = ({ t }) => {
+  const w = timing.sign.find((b) => t >= b.a && t < b.b);
+  if (!w) return null;
+  const k = Math.min(pop(t, w.a, 13), 1 - ramp(t, w.b - 0.3, w.b));
+  return <div style={{ position: "absolute", top: 150, left: 540, transform: `translateX(-50%) translateY(${(1 - k) * -420}px)`, background: "#fffdf5", color: INK, border: `9px solid ${INK}`, borderRadius: 30, padding: "4px 52px 18px", fontSize: 88, fontWeight: 700, whiteSpace: "nowrap", boxShadow: "0 12px 0 #0004" }}>{w.text}</div>;
+};
+
 export const MinuteVideo: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   const idx = SHOTS.reduce((best, [a], i) => (t >= a ? i : best), 0);
@@ -699,7 +658,8 @@ export const MinuteVideo: React.FC = () => {
       <AbsoluteFill style={{ boxShadow: "inset 0 0 220px #1a1a3040" }} />
       {over}
       <BigWords t={t} />
-      {a0 > 0 && t - a0 < 0.08 && <AbsoluteFill style={{ background: "#fff", opacity: 0.35 * (1 - (t - a0) / 0.08) }} />}
+      <Sign t={t} />
+      {a0 > 0 && t - a0 < 0.08 && <AbsoluteFill style={{ background: "#fff", opacity: 0.18 * (1 - (t - a0) / 0.08) }} />}
       <Audio src={staticFile("minute/mix.wav")} />
     </AbsoluteFill>
   );

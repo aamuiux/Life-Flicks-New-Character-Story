@@ -1,6 +1,6 @@
 ---
 name: mayer-kotha-ache-story
-description: "\"মায়ের অদ্ভুত একটা কথা\": fifth মিতু story from the user's own idea (কথা আছে তোর সাথে = slide show of the day's deeds); script v3 (shortened) 2026-12-25 accepted, design accepted, voices sent, awaiting verdict"
+description: "\"মায়ের অদ্ভুত একটা কথা\": fifth মিতু story from the user's own idea (কথা আছে তোর সাথে = slide show of the day's deeds); script v3 (shortened) 2026-12-25 accepted, design accepted, voices accepted, video v1 (2:49) sent, awaiting verdict"
 metadata:
   type: project
 ---
@@ -19,4 +19,6 @@ Script at `story/mayer_kotha_ache/SCRIPT.md`. The user rejected [[mayer-kichu-na
 
 **Design (2026-12-25, accepted by "ভয়েস তৈরি করো"):** "ডিজাইন শুরু করো" on script v3 counts as accepting it. Code `src/videos/kotha/{chars,Sheet}.tsx`: LampEyes (projector eyes), Beam, Slide, Ribbon (Baba's film), WrongCup, BagNest, ForeheadCall, Cooker, EggFeast. KothaSheet2 holds four full 1080x1920 key frames (Hook, Evening, NightTalk, Morning) to reuse in the video. The shared rig got a `lift` prop (one leg held up). Sheets: `node story/mayer_kotha_ache/sheets.mjs`. Voices only on the user's word.
 
-**Voices (2026-12-25, one eleven_v4 take each, 667 credits, awaiting verdict):** মিতু = Snigdha +3.73 semitones, মা = Farzana, বাবা = Sabbir, tempo 0.91. ElevenLabs flow 0N4hZ1hwF7KDIxuBEBJb. `assemble_vo.py` lays out the 30 lines (T1-T14, M1-M13, B1-B3) with scene gaps: 2:43, leaving room for the opening hits and the outro under 3:00. Video only on the user's word.
+**Voices (2026-12-25, one eleven_v4 take each, 667 credits, accepted by "ভিডিও শুরু করো"):** মিতু = Snigdha +3.73 semitones, মা = Farzana, বাবা = Sabbir, tempo 0.91. ElevenLabs flow 0N4hZ1hwF7KDIxuBEBJb. `assemble_vo.py` lays out the 30 lines (T1-T14, M1-M13, B1-B3) with scene gaps: 2:43, leaving room for the opening hits and the outro under 3:00.
+
+**Video v1 (2026-12-25, 2:49, awaiting verdict):** `KothaVideo`, code `src/videos/kotha/Video.tsx`, timing and sound `story/mayer_kotha_ache/build.py`. Added beyond the script: "আম্মা কোর্ট" courtroom, countdown before the slides, eggs on the shelves next morning, closing joke text "জমা আছে কই?!". Thumbnail + SEO only on the user's word.

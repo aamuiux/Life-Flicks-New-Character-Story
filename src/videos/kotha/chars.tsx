@@ -95,14 +95,14 @@ export const Cooker: React.FC<At & { shine?: boolean }> = ({ shine = true, ...p 
   </g>
 );
 /** "a little rice"; `k` = how far the hill has grown. Plate centre at `at` */
-export const RiceHill: React.FC<At & { k?: number }> = ({ k = 1, ...p }) => {
+export const RiceHill: React.FC<At & { k?: number; leg?: number | null }> = ({ k = 1, leg = 0, ...p }) => {
   const h = 60 + 190 * k;
   return (
     <g transform={tf(p)} {...J}>
       <ellipse cy={14} rx={186} ry={42} fill="#eef3f6" strokeWidth={9} /><ellipse cy={8} rx={146} ry={27} fill="#fff" strokeWidth={5} />
       <path d={`M-134 8 C-110 ${-h * 0.5} -70 ${-h} 0 ${-h} C70 ${-h} 110 ${-h * 0.5} 134 8 Q0 40 -134 8Z`} fill="#fffef8" strokeWidth={9} />
       {Array.from({ length: 22 }, (_, i) => { const v = ((i * 37) % 100) / 100, u = (((i * 61) % 100) / 100 - 0.5) * 2; return <path key={i} transform={`translate(${u * 104 * (1 - v * 0.65)} ${-v * h * 0.86 + 4}) rotate(${(i * 47) % 180})`} d="M-7 0 H7" stroke="#d9d0b8" strokeWidth={6} />; })}
-      <g transform={`translate(4 ${-h - 22}) rotate(-24)`}><path d="M44 6 H104" strokeWidth={25} /><path d="M44 6 H104" stroke="#fff6e0" strokeWidth={12} /><circle cx={110} cy={-4} r={13} fill="#fff6e0" strokeWidth={6} /><circle cx={110} cy={16} r={13} fill="#fff6e0" strokeWidth={6} /><path d="M56 6 Q44 -48 -18 -50 Q-78 -46 -78 4 Q-74 52 -18 54 Q40 50 56 6Z" fill="#c8682a" strokeWidth={8} /><path d="M-50 -10 Q-40 -30 -14 -32" stroke="#f0a060" strokeWidth={10} fill="none" /></g>
+      {leg !== null && <g transform={`translate(4 ${-h - 22 - leg}) rotate(-24)`}><path d="M44 6 H104" strokeWidth={25} /><path d="M44 6 H104" stroke="#fff6e0" strokeWidth={12} /><circle cx={110} cy={-4} r={13} fill="#fff6e0" strokeWidth={6} /><circle cx={110} cy={16} r={13} fill="#fff6e0" strokeWidth={6} /><path d="M56 6 Q44 -48 -18 -50 Q-78 -46 -78 4 Q-74 52 -18 54 Q40 50 56 6Z" fill="#c8682a" strokeWidth={8} /><path d="M-50 -10 Q-40 -30 -14 -32" stroke="#f0a060" strokeWidth={10} fill="none" /></g>}
     </g>
   );
 };

@@ -32,11 +32,8 @@ export const KothaThumb: React.FC = () => (
       <Slide at={[832, 884]} s={1.12} r={3} n="১">{CrowSlide}</Slide>
       <Char look={KOTHA.ma} x={826} y={1985} s={1.62} frame={30} seed={3} face="glare" mouth={0.7} gaze={-1} tilt={-4} pose={POSES.hips} front={<MaKit />} />
       <Char look={KOTHA.mitu} x={345} y={1985} s={2.08} frame={30} seed={1} face="shock" tilt={0} pose={{ l: [-140, -300], le: [-134, -220], r: [140, -300], re: [134, -220] }} front={<><MituKit />{WideEyes}</>} />
-      <T x={300} y={447} size={150} fill="#fff">মায়ের</T>
-      <g transform="translate(0 16) rotate(-3 765 380)" style={SH}>
-        <rect x={545} y={290} width={440} height={184} rx={36} fill="#e02f3c" stroke={INK} strokeWidth={11} /><text x={765} y={420} fontSize={122} fill="#fff" textAnchor="middle" fontFamily={FONT} fontWeight={700}>ভয়ংকর</text>
-      </g>
-      <T y={650} size={140} fill="#ffd62e">একটা কথা আছে</T>
+      <T y={446} size={168} fill="#fff">তোর সাথে</T>
+      <T y={672} size={216} fill="#ffd62e">কথা আছে!</T>
       <g transform="rotate(-1.5 540 1556)">
         <rect x={70} y={1496} width={940} height={122} rx={34} fill="#fffaf0" stroke={INK} strokeWidth={10} style={SH} />
         <text x={540} y={1585} fontSize={90} fill={INK} textAnchor="middle" fontFamily={FONT} fontWeight={700}>ভালো নামে <tspan fill="#d8222f">ডাকছে!</tspan></text>

@@ -26,3 +26,5 @@ Script at `story/mayer_kotha_ache/SCRIPT.md`. The user rejected [[mayer-kichu-na
 **Thumbnail + SEO (2026-12-25, delivered):** `src/videos/kotha/Thumb.tsx` (KothaThumb; v2 after the user asked to fix the eyes: মিতু with big normal frightened eyes instead of projector lamps, crow slide as her thought, মা with wide glaring eyes; label "ভালো নামে ডাকছে!" because "কথা" is already in the title), `out/kotha/SEO.md`. Do not reveal the salami twist in captions.
 
 **Title changed (2026-12-25):** was "মায়ের অদ্ভুত একটা কথা". The user asked for "... কথা আছে", then said they do not want the word "অদ্ভুত" here and to use something else; I chose "ভয়ংকর" (accepted 2026-12-25: title, video, thumbnail and SEO are final). This is an exception for this video only; other titles keep "অদ্ভুত". Video v2 has the new opening title, eggs kept on the shelf in maShow, and a smaller "জমা আছে কই?!".
+
+**Thumbnail v3 (2026-12-25, the user's request):** big text is Ma's own line "তোর সাথে কথা আছে!" instead of the title, because repeating the title was weak and roundabout; label "ভালো নামে ডাকছে!" stays. Title, file names, video and SEO title unchanged.

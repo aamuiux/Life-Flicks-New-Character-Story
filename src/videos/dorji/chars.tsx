@@ -193,11 +193,13 @@ export type CharProps = {
   redEyes?: boolean;
   /** running: legs swing apart by this many degrees */
   stride?: number;
+  /** frozen in mid-step: the right leg is held up, 0..1 */
+  lift?: number;
   /** drawn over the body and arms, in character units */
   front?: React.ReactNode;
 };
 
-export const Char: React.FC<CharProps> = ({ look, x, y, s = 1.4, pose = POSES.down, face = "smile", mouth = 0, frame, seed = 0, gaze = 0, tilt = 0, squash = 0, redEyes, stride = 0, front }) => {
+export const Char: React.FC<CharProps> = ({ look, x, y, s = 1.4, pose = POSES.down, face = "smile", mouth = 0, frame, seed = 0, gaze = 0, tilt = 0, squash = 0, redEyes, stride = 0, lift = 0, front }) => {
   const t = frame / 60 + seed * 1.7;
   const breathe = Math.sin(t * 2.3) * 3;
   const blink = (frame + seed * 53) % 190 < 8;
@@ -222,7 +224,7 @@ export const Char: React.FC<CharProps> = ({ look, x, y, s = 1.4, pose = POSES.do
       <g transform={`scale(${1 + squash * 0.05} ${1 - squash * 0.05})`}>
         {/* legs */}
         {[-34, 34].map((lx) => (
-          <g key={lx} transform={stride ? `rotate(${lx < 0 ? stride : -stride} ${lx} -150)` : undefined}>
+          <g key={lx} transform={lift && lx > 0 ? `translate(${lift * 16} ${lift * -46}) rotate(${lift * -16} ${lx} -150)` : stride ? `rotate(${lx < 0 ? stride : -stride} ${lx} -150)` : undefined}>
             <rect x={lx - 20} y={-160} width={40} height={148} rx={8} fill={frock || lungi || look.shorts ? look.skin : look.legs} stroke={INK} strokeWidth={S} />
             {look.shorts && <rect x={lx - 26} y={-166} width={52} height={74} rx={8} fill={look.shorts} stroke={INK} strokeWidth={S} />}
             <rect x={lx - 27} y={-22} width={54} height={24} rx={12} fill={look.barefoot ?? (frock ? "#7a4a34" : "#5b4334")} stroke={INK} strokeWidth={S} />

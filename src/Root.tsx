@@ -27,6 +27,7 @@ import { ChokhVideo, CHOKH_FRAMES } from "./videos/chokh/Video";
 import { BabaMaVideo, BABAMA_FRAMES } from "./videos/babama/Video";
 import { HumkiVideo, HUMKI_FRAMES } from "./videos/humki/Video";
 import { HumkiSheet1, HumkiSheet2 } from "./videos/humki/Sheet";
+import { KothaSheet1, KothaSheet2, KothaSheet3 } from "./videos/kotha/Sheet";
 import { MinuteSheet1, MinuteSheet2 } from "./videos/minute/Sheet";
 import { MinuteVideo, MINUTE_FRAMES } from "./videos/minute/Video";
 import { MinuteThumb } from "./videos/minute/Thumb";
@@ -45,6 +46,9 @@ export const Root: React.FC = () => (
     <Still id="HumkiThumb" component={HumkiThumb} width={1080} height={1920} />
     <Still id="MinuteThumb" component={MinuteThumb} width={1080} height={1920} />
     <Composition id="MinuteVideo" component={MinuteVideo} durationInFrames={MINUTE_FRAMES} fps={60} width={1080} height={1920} />
+    <Still id="KothaSheet1" component={KothaSheet1} width={1080} height={1920} />
+    <Still id="KothaSheet2" component={KothaSheet2} width={1080} height={1920} />
+    <Still id="KothaSheet3" component={KothaSheet3} width={1080} height={1920} />
     <Still id="MinuteSheet1" component={MinuteSheet1} width={1080} height={1920} />
     <Still id="MinuteSheet2" component={MinuteSheet2} width={1080} height={1920} />
     <Still id="HumkiSheet1" component={HumkiSheet1} width={1080} height={1920} />

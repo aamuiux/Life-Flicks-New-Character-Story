@@ -1,6 +1,6 @@
 ---
 name: mayer-kotha-ache-story
-description: "\"মায়ের অদ্ভুত একটা কথা\": fifth মিতু story from the user's own idea (কথা আছে তোর সাথে = slide show of the day's deeds); script v3 (shortened) 2026-12-25, awaiting verdict"
+description: "\"মায়ের অদ্ভুত একটা কথা\": fifth মিতু story from the user's own idea (কথা আছে তোর সাথে = slide show of the day's deeds); script v3 (shortened) 2026-12-25 accepted, design sheets sent, awaiting verdict"
 metadata:
   type: project
 ---
@@ -16,3 +16,5 @@ Script at `story/mayer_kotha_ache/SCRIPT.md`. The user rejected [[mayer-kichu-na
 **Feedback on v1 (2026-12-25):** "আরও মজা যোগ করো", same story, more funny events from a mother's real life, design later. v2 adds: full name when angry, bags inside bags, everything is the phone's fault, foreheads on video call, Baba's vest as a floor rag, every dinner answer refused, "ঘুমাই নাই, শুনতেছি!". v1 kept as SCRIPT_v1.md.
 
  Design, voices, video only on the user's word.
+
+**Design (2026-12-25, sent, awaiting verdict):** "ডিজাইন শুরু করো" on script v3 counts as accepting it. Code `src/videos/kotha/{chars,Sheet}.tsx`: LampEyes (projector eyes), Beam, Slide, Ribbon (Baba's film), WrongCup, BagNest, ForeheadCall, Cooker, EggFeast. KothaSheet2 holds four full 1080x1920 key frames (Hook, Evening, NightTalk, Morning) to reuse in the video. The shared rig got a `lift` prop (one leg held up). Sheets: `node story/mayer_kotha_ache/sheets.mjs`. Voices only on the user's word.

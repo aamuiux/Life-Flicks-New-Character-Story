@@ -31,7 +31,7 @@ export const KothaThumb: React.FC = () => (
       <g fill="#fffdf5" stroke={INK} strokeWidth={8}><circle cx={540} cy={905} r={17} /><circle cx={588} cy={862} r={26} /></g>
       <Slide at={[832, 884]} s={1.12} r={3} n="১">{CrowSlide}</Slide>
       <Char look={KOTHA.ma} x={826} y={1985} s={1.62} frame={30} seed={3} face="glare" mouth={0.7} gaze={-1} tilt={-4} pose={POSES.hips} front={<MaKit />} />
-      <Char look={KOTHA.mitu} x={345} y={1985} s={2.08} frame={30} seed={1} face="shock" tilt={0} pose={{ l: [-140, -300], le: [-134, -220], r: [140, -300], re: [134, -220] }} front={<><MituKit />{WideEyes}</>} />
+      <Char look={KOTHA.mitu} x={345} y={1985} s={2.08} frame={30} seed={1} face="shock" tilt={0} pose={{ l: [-140, -300], le: [-134, -220], r: [140, -300], re: [134, -220] }} front={<><MituKit neat />{WideEyes}</>} />
       <T y={446} size={168} fill="#fff">তোর সাথে</T>
       <T y={672} size={216} fill="#ffd62e">কথা আছে!</T>
       <g transform="rotate(-1.5 540 1556)">

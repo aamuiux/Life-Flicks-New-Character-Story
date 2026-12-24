@@ -18,13 +18,14 @@ export const BABAMA = {
 } satisfies Record<string, Look>;
 
 /** loose strands, ear studs and the orna */
-export const MituKit: React.FC = () => (
+/** `neat`: no stray hairs on the bun */
+export const MituKit: React.FC<{ neat?: boolean }> = ({ neat }) => (
   <g {...J}>
     <path d="M-62 -330 Q0 -262 62 -330 L78 -306 Q0 -212 -78 -306Z" fill="#ffd45e" strokeWidth={6} />
     <path d="M-76 -100 H76" stroke="#ffe27a" strokeWidth={13} />
     <path d="M-50 -238 h.1 M50 -238 h.1 M-46 -160 h.1 M46 -160 h.1 M0 -186 h.1 M0 -132 h.1" stroke="#ffe27a" strokeWidth={13} />
     <g transform="translate(0 -428)">
-      <path d="M-24 -138 Q-46 -166 -66 -158 M8 -148 Q14 -178 40 -176 M36 -124 Q64 -138 74 -124" fill="none" strokeWidth={7} />
+      {!neat && <path d="M-24 -138 Q-46 -166 -66 -158 M8 -148 Q14 -178 40 -176 M36 -124 Q64 -138 74 -124" fill="none" strokeWidth={7} />}
       {/* side-swept fringe and long locks that frame the face */}
       {[-1, 1].map((d) => <path key={d} transform={`scale(${d} 1)`} d="M70 -78 C112 -52 122 0 112 60 Q108 100 90 112 Q98 70 90 34 Q88 -26 58 -62Z" fill="#241d26" strokeWidth={6} />)}
       <path d="M-86 -52 Q-44 -104 36 -84 Q74 -72 88 -40 Q48 -60 4 -62 Q-46 -62 -86 -28Z" fill="#241d26" strokeWidth={6} />

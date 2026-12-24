@@ -21,6 +21,6 @@
 - [Baba-Ma (বাবা-মায়ের অদ্ভুত ঝগড়া) video](baba-ma-video.md) — user's own real-life idea; মিতু = Niharika; v4 (2:44), thumbnail + SEO delivered 2026-12-24; no goat ears/horns or nose ring; light voice tags only, no stretched spelling; keep their lines
 - [Mayer Chokh (মায়ের অদ্ভুত চোখের ভাষা) story](mayer-chokh-video.md) — real-life family story the user asked for; v2 (2:13) 2026-12-24 with মিতু as the child instead of টুটুল + big joke texts on solo shots; thumbnail + SEO delivered 2026-12-24
 - [Mayer Humki (মায়ের অদ্ভুত হুমকি) story](mayer-humki-story.md) — video v1 rejected 2026-12-24 (too exaggerated, not funny enough); keep মিতু stories in ordinary home life; video v2 (2:10), thumbnail + SEO delivered 2026-12-24; মিতু = Snigdha
-- [Babar Pach Minute (বাবার অদ্ভুত পাঁচ মিনিট) story](babar-pach-minute-story.md) — new মিতু story (script v2); v1 too fast, v2 (2:58, slower, new opening clock) 2026-12-25, pace approved, thumbnail + SEO not made yet; script v1 was too short, pack in real-life jokes
+- [Babar Pach Minute (বাবার অদ্ভুত পাঁচ মিনিট) story](babar-pach-minute-story.md) — new মিতু story (script v2); v1 too fast, v2 (2:58, slower, new opening clock) 2026-12-25, pace approved, thumbnail + SEO delivered; script v1 was too short, pack in real-life jokes
 - [Push after every job](git-push-rule.md) — update HANDOFF.md, then `python scripts/save.py "…"`; everything goes to the user's public GitHub repo
 - [Slow and steady pace](slow-steady-pace.md) — every event lands before the next; slower voices, longer gaps, fewer side jokes, still under 3:00

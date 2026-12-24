@@ -1,6 +1,6 @@
 ---
 name: babar-pach-minute-story
-description: "\"বাবার অদ্ভুত পাঁচ মিনিট\": মিতু family story, video v2 (2:58, slower) 2026-12-25, pace approved; thumbnail + SEO not made yet"
+description: "\"বাবার অদ্ভুত পাঁচ মিনিট\": মিতু family story, video v2 (2:58, slower) 2026-12-25, pace approved; thumbnail + SEO delivered"
 metadata:
   node_type: memory
   type: project
@@ -23,3 +23,5 @@ Script at `story/babar_pach_minute/SCRIPT.md`, written when the user asked for a
 **Video v1 (2026-12-25, 2:33):** the user said "ভিডিও শুরু করো" on the voices. Code `src/videos/minute/{set,Video}.tsx`; timing and sound `story/babar_pach_minute/build.py`; test frames `stills.mjs`, contact sheets `sheet.py`. Output `out/minute/বাবার অদ্ভুত পাঁচ মিনিট.mp4`. No sunburst on the empty hall and ludo scenes (soft part). Thumbnail + SEO only on the user's word.
 
 **Video v2 (2026-12-25, 2:58), after the user's feedback on v1:** too fast, plots changing before they land (see [[slow-steady-pace]]); the melting clock hand of the opening felt pointless. Now a clock keeps five minutes marked and on "এক ঘণ্টা" the hand runs round to a full hour (their idea, `MarkedClock`). Dropped to make room: saree hill (M4), pajama string (B4, T8), "তালা দিছি তো?" (M7); takes still in `vo/`, old scenes in git commit 8629a7c. The confession clocks now go 5→6→7→8.
+
+**Thumbnail + SEO (2026-12-25, delivered):** `src/videos/minute/Thumb.tsx` (MinuteThumb; বাবা in shampoo foam on the phone, flat-faced মিতু, marked clock, label "এই তো, রাস্তায় আছি!"), `out/minute/SEO.md`. Awaiting feedback.

@@ -29,6 +29,7 @@ import { HumkiVideo, HUMKI_FRAMES } from "./videos/humki/Video";
 import { HumkiSheet1, HumkiSheet2 } from "./videos/humki/Sheet";
 import { MinuteSheet1, MinuteSheet2 } from "./videos/minute/Sheet";
 import { MinuteVideo, MINUTE_FRAMES } from "./videos/minute/Video";
+import { MinuteThumb } from "./videos/minute/Thumb";
 import { HumkiThumb } from "./videos/humki/Thumb";
 import { ChokhThumb } from "./videos/chokh/Thumb";
 import { BabaMaThumb } from "./videos/babama/Thumb";
@@ -42,6 +43,7 @@ export const Root: React.FC = () => (
     <Composition id="BabaMaVideo" component={BabaMaVideo} durationInFrames={BABAMA_FRAMES} fps={60} width={1080} height={1920} />
     <Composition id="HumkiVideo" component={HumkiVideo} durationInFrames={HUMKI_FRAMES} fps={60} width={1080} height={1920} />
     <Still id="HumkiThumb" component={HumkiThumb} width={1080} height={1920} />
+    <Still id="MinuteThumb" component={MinuteThumb} width={1080} height={1920} />
     <Composition id="MinuteVideo" component={MinuteVideo} durationInFrames={MINUTE_FRAMES} fps={60} width={1080} height={1920} />
     <Still id="MinuteSheet1" component={MinuteSheet1} width={1080} height={1920} />
     <Still id="MinuteSheet2" component={MinuteSheet2} width={1080} height={1920} />

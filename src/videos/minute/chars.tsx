@@ -101,11 +101,12 @@ export const Namta: React.FC<At> = (p) => (
 );
 export const Spoon: React.FC<At> = (p) => <g transform={tf(p)} {...J}><path d="M0 26 V120" stroke={INK} strokeWidth={19} /><path d="M0 26 V120" stroke="#cfd6e2" strokeWidth={8} /><ellipse rx={19} ry={28} fill="#e6ebf2" strokeWidth={6} /><path d="M-7 -10 q-4 10 1 20" stroke="#fff" strokeWidth={5} fill="none" /></g>;
 /** all that was left at the last wedding */
-export const OnePotato: React.FC<At> = (p) => (
+/** `k` 0..1 brings the three spoons in */
+export const OnePotato: React.FC<At & { k?: number }> = ({ k = 1, ...p }) => (
   <g transform={tf(p)} {...J}>
     <ellipse rx={104} ry={84} fill="#fff" strokeWidth={8} /><ellipse rx={74} ry={57} fill="#eef3f6" strokeWidth={4} />
     <path d="M-40 6 Q-44 -30 -6 -32 Q38 -34 42 2 Q42 32 2 32 Q-36 32 -40 6Z" fill="#e2a83e" strokeWidth={7} /><path d="M-22 -10 q10 -10 24 -10" stroke="#ffe09a" strokeWidth={7} fill="none" />{[[14, 10], [-14, 14], [22, -8]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={3.5} fill="#a8701c" stroke="none" />)}
-    <Spoon at={[-92, 26]} r={62} s={0.9} /><Spoon at={[88, 32]} r={-58} s={0.9} /><Spoon at={[4, -62]} r={186} s={0.9} />
+    {k > 0 && <><Spoon at={[-92 - (1 - k) * 260, 26 + (1 - k) * 90]} r={62} s={0.9} /><Spoon at={[88 + (1 - k) * 260, 32 + (1 - k) * 100]} r={-58} s={0.9} /><Spoon at={[4, -62 - (1 - k) * 330]} r={186} s={0.9} /></>}
   </g>
 );
 /** a hill of sarees, foot at (0,0); `arm` = the hand that comes out of it */

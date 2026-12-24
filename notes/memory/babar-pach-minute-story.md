@@ -1,6 +1,6 @@
 ---
 name: babar-pach-minute-story
-description: "\"বাবার অদ্ভুত পাঁচ মিনিট\": মিতু family story, script v2, design and voices 2026-12-24; voices awaiting verdict"
+description: "\"বাবার অদ্ভুত পাঁচ মিনিট\": মিতু family story, video v1 (2:33) made 2026-12-25, awaiting verdict"
 metadata:
   node_type: memory
   type: project
@@ -19,3 +19,5 @@ Script at `story/babar_pach_minute/SCRIPT.md`, written when the user asked for a
 **Design (2026-12-24, accepted by "ভয়েস তৈরি করো"):** the user said "ডিজাইন শুরু করো" on script v2, so the script counts as accepted. Code `src/videos/minute/{chars,Sheet}.tsx` (MINUTE looks, Foam + EarPhone kit shared by বাবা and the groom), render with `node story/babar_pach_minute/sheets.mjs`, output `out/minute/MinuteSheet1-2.png`. New voices needed: decorator, bride's father, groom.
 
 **Voices (2026-12-24, one eleven_v4 take each, 915 credits, joined audio 2:17; the user kept মিতু's voice as is, "এটাই থাকুক"):** মিতু = Snigdha +3.73 semitones, মা = Farzana, বাবা = Sabbir, decorator = Nayeem, bride's father = Habib, groom = Huzaifa with phone EQ. Takes in `story/babar_pach_minute/vo/`; `assemble_vo.py` writes vo_full + lines.json (line times for the video).
+
+**Video v1 (2026-12-25, 2:33):** the user said "ভিডিও শুরু করো" on the voices. Code `src/videos/minute/{set,Video}.tsx`; timing and sound `story/babar_pach_minute/build.py`; test frames `stills.mjs`, contact sheets `sheet.py`. Output `out/minute/বাবার অদ্ভুত পাঁচ মিনিট.mp4`. No sunburst on the empty hall and ludo scenes (soft part). Thumbnail + SEO only on the user's word.

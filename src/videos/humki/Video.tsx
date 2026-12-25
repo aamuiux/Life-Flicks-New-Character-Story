@@ -1,4 +1,4 @@
-// "মায়ের অদ্ভুত হুমকি", script v2: Ma finds every lost thing, and the guilt that goes with it.
+// "মায়ের হুমকি", script v2: Ma finds every lost thing, and the guilt that goes with it.
 // All timing comes from story/mayer_humki/build.py (timing.json). The first version is Video_v1.tsx.bak.
 // Clues, never mentioned: each time she is called Ma leaves a cup of tea behind (chest, fridge, window); the "চিনি" jar holds salt.
 import React from "react";
@@ -13,6 +13,7 @@ import { Cup, LowTable, Quilt, Room } from "../chokh/set";
 import { HUMKI, HumkiPhone, Scissors } from "./chars";
 import { Chest, DrawerTop, Garment, Hall, Hand, MaShadow, Note } from "./set";
 import { Bubble, CHILI, Doll, Fridge, Jar, Keys, Mishti, Rolling, SALT, Smoke, Sock, SUGAR, Tin, TrouserChair, TURMERIC, TwoFeet, Wallet } from "./props";
+import { Cast } from "./Thumb";
 import timing from "./timing.json";
 
 const FPS = 60;
@@ -77,13 +78,18 @@ const Burst: React.FC<{ a: string; b: string; t: number; cy?: number }> = ({ a, 
 const Notes: React.FC<{ t: number; x: number; y: number; n?: number; up?: number; w?: number; s?: number; c?: string }> = ({ t, x, y, n = 4, up = 380, w = 260, s = 1.4, c }) => <g>{Array.from({ length: n }, (_, i) => { const q = (t * 0.55 + i / n) % 1; return <g key={i} opacity={q > 0.8 ? (1 - q) * 5 : Math.min(1, q * 8)}><Note x={x + Math.sin(q * 5 + i * 2.1) * w * 0.4 + ((i % 3) - 1) * w * 0.4} y={y - q * up} s={s} two={i % 2 === 0} r={wave(t + i, 4, 14)} c={c ?? ["#ffd62e", "#ff7ba8", "#8ff0d0"][i % 3]} /></g>; })}</g>;
 
 /* ---------- shots ---------- */
-// HOOK: a shadow with one finger up, and a pair of scissors that has seen it
+// HOOK: the cover itself for the three hits (finger up on the second), then the scissors run from her shadow
 const V0 = L("T1") - 0.1;
 const hook = (t: number): Shot => {
   const k = HITS.reduce((s, h, i) => (t >= h ? s + [0.7, 0.8, 1.4][i] * Math.exp(-(t - h) * 9) : s), 0);
-  const back = ramp(t, V0 - 0.15, V0 + 0.4), n = HITS.filter((h) => t >= h).length;
+  const back = 1, n = HITS.filter((h) => t >= h).length;
   const run = lin(t, M.run + 0.1, M.run + 1.55), jump = lin(t, M.run + 1.5, M.run + 1.95), lie = t > M.shoy, sneak = t > M.phire;
   const out = lin(t, M.phire + 0.1, M.phire + 0.4), away = lin(t, M.phire + 0.4, M.khoj + 0.1);
+  if (t < V0) return {
+    cam: { x: 540 + Math.sin(t * 95) * 10 * k, y: 960 + Math.cos(t * 80) * 10 * k, z: 1 + 0.05 * k },
+    world: <g><Sunburst a="#2f9e5b" b="#45b872" frame={t * FPS} cx={540} cy={1010} /><Cast y={800} t={t} k={k} up={pop(t, HITS[1] - 0.05, 12)} /></g>,
+    over: <><AbsoluteFill style={{ background: "#fff", opacity: t >= HITS[2] ? 0.45 * Math.exp(-(t - HITS[2]) * 9) : 0 }} /><HookTitle t={t} /></>,
+  };
   const shX = 300 + 330 * run - 60, gone = ramp(t, M.shoy + 0.25, M.phire - 0.1);
   const x = run < 1 || !lie ? 330 + 350 * run + 110 * jump : 790 - 150 * out - 900 * away;
   const y = !lie ? 1700 - 340 * jump - Math.sin(jump * Math.PI) * 200 : 1360 + 340 * out - Math.sin(out * Math.PI) * 160;
@@ -107,15 +113,12 @@ const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   const out = ramp(t, LE("T1") - 0.05, LE("T1") + 0.25);
   if (out >= 1) return null;
   const land = (i: number, from: number) => ({ opacity: t >= HITS[i] || t > END - 0.45 ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
-  const a = land(0, 1.35), b = land(1, 1.6), c = land(2, 1.7);
+  const a = land(0, 1.35), c = land(2, 1.4);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 800, transform: `translateY(${-out * 800}px)` }}>
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#000b, #0007 65%, transparent)" }} />
-      <div style={{ position: "absolute", left: 300, top: 245, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 150, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>মায়ের</div>
-      <div style={{ position: "absolute", left: 765, top: 245, opacity: b.opacity, transform: `translate(-50%,-50%) rotate(-4deg) scale(${b.s})` }}>
-        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "4px 44px 22px", fontSize: 126, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>অদ্ভুত</div>
-      </div>
-      <div style={{ position: "absolute", left: 540, top: 490, opacity: c.opacity, transform: `translate(-50%,-50%) rotate(-2deg) scale(${c.s})`, fontSize: 250, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 30) }}>হুমকি</div>
+      <div style={{ position: "absolute", left: 540, top: 190, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 140, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>মায়ের</div>
+      <div style={{ position: "absolute", left: 540, top: 452, opacity: c.opacity, transform: `translate(-50%,-50%) scale(${c.s})`, fontSize: 214, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 30) }}>হুমকি!</div>
     </div>
   );
 };

@@ -31,3 +31,5 @@ Script at `story/mayer_humki/SCRIPT.md`. The user asked for "মিতুকে 
 **Video v2 (2026-12-24, 2:10, sent, awaiting feedback):** `out/humki/মায়ের অদ্ভুত হুমকি.mp4` (= humki_v3.mp4; the rejected one is humki_v2.mp4). Code `src/videos/humki/{Video,props}.tsx`, sound `story/mayer_humki/build.py`; v1 copies are `Video_v1.tsx.bak` and `build_v1.py`. Accepted 2026-12-24 when the user said yes to thumbnail + SEO.
 
 **Thumbnail + SEO (2026-12-24, delivered):** `src/videos/humki/Thumb.tsx` (HumkiThumb; Ma with one finger up, sweating scissors, label "আমি এসে যদি পাই...!"), `out/humki/SEO.md`.
+
+Renamed 2026-12-25 to "মায়ের হুমকি" (user: drop "অদ্ভুত" from the cover and the opening; files, title tag and SEO matched to it). Clean cover (Ma centre, মিতু and the scared scissors as round portraits); video v3 (humki_v4.mp4) opens on that same picture (`Cast` in src/videos/humki/Thumb.tsx), then the scissors gag as before.

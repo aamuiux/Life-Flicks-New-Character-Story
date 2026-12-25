@@ -26,4 +26,4 @@ Script at `story/babar_pach_minute/SCRIPT.md`, written when the user asked for a
 
 **Thumbnail + SEO (2026-12-25, delivered):** `src/videos/minute/Thumb.tsx` (MinuteThumb; বাবা in shampoo foam on the phone, flat-faced মিতু, marked clock, label "এই তো, রাস্তায় আছি!"), `out/minute/SEO.md`. Awaiting feedback.
 
-Cover + opening redone 2026-12-25 on the user's word: "বাবার পাঁচ মিনিট!" without "অদ্ভুত", cleaner cover (Baba alone in the middle, মিতু and the marked clock as round pictures, no loose bubbles). Video v3 (raw_v4.mp4): opening on the same blue with the same words, marked clock gag kept, Baba in foam not shown there because he is the next shot's surprise. File names and SEO title not renamed yet; asked.
+Cover + opening redone 2026-12-25 on the user's word: "বাবার পাঁচ মিনিট!" without "অদ্ভুত", cleaner cover (Baba alone in the middle, মিতু and the marked clock as round pictures, no loose bubbles). Video v3 (raw_v4.mp4): opening on the same blue with the same words, marked clock gag kept, Baba in foam not shown there because he is the next shot's surprise. File names, embedded title and SEO title renamed to "বাবার পাঁচ মিনিট" with the user's yes.

@@ -1,4 +1,4 @@
-// Cover for "বাবার অদ্ভুত পাঁচ মিনিট": Baba, head full of shampoo, tells the phone he is already on the road; মিতু and the clock know better.
+// Cover for "বাবার পাঁচ মিনিট": Baba, head full of shampoo, tells the phone he is already on the road; মিতু and the clock know better.
 // Clean version (the user, 2026-12-25): no "অদ্ভুত", Baba alone in the middle, মিতু and the marked clock as two round pictures.
 // Everything important sits in the 1080x1350 centre crop (y 285-1635).
 import React from "react";

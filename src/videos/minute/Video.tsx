@@ -1,4 +1,4 @@
-// "বাবার অদ্ভুত পাঁচ মিনিট", script v2: a family that is always late each secretly moves the clock one hour, and arrives three hours early.
+// "বাবার পাঁচ মিনিট", script v2: a family that is always late each secretly moves the clock one hour, and arrives three hours early.
 // All timing comes from story/babar_pach_minute/build.py (timing.json).
 // Clues, never mentioned: Baba "wiping" the clock, Ma climbing down with the old battery, nobody hungry at two, sun at eight.
 import React from "react";

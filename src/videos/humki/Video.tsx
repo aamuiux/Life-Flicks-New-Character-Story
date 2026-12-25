@@ -584,7 +584,7 @@ const NanuRoom: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 const calmMa = (t: number): Shot => ({
   cam: { x: 545, y: 1130, z: 1.12 + 0.08 * lin(t, L("M19") - 0.15, M.chup) },
-  world: <NanuRoom><Pillow x={540} y={1300} w={620} c="#ffe9c7" />{A(t, "ma", { x: 540, y: 1960, s: 1.7, face: "flat", gaze: t > M.diye ? 0 : 0.6, tilt: 5, pose: { l: [-66, -200], le: [-150, -232], r: [116, -392], re: [178, -270] }, front: <MaCall /> })}<Quilt y={1590} /></NanuRoom>,
+  world: <NanuRoom><Pillow x={540} y={1300} w={620} c="#ffe9c7" />{A(t, "ma", { x: 540, y: 1960, s: 1.7, face: "flat", gaze: t > M.diye ? 0 : 0.6, tilt: 5, pose: { l: [-66, -200], le: [-150, -232], r: [116, -392], re: [178, -270] }, front: <MaCall /> })}<Quilt y={1590} c="#3f9e6b" trim="#fff3c4" flowers /></NanuRoom>,
 });
 /** a long silence; then both of them look at what she is holding */
 const slowLook = (t: number): Shot => {
@@ -617,7 +617,7 @@ const askPhone = (t: number): Shot => ({ cam: { x: 540, y: 1130, z: 1.07 + 0.05 
 const heardIt = (t: number): Shot => ({ cam: { x: 540, y: 1130, z: 1.12 + 0.04 * lin(t, M.shone, M.ghor) }, world: emptyPillow(t, "smile", true) });
 const seeYouPhone = (t: number): Shot => ({
   cam: { x: 545, y: 1130, z: 1.18 + 0.08 * lin(t, L("M16"), LE("M16")) },
-  world: <NanuRoom><Pillow x={540} y={1300} w={620} c="#ffe9c7" />{A(t, "ma", { x: 540, y: 1960, s: 1.7, face: "smile", tilt: 6, pose: { l: [-50, -235], le: [-150, -220], r: [116, -392], re: [178, -270] }, front: <>{t > M.todor - 0.1 && <TalkingEyes skin={HUMKI.ma.skin} soft gy={0.3} />}<MaCall /></> })}<Quilt y={1590} /></NanuRoom>,
+  world: <NanuRoom><Pillow x={540} y={1300} w={620} c="#ffe9c7" />{A(t, "ma", { x: 540, y: 1960, s: 1.7, face: "smile", tilt: 6, pose: { l: [-50, -235], le: [-150, -220], r: [116, -392], re: [178, -270] }, front: <>{t > M.todor - 0.1 && <TalkingEyes skin={HUMKI.ma.skin} soft gy={0.3} />}<MaCall /></> })}<Quilt y={1590} c="#3f9e6b" trim="#fff3c4" flowers /></NanuRoom>,
 });
 /** the same torch goes round the sleeping house and stops at one thing */
 const teaHunt = (t: number): Shot => {

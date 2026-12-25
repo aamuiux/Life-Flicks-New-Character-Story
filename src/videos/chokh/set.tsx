@@ -105,8 +105,8 @@ export const NightRoom: React.FC<{ on: boolean; ma: React.ReactNode; desk: React
 );
 
 /** quilt he hides under */
-export const Quilt: React.FC<{ y: number }> = ({ y }) => (
-  <g {...J}><path d={`M-200 ${y + 40} Q150 ${y - 60} 420 ${y} Q720 ${y + 60} 1300 ${y + 10} V${y + 900} H-200Z`} fill="#e8616f" strokeWidth={10} /><path d={`M-200 ${y + 84} Q150 ${y - 16} 420 ${y + 44} Q720 ${y + 104} 1300 ${y + 54}`} stroke="#ffd45e" strokeWidth={22} fill="none" />{Array.from({ length: 14 }, (_, i) => <path key={i} transform={`translate(${-60 + (i % 7) * 190 + (i > 6 ? 90 : 0)} ${y + 180 + (i > 6 ? 130 : 0)})`} d="M0 -30 L26 0 L0 30 L-26 0Z" fill={i % 2 ? "#ffd45e" : "#fff"} strokeWidth={5} />)}</g>
+export const Quilt: React.FC<{ y: number; c?: string; trim?: string; flowers?: boolean }> = ({ y, c = "#e8616f", trim = "#ffd45e", flowers }) => (
+  <g {...J}><path d={`M-200 ${y + 40} Q150 ${y - 60} 420 ${y} Q720 ${y + 60} 1300 ${y + 10} V${y + 900} H-200Z`} fill={c} strokeWidth={10} /><path d={`M-200 ${y + 84} Q150 ${y - 16} 420 ${y + 44} Q720 ${y + 104} 1300 ${y + 54}`} stroke={trim} strokeWidth={22} fill="none" />{Array.from({ length: 14 }, (_, i) => flowers ? <Flower key={i} x={-60 + (i % 7) * 190 + (i > 6 ? 90 : 0)} y={y + 180 + (i > 6 ? 130 : 0)} s={0.8} c={i % 2 ? "#ffb3c7" : "#fff"} /> : <path key={i} transform={`translate(${-60 + (i % 7) * 190 + (i > 6 ? 90 : 0)} ${y + 180 + (i > 6 ? 130 : 0)})`} d="M0 -30 L26 0 L0 30 L-26 0Z" fill={i % 2 ? "#ffd45e" : "#fff"} strokeWidth={5} />)}</g>
 );
 
 export const Flower: React.FC<XY & { c: string; r?: number }> = ({ c, r = 0, ...p }) => (

@@ -1,7 +1,6 @@
 // Cover (1080x1920) for the caged-bird reel, on the layout of the user's best cover:
-// small white line with a loud "অদ্ভুত" sticker, a huge yellow title, one clear picture
-// (the cage door is OPEN, the bird stays inside, the owner smiles with the key), and an
-// unanswered question in a bubble. Everything that matters sits inside the 1080x1350
+// one white line and a huge yellow word on top ("দরজা খোলা… তবু / পাখিটা!", the only text, user's decision 2026-12-25),
+// one clear picture (the cage door is OPEN, the bird stays inside, the owner smiles with the key). Everything that matters sits inside the 1080x1350
 // centre crop that profile grids show (y 285..1635).
 import React from "react";
 import { AbsoluteFill } from "remotion";
@@ -80,23 +79,9 @@ export const PakhiThumb: React.FC = () => {
         <rect width={1080} height={1920} fill="url(#vig)" />
         <rect width={1080} height={860} fill="url(#topShade)" />
 
-        {/* titles: ভালোবাসার [অদ্ভুত] / খাঁচা! */}
-        <Title x={500} y={455} size={98} fill="#ffffff" anchor="end">ভালোবাসার</Title>
-        <g transform="translate(745 418) rotate(-6)">
-          <rect x={-190} y={-100} width={380} height={176} rx={30} fill="#e02f3c" stroke={INK} strokeWidth={10} style={{ filter: "drop-shadow(0 12px 0 rgba(0,0,0,0.35))" }} />
-          <text x={0} y={8} fontSize={112} fill="#fff" textAnchor="middle" fontFamily={FONT} fontWeight={700}>অদ্ভুত</text>
-          <path d="M200 -96 l26 -34 M214 -60 l40 -12 M-200 -96 l-26 -34" stroke="#ffd62e" strokeWidth={12} strokeLinecap="round" />
-        </g>
-        <Title y={745} size={260} fill="#ffd62e" stroke={0.14}>খাঁচা!</Title>
-
-        {/* the question, from off-screen */}
-        <g>
-          <path d="M800 1626 L960 1800 L880 1622Z" fill="#fffaf0" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-          <rect x={90} y={1385} width={900} height={245} rx={70} fill="#fffaf0" stroke={INK} strokeWidth={9} />
-          <path d="M806 1630 L876 1626" stroke="#fffaf0" strokeWidth={14} />
-          <text x={540} y={1480} fontSize={66} fill={INK} textAnchor="middle" fontFamily={FONT} fontWeight={700}>দরজা খোলা… তবু পাখিটা</text>
-          <text x={540} y={1590} fontSize={100} fill="#e02f3c" textAnchor="middle" fontFamily={FONT} fontWeight={700}>উড়ছে না কেন?!</text>
-        </g>
+        {/* the only text: দরজা খোলা… তবু / পাখিটা! */}
+        <Title y={470} size={112} fill="#ffffff">দরজা খোলা… তবু</Title>
+        <g transform="rotate(-3 540 745)"><Title y={745} size={270} fill="#ffd62e" stroke={0.14}>পাখিটা!</Title></g>
       </svg>
     </AbsoluteFill>
   );

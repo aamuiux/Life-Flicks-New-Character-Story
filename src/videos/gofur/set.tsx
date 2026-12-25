@@ -1,4 +1,4 @@
-// Sets and props for "গফুর মিয়ার অদ্ভুত এক টাকা": গফুর স্টোর (open, closed, inside), the cash box, the floured floor,
+// Sets and props for "গফুর মিয়ার এক টাকা": গফুর স্টোর (open, closed, inside), the cash box, the floured floor,
 // the night road, the graveyard and the bus.
 import React from "react";
 import { INK } from "../dorji/chars";

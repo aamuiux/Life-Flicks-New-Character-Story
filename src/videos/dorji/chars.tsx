@@ -238,7 +238,7 @@ export const Char: React.FC<CharProps> = ({ look, x, y, s = 1.4, pose = POSES.do
         {lungi && (
           <g>
             <path d={`M${-w + 8} -165 L${w - 8} -165 L${w - 4} -36 L${-w + 4} -36Z`} fill={look.legs} stroke={INK} strokeWidth={S} strokeLinejoin="round" />
-            <path d="M-46 -160 V-40 M-4 -160 V-40 M38 -160 V-40 M-74 -128 H74 M-76 -92 H76 M-78 -58 H78" stroke="#cfe8cf" strokeWidth={4} opacity={0.75} />
+            <path d={`M-46 -160 V-40 M-4 -160 V-40 M38 -160 V-40 ${[[74, -128], [76, -92], [78, -58]].map(([h, ly]) => { const c = h - Math.max(0, 85 - w); return `M${-c} ${ly} H${c}`; }).join(" ")}`} stroke="#cfe8cf" strokeWidth={4} opacity={0.75} />
           </g>
         )}
         <g transform={`translate(0 ${breathe})`}>

@@ -11,7 +11,7 @@
 - [Muri (জব্বার মামার অদ্ভুত ভাঙা মুড়ি) video](muri-video.md) — v1 2026-12-11; per-character ElevenLabs voices, one take each
 - [Tipu (টিপুর অদ্ভুত রিচার্জ) video](tipu-video.md) — v1 2026-12-12; built to match 3 reference videos (style notes inside), big-word halo for contrast
 - [Nuru Mama series](nuru-mama-series.md) — recurring নুরু মামা (Kupjoler Manush voice, curly hair + gamchha, নুরু টি স্টল); code in src/videos/nuru, babul/build.py
-- [Gofur (গফুর মিয়ার অদ্ভুত এক টাকা) video](gofur-video.md) — all-new characters; v3 (suspense-hit opening, "ডিগ্রি ছাড়া বিজ্ঞানী", 1:35) 2026-12-23, thumbnail + SEO delivered
+- [Gofur (গফুর মিয়ার এক টাকা, formerly গফুর মিয়ার অদ্ভুত এক টাকা) video](gofur-video.md) — renamed 2026-12-25, v4 opening title + clean cover; all-new characters; v3 (suspense-hit opening, "ডিগ্রি ছাড়া বিজ্ঞানী", 1:35) 2026-12-23, thumbnail + SEO delivered
 - [Village women in saree](village-women-saree.md) — khala/mother characters wear a saree with head covered, never a frock
 - [Story writer style](story-writer-style.md) — STANDING BAR: level and type of the user's reference book (absurd idea taken logically to the end + mystery + human humour), never cloned; pass the 6 questions in story/WRITER_GUIDE.md before sending any story
 - [Script test rules](script-test-rules.md) — smoke + dryness test and 4-part blueprint before AND after every script

@@ -32,3 +32,5 @@ Coin count: 3 stolen, the 4th dropped in the flour by the door, so the grave rea
 **Gotcha:** local Whisper medium is slow and garbles Bengali. Word times come free from `creative_get_flow_run_status` on the flows above.
 
 Related: [[script-test-rules]], [[story-writer-style]], [[minimal-credits]].
+
+Renamed 2026-12-25 to "গফুর মিয়ার এক টাকা" (user: drop "অদ্ভুত", clean the thumbnail; opening title, files, title tag and SEO matched). Cover: Gofur in the middle holding his head, the untouched 500s and the hand with the coin as two round pictures. Video v4 (gofur_v4.mp4): only the opening title changed.

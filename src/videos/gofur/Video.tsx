@@ -1,4 +1,4 @@
-// "গফুর মিয়ার অদ্ভুত এক টাকা": a thief enters a locked shop every night and takes a single taka.
+// "গফুর মিয়ার এক টাকা": a thief enters a locked shop every night and takes a single taka.
 // Told by পলাশ, the shop boy. All timing comes from story/gofur_ek_taka/build.py (timing.json).
 import React from "react";
 import { AbsoluteFill, Audio, Easing, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
@@ -112,15 +112,12 @@ const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   const out = ramp(t, LE("P1") + 0.1, LE("P1") + 0.35);
   if (out >= 1) return null;
   const land = (i: number, from: number) => ({ opacity: t >= HITS[i] ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
-  const a = land(0, 1.35), b = land(1, 1.6), c = land(2, 1.7);
+  const a = land(0, 1.35), c = land(2, 1.4);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 900, transform: `translateY(${-out * 760}px)` }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 860, background: "linear-gradient(#000b, #0007 70%, transparent)" }} />
-      <div style={{ position: "absolute", top: 150, width: 1080, textAlign: "center", fontSize: 124, fontWeight: 700, lineHeight: 1.2, opacity: a.opacity, transform: `scale(${a.s})`, ...outlined("#fff", 20) }}>গফুর মিয়ার</div>
-      <div style={{ position: "absolute", left: 540, top: 420, opacity: b.opacity, transform: `translate(-50%,-50%) rotate(-5deg) scale(${b.s})` }}>
-        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "4px 56px 22px", fontSize: 126, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>অদ্ভুত</div>
-      </div>
-      <div style={{ position: "absolute", top: 525, width: 1080, textAlign: "center", fontSize: 178, fontWeight: 700, lineHeight: 1.15, opacity: c.opacity, transform: `rotate(-3deg) scale(${c.s})`, whiteSpace: "nowrap", ...outlined("#ffd62e", 26) }}>এক টাকা!</div>
+      <div style={{ position: "absolute", top: 145, width: 1080, textAlign: "center", fontSize: 124, fontWeight: 700, lineHeight: 1.2, opacity: a.opacity, transform: `scale(${a.s})`, ...outlined("#fff", 20) }}>গফুর মিয়ার</div>
+      <div style={{ position: "absolute", top: 320, width: 1080, textAlign: "center", fontSize: 214, fontWeight: 700, lineHeight: 1.15, opacity: c.opacity, transform: `scale(${c.s})`, whiteSpace: "nowrap", ...outlined("#ffd62e", 26) }}>এক টাকা!</div>
     </div>
   );
 };

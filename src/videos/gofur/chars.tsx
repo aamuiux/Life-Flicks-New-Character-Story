@@ -1,4 +1,4 @@
-// Characters of "গফুর মিয়ার অদ্ভুত এক টাকা": looks plus their hand props, drawn with the shared <Char>.
+// Characters of "গফুর মিয়ার এক টাকা": looks plus their hand props, drawn with the shared <Char>.
 import React from "react";
 import { INK, Look, P } from "../dorji/chars";
 

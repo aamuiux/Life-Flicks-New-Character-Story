@@ -18,8 +18,8 @@ __pycache__/
 /out/chokh/z.png
 !/out/tipu/upload/*
 !/out/*/thumbnail_*.jpg
-# final videos: every title carries "অদ্ভুত", so new ones are picked up by themselves
-!/out/*/*অদ্ভুত*.mp4
+# final videos carry the full title, which has spaces; old versions (name_v3.mp4) never do. New ones are picked up by themselves
+!/out/*/* *.mp4
 !/out/bondhu/bondhu_v9_loud.mp4
 !/out/dorji/dorji_mama_full_v2.mp4
 !/out/muri/muri_v1_loud.mp4

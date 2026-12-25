@@ -34,3 +34,5 @@ ElevenLabs has no Bengali child voice, hence the raised female voice. Files: sto
 Thumbnail (`src/videos/chokh/Thumb.tsx`, label = the user's line "হাত দিয়েই দেখ?") + `out/chokh/SEO.md` delivered 2026-12-24 when the user asked for them after v2.
 
 Renamed 2026-12-25 to "মায়ের চোখের ভাষা" (user: drop "অদ্ভুত" from cover and video, cleaner cover; files, title tag and SEO matched). Cover: Ma centre with her eyes, মিতু and the snack plate as round portraits. Video v3 (chokh_v3.mp4): same eye close-up opening, new title, teal background like the cover.
+
+Thumbnail redone 2026-12-25 from the user's own concept: the reel's first frame (Ma's two huge eyes filling the picture), মিতু's hand reaching for the biscuits, only text "হাত দিয়েই দেখ?"; no title, round pictures or ribbon. Video unchanged.

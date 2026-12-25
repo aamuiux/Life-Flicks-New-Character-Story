@@ -25,3 +25,5 @@ The user's earlier reel `D:\Life Flicks\Nuru_Mama_Cha_Dokan.mp4` (their own char
 Reuse all of these for any future Nuru Mama story.
 
 Related: [[tipu-video]], [[minimal-credits]], [[visual-rules]].
+
+**Clean cover (2026-12-25):** the thumbnail now reads "নুরু মামার ভুল!" on a plain sunburst, no stall clutter. Only the cover changed; the video, mp4 name, embedded title, PNG filename and SEO.md still say "নুরু মামার অদ্ভুত ভুল" (user: leave the video as it is).

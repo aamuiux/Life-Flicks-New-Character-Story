@@ -1,10 +1,12 @@
-// Cover for "নুরু মামার অদ্ভুত ভুল": the title on a dark top, Nuru Mama big and close with two glasses of tea, his excuse
-// in a bubble. The stall stays blurred behind. Everything important sits in the 1080x1350 centre crop.
+// Cover for the Nuru Mama reel: "নুরু মামার ভুল!", Nuru Mama big and close with two glasses of tea, his excuse in a bubble.
+// Clean version (2026-12-25): no "অদ্ভুত", no stall clutter. The video and its title are unchanged.
+// Everything important sits in the 1080x1350 centre crop.
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Char, INK } from "../dorji/chars";
 import { HIND as FONT } from "../dorji/font";
-import { StallBack, TeaGlass } from "./set";
+import { Sunburst } from "../dorji/set";
+import { TeaGlass } from "./set";
 import { CAST } from "./Video";
 
 const T: React.FC<{ y: number; size: number; fill: string; children: string }> = ({ y, size, fill, children }) => (
@@ -19,7 +21,6 @@ export const NuruThumb: React.FC = () => (
   <AbsoluteFill style={{ background: "#6e4a33" }}>
     <svg width="100%" height="100%" viewBox="0 0 1080 1920">
       <defs>
-        <filter id="nblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" /></filter>
         <linearGradient id="nshade" x1={0} y1={0} x2={0} y2={1}>
           <stop offset="0" stopColor="#05060f" stopOpacity={0.92} />
           <stop offset="0.3" stopColor="#05060f" stopOpacity={0.72} />
@@ -34,18 +35,13 @@ export const NuruThumb: React.FC = () => (
           <stop offset="1" stopColor="#000" stopOpacity={0.6} />
         </radialGradient>
       </defs>
-      <g filter="url(#nblur)">
-        <g transform="translate(540 900) scale(1.45) translate(-540 -650)">
-          <StallBack frame={0} noKettle />
-        </g>
-      </g>
+      <Sunburst a="#c8553d" b="#d8694a" frame={40} cx={540} cy={1050} />
       <rect width={1080} height={1920} fill="url(#nglow)" />
       <rect width={1080} height={1920} fill="url(#nshade)" />
-      <Char look={CAST.nuru} x={540} y={FEET} s={S} frame={20} seed={1} face="sly" pose={POSE} />
+      <Char look={CAST.nuru} x={540} y={FEET} s={S} frame={20} seed={1} face="smile" pose={POSE} />
       {/* the counter in front of him */}
       <rect x={-20} y={1400} width={1120} height={52} rx={10} fill="#c8954f" stroke={INK} strokeWidth={10} />
       <rect x={-20} y={1450} width={1120} height={500} fill="#2a7f8c" stroke={INK} strokeWidth={10} />
-      {Array.from({ length: 10 }, (_, i) => <path key={i} d={`M${70 + i * 105} 1456 V1920`} stroke="#236e7a" strokeWidth={8} />)}
       {/* two glasses held out */}
       {[-1, 1].map((d) => (
         <g key={d}>
@@ -54,8 +50,8 @@ export const NuruThumb: React.FC = () => (
         </g>
       ))}
       <rect width={1080} height={1920} fill="url(#nvig)" />
-      <T y={420} size={100} fill="#fff">নুরু মামার অদ্ভুত</T>
-      <T y={655} size={260} fill="#ffd62e">ভুল!</T>
+      <T y={385} size={140} fill="#fff">নুরু মামার</T>
+      <T y={632} size={250} fill="#ffd62e">ভুল!</T>
       <g>
         <rect x={160} y={1456} width={760} height={174} rx={64} fill="#fffaf0" stroke={INK} strokeWidth={10} style={{ filter: "drop-shadow(0 12px 0 rgba(0,0,0,0.35))" }} />
         <path d="M486 1459 L540 1390 L594 1459Z" fill="#fffaf0" stroke={INK} strokeWidth={10} strokeLinejoin="round" />

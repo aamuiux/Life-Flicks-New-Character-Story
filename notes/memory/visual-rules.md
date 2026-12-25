@@ -50,3 +50,5 @@ Related: [[low-text-load]], [[sunburst-backgrounds]], [[bondhu-video]].
 Covers (2026-12-25, two in a row: মামলা, পাঁচ মিনিট): the user wants them clean. One main person full size, the others as round portraits, no loose props or stray hair, no "অদ্ভুত" sticker, and the video's opening must match the cover.
 
 Cover concepts the user wrote 2026-12-25 (এক টাকা, হুমকি): one striking image from a story moment plus one short line (a question or a line of dialogue), no title, people portraits or ribbon.
+
+Close-up covers: draw the face, hands and food at full size with thin outlines, gradients and highlights; never blow up the small reel rig (rejected 2026-12-25 on চোখের ভাষা). Keep hands and props on a colour that contrasts with the skin.

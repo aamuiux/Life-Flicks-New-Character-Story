@@ -36,3 +36,5 @@ Thumbnail (`src/videos/chokh/Thumb.tsx`, label = the user's line "হাত দ�
 Renamed 2026-12-25 to "মায়ের চোখের ভাষা" (user: drop "অদ্ভুত" from cover and video, cleaner cover; files, title tag and SEO matched). Cover: Ma centre with her eyes, মিতু and the snack plate as round portraits. Video v3 (chokh_v3.mp4): same eye close-up opening, new title, teal background like the cover.
 
 Thumbnail redone 2026-12-25 from the user's own concept: the reel's first frame (Ma's two huge eyes filling the picture), মিতু's hand reaching for the biscuits, only text "হাত দিয়েই দেখ?"; no title, round pictures or ribbon. Video unchanged.
+
+That first eyes cover was rejected ("valo hoi nai, shundor kore banaw"): it was the small character enlarged, so lines were thick and the hand and biscuits crude. v2 (same concept, drawn from scratch in `Thumb.tsx`: glossy eyes, gold-bordered anchal, real fingers, scalloped biscuits, teal table) sent 2026-12-25, awaiting verdict.

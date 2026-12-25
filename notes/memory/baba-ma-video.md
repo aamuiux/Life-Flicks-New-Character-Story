@@ -42,3 +42,5 @@ On the cover মিতু wears closed pink shoes (the sandal toes looked weird 
 
 
 Thumbnail redone 2026-12-25 on the user's word: "বাবা-মায়ের মামলা!" (no "অদ্ভুত", "মামলা" instead of "ঝগড়া"), "সব দোষ আমার!!!" kept, parents only as round portraits "for clean thumb", মিতু full in the middle with a neat bun. Video name and SEO title unchanged.
+
+Video v5 (2026-12-25): the opening now matches that cover ("same way te video er starting o change hobe, odvut bad jabe"); loop frame at the end matches too. Only frames 0-342 and 9623-9835 were re-rendered and joined at keyframes without re-encoding (`ffmpeg -f segment -segment_frames`, then concat, old audio copied): much faster than a full render for small changes. File name and SEO title still "বাবা-মায়ের অদ্ভুত ঝগড়া".

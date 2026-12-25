@@ -22,8 +22,9 @@ export const Shoes: React.FC = () => (
 );
 
 /** a parent as a clean round portrait: face and shoulders only */
-const R = 212, S = 1.52;
-const Portrait: React.FC<{ id: string; x: number; y: number; ring: string; bg: string; children: React.ReactNode }> = ({ id, x, y, ring, bg, children }) => (
+const R = 212;
+export const S = 1.52;
+export const Portrait: React.FC<{ id: string; x: number; y: number; ring: string; bg: string; children: React.ReactNode }> = ({ id, x, y, ring, bg, children }) => (
   <g transform={`translate(${x} ${y})`}>
     <clipPath id={id}><circle r={R} /></clipPath>
     <circle r={R + 22} fill={INK} style={{ filter: "drop-shadow(0 14px 0 rgba(0,0,0,0.35))" }} />
@@ -32,7 +33,7 @@ const Portrait: React.FC<{ id: string; x: number; y: number; ring: string; bg: s
     <g clipPath={`url(#${id})`}><rect x={-R} y={-R} width={R * 2} height={R * 2} fill={bg} />{children}</g>
   </g>
 );
-const PY = 412 * S;
+export const PY = 412 * S;
 const Ma: React.FC<{ look: typeof BABAMA.ma }> = ({ look }) => (
   <Char look={look} x={0} y={PY} s={S} frame={30} seed={3} face="glare" gaze={1} front={<MaKit />} />
 );

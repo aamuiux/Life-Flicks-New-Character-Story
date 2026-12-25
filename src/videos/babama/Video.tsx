@@ -10,6 +10,7 @@ import {
   BABAMA, Bottle, Bowl, Briefcase, Charger, Cup, Elach, Jug, Khunti, Lid, MaKit, MituKit, MudSandals, NoseGlasses, OfficeKit, Phone, Porota, Sandesh, Slapped, Sofa, SugarJar, TeaTray, Trophy,
 } from "./chars";
 import { Alarm, Bedroom, Bill, Clock, Confetti, Curtain, Fan, Flame, Foam, FrontDoor, Ginger, Impact, Kitchen, Lap, Living, Mortar, Stairs, Table, TV } from "./set";
+import { Portrait, PY, S as PS, Shoes } from "./Thumb";
 import timing from "./timing.json";
 
 const FPS = 60;
@@ -78,25 +79,40 @@ const zigzag = (x: number, y0: number, y1: number, t: number) => { const n = 9, 
 
 /* ---------- shots ---------- */
 
-// HOOK: pot, pot, POT. Two faces, one crack between them, and the title lands one word per hit
+// HOOK, same picture as the cover: parents in round portraits with মিতু between them (hit 1), her label (hit 2), "মামলা!" (hit 3)
 const HITS = timing.hits;
 const punch = (t: number) => HITS.reduce((k, h, i) => (t >= h ? k + [0.7, 0.8, 1.4][i] * Math.exp(-(t - h) * 9) : k), 0);
-const faceOff = (t: number, n: number, k: number) => (
-  <g>
-    <Sunburst a="#e8412f" b="#f2573f" frame={t * FPS} cx={150} cy={1300} />
-    <clipPath id="fo"><path d="M575 -400 L520 2400 H1500 V-400Z" /></clipPath>
-    <g clipPath="url(#fo)"><Sunburst a="#ffb52e" b="#ffc75a" frame={t * FPS} cx={930} cy={1300} /></g>
-    {A(t, "baba", { x: 850 - n * 12 - k * 14, y: 1850, s: 1.8, face: "glare", gaze: -1, mute: true, pose: { l: [-60, -300], le: [-150, -220], r: [66, -200], re: [158, -232] }, front: <Cup at={[-78, -330]} s={1.1} /> })}
-    {A(t, "ma", { x: 235 + n * 12 + k * 14, y: 1870, s: 1.84, face: "glare", gaze: 1, mute: true, pose: { l: [-66, -200], le: [-158, -232], r: [120, -330 - k * 60], re: [170, -230] }, front: <Khunti at={[130, -350 - k * 60]} r={14 + k * 26} s={1.05} /> })}
-    <path d={zigzag(546, 640, 2000, t)} stroke={INK} strokeWidth={40} fill="none" strokeLinejoin="round" strokeLinecap="round" /><path d={zigzag(546, 640, 2000, t)} stroke="#fff6b0" strokeWidth={20} fill="none" strokeLinejoin="round" strokeLinecap="round" />
-  </g>
-);
+const faceOff = (t: number, k: number) => {
+  const lb = t > 10 ? 0 : pop(t, HITS[1] - 0.03, 11); // no label on the loop frame at the very end
+  const jolt = (d: number) => `translate(${d * k * 16} ${-k * 10}) rotate(${d * k * 4} ${540 - d * 282} 800)`;
+  return (
+    <g>
+      <defs><linearGradient id="mared" x1={0} y1={0} x2={0} y2={1}><stop offset="0.12" stopColor="#e23a2c" /><stop offset="0.5" stopColor="#e5674a" /><stop offset="0.95" stopColor="#d89f68" /></linearGradient></defs>
+      <Sunburst a="#4a45b0" b="#5b56c4" frame={t * FPS} cx={150} cy={1200} />
+      <clipPath id="fo"><path d="M575 -400 L520 2400 H1500 V-400Z" /></clipPath>
+      <g clipPath="url(#fo)"><Sunburst a="#ffb52e" b="#ffc75a" frame={t * FPS} cx={930} cy={1200} /></g>
+      <g transform={jolt(1)}><Portrait id="hma" x={258} y={800} ring="#fff" bg="#ffd45e">
+        <Char look={{ ...BABAMA.ma, skin: "url(#mared)" }} x={0} y={PY} s={PS} frame={30} seed={3} face="glare" gaze={1} front={<MaKit />} />
+      </Portrait></g>
+      <g transform={jolt(-1)}><Portrait id="hbaba" x={822} y={800} ring="#fff" bg="#6d67d8">
+        <Char look={BABAMA.baba} x={0} y={PY} s={PS} frame={30} seed={2} face="glare" gaze={-1} mouth={0.25 + 0.6 * Math.min(1, k)} front={<NoseGlasses />} />
+      </Portrait></g>
+      <g transform={`translate(0 ${-k * 26})`}>
+        <Char look={{ ...BABAMA.mitu, barefoot: undefined }} x={540} y={1880} s={1.52} frame={30} seed={1} face="shock" gaze={0} pose={{ l: [-122, -424], le: [-168, -300], r: [122, -424], re: [168, -300] }} front={<><MituKit neat /><Shoes /></>} />
+      </g>
+      <g transform={`translate(540 1535) rotate(-2) scale(${lb})`}>
+        <rect x={-335} y={-70} width={670} height={136} rx={34} fill="#fffaf0" stroke={INK} strokeWidth={10} style={{ filter: "drop-shadow(0 12px 0 rgba(0,0,0,0.4))" }} />
+        <text y={26} fontSize={92} fill={INK} textAnchor="middle" fontFamily={HIND} fontWeight={700}>সব দোষ <tspan fill="#d8222f">আমার!!!</tspan></text>
+      </g>
+    </g>
+  );
+};
 const V0 = L("T1") - 0.1;
 const hook = (t: number): Shot => {
   const k = punch(t);
   return {
     cam: { x: 540 + Math.sin(t * 95) * 12 * k, y: 960 + Math.cos(t * 80) * 12 * k, z: 1 + 0.03 * HITS.filter((h) => t >= h).length + 0.05 * k },
-    world: faceOff(t, HITS.filter((h) => t >= h).length, k),
+    world: faceOff(t, k),
     over: <><AbsoluteFill style={{ background: "#fff", opacity: t >= HITS[2] ? 0.5 * Math.exp(-(t - HITS[2]) * 9) : 0 }} /><HookTitle t={t} /></>,
   };
 };
@@ -104,15 +120,12 @@ const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   const out = ramp(t, LE("T1") - 0.35, LE("T1") + 0.0);
   if (out >= 1) return null;
   const land = (i: number, from: number) => ({ opacity: t >= HITS[i] ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
-  const a = land(0, 1.35), b = land(1, 1.6), c = land(2, 1.7);
+  const a = land(0, 1.35), c = land(2, 1.5);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 860, transform: `translateY(${-out * 860}px)` }}>
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#000a, #0006 70%, transparent)" }} />
       <div style={{ position: "absolute", top: 150, width: 1080, textAlign: "center", fontSize: 134, fontWeight: 700, lineHeight: 1.2, opacity: a.opacity, transform: `scale(${a.s})`, ...outlined("#fff", 20) }}>বাবা-মায়ের</div>
-      <div style={{ position: "absolute", left: 295, top: 455, opacity: b.opacity, transform: `translate(-50%,-50%) rotate(-5deg) scale(${b.s})` }}>
-        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "4px 44px 22px", fontSize: 122, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>অদ্ভুত</div>
-      </div>
-      <div style={{ position: "absolute", left: 765, top: 450, opacity: c.opacity, transform: `translate(-50%,-50%) rotate(-3deg) scale(${c.s})`, fontSize: 178, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>ঝগড়া!</div>
+      <div style={{ position: "absolute", top: 268, width: 1080, textAlign: "center", opacity: c.opacity, transform: `scale(${c.s})`, fontSize: 226, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 32) }}>মামলা!</div>
     </div>
   );
 };
@@ -762,7 +775,7 @@ const AV: React.FC<{ id: string; t: number; who: Who; x: number; y: number; r: n
   </g>
 );
 const endCard = (t: number): Shot => {
-  if (t > END - 0.45) return { cam: MID, world: faceOff(t, 0, 0) }; // back to the first frame: the loop
+  if (t > END - 0.45) return { cam: MID, world: faceOff(t, 0) }; // back to the first frame: the loop
   const a = LE("M18") + 0.95;
   return {
     cam: MID,

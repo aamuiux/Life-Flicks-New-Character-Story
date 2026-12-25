@@ -10,7 +10,7 @@ metadata:
 
 The user, 2026-12-11, after Bondhu v4: the video must **start** with the title "বন্ধুকে দেওয়া এক অদ্ভুত স্বীকৃতি". It must not start with a generic warm-up question such as "একজন মানুষ বন্ধুকে নিয়ে সবচেয়ে বড় কমপ্লিমেন্ট…". The user stressed: "প্রত্যেকটা ভিডিওতে প্রথম 3 সেকেন্ডের হুক অনেক বেশি ইম্পর্টেন্ট", and asked that this be kept as a reference for all future videos.
 
-**Why:** a viewer scrolling decides in 1–3 s. Only the title/trigger (with the strange "অদ্ভুত" promise) stops the scroll; a slow lead-in loses them.
+**Why:** a viewer scrolling decides in 1–3 s. Only the title/trigger (with its strange promise; the word "অদ্ভুত" itself is no longer used in titles, 2026-12-25) stops the scroll; a slow lead-in loses them.
 
 **How to apply:**
 - **VO script:** line 1 = the title or trigger line, said within the first ~2 s.

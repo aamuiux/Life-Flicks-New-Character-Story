@@ -1,9 +1,9 @@
 - [Pakhi (caged bird) video](pakhi-video.md) — love vs control reel; full video sent 2026-12-09 (no demo feedback came), VO differs from script
 - [Dorji Mama video](dorji-mama-video.md) — flat 2D reel; v2 with outro 2:40 rendered 2026-12-09, awaiting feedback; Mama always with sewing machine + thread box, no pencil
-- [Bondhu (বন্ধুকে দেওয়া এক অদ্ভুত স্বীকৃতি) video](bondhu-video.md) — v7: title-line hook, narrator voice = Rahat 2026-12-11; titles always carry "অদ্ভুত"
+- [Bondhu (বন্ধুকে দেওয়া এক অদ্ভুত স্বীকৃতি) video](bondhu-video.md) — v7: title-line hook, narrator voice = Rahat 2026-12-11
 - [Sunburst backgrounds](sunburst-backgrounds.md) — use short colour-matched ray backgrounds on punchy beats; keep heavy emotional moments plain
 - [Low text load](low-text-load.md) — no running bottom captions; labels fade after ~2.5 s; keep music/SFX ≥10 dB under voice
-- [Visual rules](visual-rules.md) — no repeated text, labels once, contrast, no empty screens, short montages, avatars for named people, avatar outro
+- [Visual rules](visual-rules.md) — NO "অদ্ভুত" in new titles (2026-12-25), clean covers, opening matches the cover, no repeated text, labels once, contrast, no empty screens, short montages, avatars for named people, avatar outro
 - [Hind Siliguri font](font-hind-siliguri.md) — use for all Bengali text in this project; loader in src/videos/dorji/font.ts
 - [First 3 s hook](first-3s-hook.md) — open every reel with the title/trigger line itself, spoken + on screen, within 1–2 s; mystery stories: suspense hit sound first, then voice
 - [Minimal credits](minimal-credits.md) — 1 ElevenLabs take only; least tokens/credits for best output

@@ -1,6 +1,6 @@
 ---
 name: bondhu-video
-description: "বন্ধুকে দেওয়া এক অদ্ভুত স্বীকৃতি" (was দুই বন্ধুর অদ্ভুত বিশ্বাস) friendship reel — v4 rendered 2026-12-11 after the user's frame-by-frame review; titles always carry "অদ্ভুত"
+description: "বন্ধুকে দেওয়া এক অদ্ভুত স্বীকৃতি" (was দুই বন্ধুর অদ্ভুত বিশ্বাস) friendship reel — v4 rendered 2026-12-11 after the user's frame-by-frame review
 metadata:
   type: project
 ---
@@ -9,7 +9,7 @@ Hospital uncle + childhood friend reel. Both men are 55–60 ("হাফপ্�
 
 **Script files:** bondhu/STORY.md, VOICEOVER.md, STORYBOARD.md, plus vo_studio.txt and vo_script.csv (ElevenLabs paste/import versions).
 
-**Title:** "দুই বন্ধুর অদ্ভুত বিশ্বাস!". The user wants অদ্ভুত in every title as the trigger word.
+**Title:** "দুই বন্ধুর অদ্ভুত বিশ্বাস!". The user then wanted অদ্ভুত in every title; dropped 2026-12-25, see [[visual-rules]].
 
 **Thumbnail** (out/bondhu/BondhuThumb.png):
 - small "দুই বন্ধুর" with a red "অদ্ভুত" sticker

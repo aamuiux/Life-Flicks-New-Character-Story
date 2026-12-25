@@ -22,7 +22,7 @@ The repo is **public**: no passwords, keys, email addresses, private files, othe
 
 ## Rules that are never skipped
 - **Story:** before and after every script run the smoke test, the dryness test and the 4-part blueprint; pass the quality bar in `story/WRITER_GUIDE.md`. Original stories only. মিতু stories stay in ordinary home life, rich in real-life jokes but with few enough events to play slowly under 3:00 (28–33 spoken lines), every joke tied to the plot.
-- **Title:** always contains "অদ্ভুত". The mp4 name, its embedded `title` tag, the thumbnail name and the SEO title are the exact title.
+- **Title:** short and plain, without the word "অদ্ভুত" (the user dropped it 2026-12-25; older videos keep their names). The mp4 name, its embedded `title` tag, the thumbnail name and the SEO title are the exact title.
 - **Opening:** title on screen from frame 0; suspense hits first, then the voice.
 - **Voices:** ElevenLabs `eleven_v4`, one take per character, never repeat a generation to retry, light voice tags, plain spelling. মিতু = Snigdha raised 3.73 semitones.
 - **Text:** Hind Siliguri; no running captions; no word shown twice; labels once; short big joke texts on solo shots; strong contrast.

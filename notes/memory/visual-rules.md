@@ -28,7 +28,7 @@ On 2026-12-11 the user reviewed Bondhu v3 frame by frame and said: "পরবর
 6. **Keep each montage screen short (~3–4 s).** If the voice runs longer, move to a new visual: drifting avatars, threads, a heart.
 7. **Show the person when a person is named.** If the narrator texts "রনি দোস্ত", show রনি's photo in the chat. Use round avatars of the friends: around the heart ("শেষ দিনে খুঁজব") and in the outro.
 8. **Outro: a pattern/ray background with round friend avatars** around the CTA, not a static zoom.
-9. **Titles carry "অদ্ভুত" highlighted** as the trigger word, like the earlier videos and thumbnails.
+9. **No "অদ্ভুত" in titles** on new videos (the user dropped the old rule 2026-12-25, after removing it from three in a row). Short, plain title; older videos keep their names unless asked.
 
 10. **Key word instead of a bubble** (Bondhu v5 review). When a character's line has a key word, drop that line's speech bubble for its whole length. Show only the key word, big and prominent, next to the speaker, from the start of the line. Examples:
     - "সম্পর্ক নষ্ট?"

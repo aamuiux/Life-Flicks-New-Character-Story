@@ -1,4 +1,4 @@
-// Cover for "বাবা-মায়ের অদ্ভুত ঝগড়া": the parents glare from round portraits, মিতু is stuck in the middle.
+// Cover for "বাবা-মায়ের মামলা": the parents glare from round portraits, মিতু is stuck in the middle.
 // "মামলা!" instead of "অদ্ভুত ঝগড়া!" and the round portraits are the user's choice (2026-12-25).
 // The label "সব দোষ আমার!!!" is the user's choice. Everything important sits in the 1080x1350 centre crop (y 285-1635).
 import React from "react";

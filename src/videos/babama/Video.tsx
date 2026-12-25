@@ -1,4 +1,4 @@
-// "বাবা-মায়ের অদ্ভুত ঝগড়া": parents who fight over trifles all day and make peace only by ganging up on their daughter.
+// "বাবা-মায়ের মামলা": parents who fight over trifles all day and make peace only by ganging up on their daughter.
 // Told by মিতু. All timing comes from story/baba_ma_jhogra/build.py (timing.json).
 // Clues, never mentioned: the sugar jar in her hand, her charger under the sheet, her muddy sandals by the stairs, the last sandesh.
 import React from "react";

@@ -36,4 +36,4 @@ Renamed 2026-12-25 to "মায়ের হুমকি" (user: drop "অদ�
 
 Thumbnail redone 2026-12-25 from the user's own concept: Ma's huge shadow on the wall, the frightened scissors under it, the text at the bottom "আমি এসে যদি পাই...!"; no title or round pictures. Then, on the user's yes, video v4 (humki_v5.mp4) opens and loops on that picture, the shadow swelling on the three hits (`ShadowWall`, `ThreatText` in Thumb.tsx; `Cast` is gone); the drawer gag has the same lamp light. Voice, sound and the rest unchanged.
 
-2026-12-25: the user finds the brand name "হরলিক্স" on the jar unsafe and suggests "দুধ" (my reading; asked, answer pending). The label and Ma's line M14 ("চিনি হরলিক্সের বয়ামে") must change together.
+2026-12-25: the user decided "হরলিক্স" stays, on the jar and in Ma's line M14; do not ask again.

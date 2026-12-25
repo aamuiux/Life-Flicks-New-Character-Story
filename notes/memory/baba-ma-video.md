@@ -39,3 +39,6 @@ Thumbnail rounds: the user wanted মা red and angry, then rejected a solid-re
 
 Video v4 (2026-12-24): big "বিজয়!" over the trophy shot, and a separate screen "মায়ের পছন্দের সন্দেশ আর গরম পরোটা" (text only, in বাবা's hands) before "তোর মা সারাদিন...". 2:44.
 On the cover মিতু wears closed pink shoes (the sandal toes looked weird to the user at that size); the video keeps the sandals.
+
+
+Thumbnail redone 2026-12-25 on the user's word: "বাবা-মায়ের মামলা!" (no "অদ্ভুত", "মামলা" instead of "ঝগড়া"), "সব দোষ আমার!!!" kept, parents only as round portraits "for clean thumb", মিতু full in the middle with a neat bun. Video name and SEO title unchanged.

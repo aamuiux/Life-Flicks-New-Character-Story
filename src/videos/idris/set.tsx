@@ -1,4 +1,4 @@
-// Sets and props for "ইদ্রিস পিয়নের অদ্ভুত কাক": the brick house, Idris's yard, the school, the two stages, the night village,
+// Sets and props for "ইদ্রিস পিয়নের কাক": the brick house, Idris's yard, the school, the two stages, the night village,
 // আম্মা's tin house (yard and room), the bed, the bicycle, the calendar.
 import React from "react";
 import { INK } from "../dorji/chars";

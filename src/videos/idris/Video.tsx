@@ -1,4 +1,4 @@
-// "ইদ্রিস পিয়নের অদ্ভুত কাক": a retired postman trains crows to return everything to its rightful address.
+// "ইদ্রিস পিয়নের কাক": a retired postman trains crows to return everything to its rightful address.
 // Told by রতন, the live-in son-in-law. All timing comes from story/idris_kak/build.py (timing.json).
 import React from "react";
 import { AbsoluteFill, Audio, Easing, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
@@ -124,15 +124,12 @@ const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   const out = ramp(t, LE("R1") - 0.1, LE("R1") + 0.2);
   if (out >= 1) return null;
   const land = (i: number, from: number) => ({ opacity: t >= HITS[i] ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
-  const a = land(0, 1.35), b = land(1, 1.6), c = land(2, 1.7);
+  const a = land(0, 1.35), c = land(2, 1.4);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 900, transform: `translateY(${-out * 860}px)` }}>
       <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 860, background: "linear-gradient(#000a, #0006 70%, transparent)" }} />
-      <div style={{ position: "absolute", top: 150, width: 1080, textAlign: "center", fontSize: 122, fontWeight: 700, lineHeight: 1.2, opacity: a.opacity, transform: `scale(${a.s})`, ...outlined("#fff", 20) }}>ইদ্রিস পিয়নের</div>
-      <div style={{ position: "absolute", left: 330, top: 445, opacity: b.opacity, transform: `translate(-50%,-50%) rotate(-5deg) scale(${b.s})` }}>
-        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "4px 50px 22px", fontSize: 126, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>অদ্ভুত</div>
-      </div>
-      <div style={{ position: "absolute", left: 790, top: 440, opacity: c.opacity, transform: `translate(-50%,-50%) rotate(-3deg) scale(${c.s})`, fontSize: 210, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>কাক!</div>
+      <div style={{ position: "absolute", top: 140, width: 1080, textAlign: "center", fontSize: 122, fontWeight: 700, lineHeight: 1.2, opacity: a.opacity, transform: `scale(${a.s})`, ...outlined("#fff", 20) }}>ইদ্রিস পিয়নের</div>
+      <div style={{ position: "absolute", left: 540, top: 440, opacity: c.opacity, transform: `translate(-50%,-50%) scale(${c.s})`, fontSize: 250, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>কাক!</div>
     </div>
   );
 };

@@ -16,7 +16,7 @@
 - [Story writer style](story-writer-style.md) — STANDING BAR: level and type of the user's reference book (absurd idea taken logically to the end + mystery + human humour), never cloned; pass the 6 questions in story/WRITER_GUIDE.md before sending any story
 - [Script test rules](script-test-rules.md) — smoke + dryness test and 4-part blueprint before AND after every script
 - [SEO title and metadata](seo-title-metadata.md) — SEO text, mp4 filename and embedded title all use the exact video title
-- [Idris (ইদ্রিস পিয়নের অদ্ভুত কাক) video](idris-video.md) — video (2:14), thumbnail + SEO delivered 2026-12-24; umbrella in the window is a hidden clue
+- [Idris (ইদ্রিস পিয়নের কাক, formerly ইদ্রিস পিয়নের অদ্ভুত কাক) video](idris-video.md) — renamed 2026-12-25, v3 opening title + clean cover; video (2:14), thumbnail + SEO delivered 2026-12-24; umbrella in the window is a hidden clue
 - [Hatem (হাতেম মিস্ত্রির অদ্ভুত কুয়া) story](hatem-video.md) — script 2026-12-24, awaiting verdict; keep "গলু" (the clue)
 - [Baba-Ma (বাবা-মায়ের মামলা, formerly বাবা-মায়ের অদ্ভুত ঝগড়া) video](baba-ma-video.md) — renamed 2026-12-25, v5 opening + new cover; user's own real-life idea; মিতু = Niharika; v4 (2:44), thumbnail + SEO delivered 2026-12-24; no goat ears/horns or nose ring; light voice tags only, no stretched spelling; keep their lines
 - [Mayer Chokh (মায়ের চোখের ভাষা, formerly মায়ের অদ্ভুত চোখের ভাষা) story](mayer-chokh-video.md) — renamed 2026-12-25, v3 opening + clean cover; real-life family story the user asked for; v2 (2:13) 2026-12-24 with মিতু as the child instead of টুটুল + big joke texts on solo shots; thumbnail + SEO delivered 2026-12-24

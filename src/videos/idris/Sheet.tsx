@@ -36,7 +36,7 @@ const PEOPLE: Item[] = [
 export const IdrisSheet1: React.FC = () => (
   <AbsoluteFill style={{ background: "#fff3d6" }}>
     <svg width="100%" height="100%" viewBox="0 0 1080 1920">
-      <Txt x={540} y={92} size={64}>ইদ্রিস পিয়নের অদ্ভুত কাক</Txt>
+      <Txt x={540} y={92} size={64}>ইদ্রিস পিয়নের কাক</Txt>
       {PEOPLE.map(({ look, name, note, bg, ...p }, i) => (
         <Card key={i} x={24 + (i % 3) * 348} y={130 + Math.floor(i / 3) * 592} w={336} h={576} bg={bg} name={name} note={note}>
           <Char look={look} x={168} y={458} s={0.72} frame={30} seed={i + 1} {...p} />

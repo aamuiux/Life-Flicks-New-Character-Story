@@ -27,3 +27,5 @@ metadata:
 
 **Why:** the user approves each step separately.
 **How to apply:** all steps delivered; act on feedback only. Related: [[gofur-video]], [[minimal-credits]].
+
+Renamed 2026-12-25 to "ইদ্রিস পিয়নের কাক" (user: drop "অদ্ভুত", clean the thumbnail; opening title, files, title tag and SEO matched). Cover: রতন in the middle, one crow pulling his lungi, Idris as a round portrait, the sunset of the reel's opening behind. Video v3 (idris_v3.mp4): only the opening title changed.

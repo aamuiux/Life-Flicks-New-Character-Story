@@ -1,4 +1,4 @@
-// Characters of "ইদ্রিস পিয়নের অদ্ভুত কাক": looks, head pieces, the crows, the goat and the props that travel.
+// Characters of "ইদ্রিস পিয়নের কাক": looks, head pieces, the crows, the goat and the props that travel.
 import React from "react";
 import { INK, Look, P } from "../dorji/chars";
 

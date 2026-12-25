@@ -1,4 +1,4 @@
-// Characters of "মায়ের অদ্ভুত চোখের ভাষা": looks, the talking eyes, `front` kits and props.
+// Characters of "মায়ের চোখের ভাষা": looks, the talking eyes, `front` kits and props.
 import React from "react";
 import { INK, Look, P } from "../dorji/chars";
 import { BABAMA } from "../babama/chars";

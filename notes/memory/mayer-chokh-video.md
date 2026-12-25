@@ -32,3 +32,5 @@ ElevenLabs has no Bengali child voice, hence the raised female voice. Files: sto
 **Why:** the user wants মিতু as the child of the family stories. **How to apply:** in the next family story start with মিতু, and give punchy solo shots a short big text of the spoken joke.
 
 Thumbnail (`src/videos/chokh/Thumb.tsx`, label = the user's line "হাত দিয়েই দেখ?") + `out/chokh/SEO.md` delivered 2026-12-24 when the user asked for them after v2.
+
+Renamed 2026-12-25 to "মায়ের চোখের ভাষা" (user: drop "অদ্ভুত" from cover and video, cleaner cover; files, title tag and SEO matched). Cover: Ma centre with her eyes, মিতু and the snack plate as round portraits. Video v3 (chokh_v3.mp4): same eye close-up opening, new title, teal background like the cover.

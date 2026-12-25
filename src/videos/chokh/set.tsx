@@ -1,4 +1,4 @@
-// The flat in "মায়ের অদ্ভুত চোখের ভাষা": living room, night room, and the bigger props. Wall/floor line at y = 1330.
+// The flat in "মায়ের চোখের ভাষা": living room, night room, and the bigger props. Wall/floor line at y = 1330.
 import React from "react";
 import { INK } from "../dorji/chars";
 import { HIND } from "../dorji/font";

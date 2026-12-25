@@ -1,4 +1,4 @@
-// "মায়ের অদ্ভুত চোখের ভাষা": Ma says one thing with her mouth and another with her eyes. Told by মিতু, who thinks he is fluent.
+// "মায়ের চোখের ভাষা": Ma says one thing with her mouth and another with her eyes. Told by মিতু, who thinks he is fluent.
 // All timing comes from story/mayer_chokh/build.py (timing.json).
 // Clues, never mentioned: the paper under the cushion, the lungi under the trousers, the afternoon's biscuit at night.
 import React from "react";
@@ -101,7 +101,7 @@ const punch = (t: number) => HITS.reduce((k, h, i) => (t >= h ? k + [0.7, 0.8, 1
 const V0 = L("T1") - 0.1;
 const stare = (t: number, size: number, k = 0) => (
   <g>
-    <Burst a="#ffb52e" b="#ffc75a" t={t} cy={900} />
+    <Burst a="#1f9aa0" b="#33b0b4" t={t} cy={900} />
     {A(t, "ma", { x: 540, y: 1720, s: 1.9, face: "smile", mute: true, pose: POSES.hold, eyes: { size, gy: 0.15, brow: 14 + 8 * k } })}
     {A(t, "mitu", { x: 540, y: 2010, s: 1.12, face: "shock", mute: true, pose: { l: [-112, -170], r: [112, -170] } })}
   </g>
@@ -125,15 +125,12 @@ const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   const out = ramp(t, LE("T1") - 0.1, LE("T1") + 0.2);
   if (out >= 1) return null;
   const land = (i: number, from: number) => ({ opacity: t >= HITS[i] || t > END - 0.45 ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
-  const a = land(0, 1.35), b = land(1, 1.6), c = land(2, 1.7);
+  const a = land(0, 1.35), c = land(2, 1.4);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 800, transform: `translateY(${-out * 800}px)` }}>
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#000b, #0007 65%, transparent)" }} />
-      <div style={{ position: "absolute", left: 300, top: 245, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 150, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>মায়ের</div>
-      <div style={{ position: "absolute", left: 765, top: 245, opacity: b.opacity, transform: `translate(-50%,-50%) rotate(-4deg) scale(${b.s})` }}>
-        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "4px 44px 22px", fontSize: 126, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>অদ্ভুত</div>
-      </div>
-      <div style={{ position: "absolute", left: 540, top: 480, opacity: c.opacity, transform: `translate(-50%,-50%) rotate(-2deg) scale(${c.s})`, fontSize: 184, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>চোখের ভাষা</div>
+      <div style={{ position: "absolute", left: 540, top: 215, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 150, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>মায়ের</div>
+      <div style={{ position: "absolute", left: 540, top: 430, opacity: c.opacity, transform: `translate(-50%,-50%) scale(${c.s})`, fontSize: 186, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>চোখের ভাষা!</div>
     </div>
   );
 };

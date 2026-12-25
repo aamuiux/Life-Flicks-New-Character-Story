@@ -13,7 +13,7 @@ import { Cup, LowTable, Quilt, Room } from "../chokh/set";
 import { HUMKI, HumkiPhone, Scissors } from "./chars";
 import { Chest, DrawerTop, Garment, Hall, Hand, MaShadow, Note } from "./set";
 import { Bubble, CHILI, Doll, Fridge, Jar, Keys, Mishti, Rolling, SALT, Smoke, Sock, SUGAR, Tin, TrouserChair, TURMERIC, TwoFeet, Wallet } from "./props";
-import { Cast } from "./Thumb";
+import { Lamp, ShadowWall, ThreatText } from "./Thumb";
 import timing from "./timing.json";
 
 const FPS = 60;
@@ -78,7 +78,7 @@ const Burst: React.FC<{ a: string; b: string; t: number; cy?: number }> = ({ a, 
 const Notes: React.FC<{ t: number; x: number; y: number; n?: number; up?: number; w?: number; s?: number; c?: string }> = ({ t, x, y, n = 4, up = 380, w = 260, s = 1.4, c }) => <g>{Array.from({ length: n }, (_, i) => { const q = (t * 0.55 + i / n) % 1; return <g key={i} opacity={q > 0.8 ? (1 - q) * 5 : Math.min(1, q * 8)}><Note x={x + Math.sin(q * 5 + i * 2.1) * w * 0.4 + ((i % 3) - 1) * w * 0.4} y={y - q * up} s={s} two={i % 2 === 0} r={wave(t + i, 4, 14)} c={c ?? ["#ffd62e", "#ff7ba8", "#8ff0d0"][i % 3]} /></g>; })}</g>;
 
 /* ---------- shots ---------- */
-// HOOK: the cover itself for the three hits (finger up on the second), then the scissors run from her shadow
+// HOOK: the cover itself, Ma's shadow swelling on the three hits, then the scissors run from her shadow
 const V0 = L("T1") - 0.1;
 const hook = (t: number): Shot => {
   const k = HITS.reduce((s, h, i) => (t >= h ? s + [0.7, 0.8, 1.4][i] * Math.exp(-(t - h) * 9) : s), 0);
@@ -86,9 +86,9 @@ const hook = (t: number): Shot => {
   const run = lin(t, M.run + 0.1, M.run + 1.55), jump = lin(t, M.run + 1.5, M.run + 1.95), lie = t > M.shoy, sneak = t > M.phire;
   const out = lin(t, M.phire + 0.1, M.phire + 0.4), away = lin(t, M.phire + 0.4, M.khoj + 0.1);
   if (t < V0) return {
-    cam: { x: 540 + Math.sin(t * 95) * 10 * k, y: 960 + Math.cos(t * 80) * 10 * k, z: 1 + 0.05 * k },
-    world: <g><Sunburst a="#2f9e5b" b="#45b872" frame={t * FPS} cx={540} cy={1010} /><Cast y={800} t={t} k={k} up={pop(t, HITS[1] - 0.05, 12)} /></g>,
-    over: <><AbsoluteFill style={{ background: "#fff", opacity: t >= HITS[2] ? 0.45 * Math.exp(-(t - HITS[2]) * 9) : 0 }} /><HookTitle t={t} /></>,
+    cam: { x: 540 + Math.sin(t * 95) * 10 * k, y: 960 + DROP + Math.cos(t * 80) * 10 * k, z: 1.02 + 0.03 * k },
+    world: <ShadowWall t={t} k={k} grow={0.93 + 0.03 * pop(t, HITS[1] - 0.05, 9) + 0.05 * pop(t, HITS[2] - 0.05, 9)} />,
+    over: <><AbsoluteFill style={{ background: "#fff", opacity: t >= HITS[2] ? 0.45 * Math.exp(-(t - HITS[2]) * 9) : 0 }} /><svg style={{ position: "absolute", inset: 0 }} width={1080} height={1920} viewBox="0 0 1080 1920"><ThreatText s={1 + 0.05 * k} /></svg></>,
   };
   const shX = 300 + 330 * run - 60, gone = ramp(t, M.shoy + 0.25, M.phire - 0.1);
   const x = run < 1 || !lie ? 330 + 350 * run + 110 * jump : 790 - 150 * out - 900 * away;
@@ -98,31 +98,18 @@ const hook = (t: number): Shot => {
     world: (
       <g>
         <Hall alna={false} />
+        <defs><Lamp id="hooklamp" cy={900} /></defs>
         <rect x={-400} y={-500} width={1880} height={3000} fill="#2a2466" opacity={0.42 * (1 - gone)} />
+        <rect x={-400} y={-500} width={1880} height={3000} fill="url(#hooklamp)" opacity={0.88 * (1 - gone)} />
         {/* the shadow grows on the wall with every hit */}
-        <MaShadow x={shX + 60 * (1 - back)} y={1420 + 60 * back} s={(0.62 + 0.13 * n) + 1.05 * back} o={0.62 * (1 - gone)} />
+        <MaShadow x={shX + 60 * (1 - back)} y={1420 + 60 * back} s={(0.62 + 0.13 * n) + 1.05 * back} o={0.92 * (1 - gone)} c="#1d1438" />
         <Chest x={800} y={1760} s={0.98} open={lie && !sneak ? 1 - ramp(t, M.shoy + 0.15, M.shoy + 0.4) * 0.75 : 1} inside={lie && !sneak && <Scissors at={[95, 6]} s={0.62} r={-90} plain />} />
         {(!lie || sneak) && <g><Scissors at={[x, y - (t < M.run ? hop(t, 34, 5) : 0)]} s={t < M.run ? 1.35 : 1.25} r={jump > 0 && !lie ? -80 * jump : 0} walk={(run > 0 && run < 1) || away > 0 ? wave(t, 34, 26) : wave(t, 40, 3)} gx={sneak ? 0.8 : t < M.run ? -0.7 : 0.6} gy={t < M.run ? -0.7 : 0} sweat={!sneak} flip={sneak && away > 0} /></g>}
         {run > 0 && run < 1 && [0, 1, 2].map((i) => { const q = (t * 3 + i / 3) % 1; return <circle key={i} cx={x - 80 - q * 90} cy={1690 - q * 30} r={24 * (1 - q)} fill="#fff" stroke={INK} strokeWidth={5} opacity={1 - q} />; })}
       </g>
     ),
-    over: <><AbsoluteFill style={{ background: "#fff", opacity: t >= HITS[2] ? 0.45 * Math.exp(-(t - HITS[2]) * 9) : 0 }} /><HookTitle t={t} /></>,
   };
 };
-const HookTitle: React.FC<{ t: number }> = ({ t }) => {
-  const out = ramp(t, LE("T1") - 0.05, LE("T1") + 0.25);
-  if (out >= 1) return null;
-  const land = (i: number, from: number) => ({ opacity: t >= HITS[i] || t > END - 0.45 ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
-  const a = land(0, 1.35), c = land(2, 1.4);
-  return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 800, transform: `translateY(${-out * 800}px)` }}>
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#000b, #0007 65%, transparent)" }} />
-      <div style={{ position: "absolute", left: 540, top: 190, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 140, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>মায়ের</div>
-      <div style={{ position: "absolute", left: 540, top: 452, opacity: c.opacity, transform: `translate(-50%,-50%) scale(${c.s})`, fontSize: 214, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 30) }}>হুমকি!</div>
-    </div>
-  );
-};
-
 // setup: the scissors are not there
 const search = (t: number): Shot => {
   const d = wave(t, 15, 16), up = t > L("T2") && t < L("T2") + 1.3;

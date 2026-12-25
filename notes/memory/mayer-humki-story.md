@@ -34,4 +34,6 @@ Script at `story/mayer_humki/SCRIPT.md`. The user asked for "মিতুকে 
 
 Renamed 2026-12-25 to "মায়ের হুমকি" (user: drop "অদ্ভুত" from the cover and the opening; files, title tag and SEO matched to it). Clean cover (Ma centre, মিতু and the scared scissors as round portraits); video v3 (humki_v4.mp4) opens on that same picture (`Cast` in src/videos/humki/Thumb.tsx), then the scissors gag as before.
 
-Thumbnail redone 2026-12-25 from the user's own concept: Ma's huge shadow on the wall, the frightened scissors under it, the text at the bottom "আমি এসে যদি পাই...!"; no title or round pictures. Awaiting feedback. The video was not touched: it still opens on `Cast` (the earlier cover).
+Thumbnail redone 2026-12-25 from the user's own concept: Ma's huge shadow on the wall, the frightened scissors under it, the text at the bottom "আমি এসে যদি পাই...!"; no title or round pictures. Then, on the user's yes, video v4 (humki_v5.mp4) opens and loops on that picture, the shadow swelling on the three hits (`ShadowWall`, `ThreatText` in Thumb.tsx; `Cast` is gone); the drawer gag has the same lamp light. Voice, sound and the rest unchanged.
+
+2026-12-25: the user finds the brand name "হরলিক্স" on the jar unsafe and suggests "দুধ" (my reading; asked, answer pending). The label and Ma's line M14 ("চিনি হরলিক্সের বয়ামে") must change together.

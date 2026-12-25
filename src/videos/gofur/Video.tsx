@@ -11,6 +11,7 @@ import { Biscuit, Coin, GOFUR, Keys, NightCloth, Tape } from "./chars";
 import {
   BEHIND, Bodna, Bus, CashBox, Floor, Foot, FRONT, Graveyard, Mist, NightRoad, Outdoors, Padlock, PinchHand, PRINTS, ShopBack, ShopCounter, Shutters, Sky, TapeLine, Tree, WhiteFigure,
 } from "./set";
+import { FlourFloor, Question } from "./Thumb";
 import timing from "./timing.json";
 
 const FPS = 60;
@@ -78,19 +79,21 @@ const shop = (t: number, o: { sky?: Sky; gofur?: { face?: CharProps["face"]; gaz
 
 /* ---------- shots ---------- */
 
-// HOOK: thug, thug, DUNG on the lock (the title lands one word per hit), then the voice starts inside:
+// HOOK: the cover itself; footprints land in the flour towards the coin on the three hits, then the voice starts at the cash box:
 // a dark hand passes over the 500s and lifts one coin
 const HITS = timing.hits;
 const punch = (t: number) => HITS.reduce((k, h, i) => (t >= h ? k + [0.6, 0.8, 1.5][i] * Math.exp(-(t - h) * 9) : k), 0);
 const hook = (t: number): Shot => {
   const v = t - (L("P1") - 0.1); // seconds since the cut inside
   const k = punch(t);
-  if (v < 0)
+  if (v < 0) {
+    const step = (at: number) => (at === 0 ? 1 : Math.min(1, pop(t, at - 0.04, 14)));
     return {
-      cam: { x: 370 + Math.sin(t * 95) * 9 * k, y: 1010 + Math.cos(t * 80) * 9 * k, z: 1.6 + 0.16 * HITS.filter((h) => t >= h).length + 0.1 * k },
-      world: <g><ShopBack sky="night" /><Shutters night /><Padlock x={370} y={1080} s={1.5} r={Math.sin(t * 34) * 13 * k} /></g>,
-      over: <><AbsoluteFill style={{ background: "radial-gradient(circle at 50% 62%, transparent 25%, #000 95%)", opacity: 0.75 }} /><AbsoluteFill style={{ background: "#d5202e", opacity: t >= HITS[2] ? 0.4 * Math.exp(-(t - HITS[2]) * 7) : 0 }} /><HookTitle t={t} /></>,
+      cam: { x: 540 + Math.sin(t * 95) * 9 * k, y: 960 + DROP + Math.cos(t * 80) * 9 * k, z: 1.02 + 0.03 * ramp(t, 0, L("P1")) + 0.03 * k },
+      world: <FlourFloor steps={[1, step(HITS[1]), step(HITS[2]), step(HITS[2] + 0.2)]} glint={1 + 0.25 * Math.sin(t * 9)} />,
+      over: <><AbsoluteFill style={{ background: "#d5202e", opacity: t >= HITS[2] ? 0.3 * Math.exp(-(t - HITS[2]) * 7) : 0 }} /><HookTitle t={t} /></>,
     };
+  }
   const down = ramp(v, 0.3, 1.5), up = ramp(v, 1.95, 2.85);
   const hy = 560 + down * 710 - up * 330;
   return {
@@ -108,18 +111,10 @@ const hook = (t: number): Shot => {
     over: <HookTitle t={t} />,
   };
 };
+/** the cover's question; it moves up a little when the hand comes in */
 const HookTitle: React.FC<{ t: number }> = ({ t }) => {
-  const out = ramp(t, LE("P1") + 0.1, LE("P1") + 0.35);
-  if (out >= 1) return null;
-  const land = (i: number, from: number) => ({ opacity: t >= HITS[i] ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
-  const a = land(0, 1.35), c = land(2, 1.4);
-  return (
-    <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 900, transform: `translateY(${-out * 760}px)` }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 860, background: "linear-gradient(#000b, #0007 70%, transparent)" }} />
-      <div style={{ position: "absolute", top: 145, width: 1080, textAlign: "center", fontSize: 124, fontWeight: 700, lineHeight: 1.2, opacity: a.opacity, transform: `scale(${a.s})`, ...outlined("#fff", 20) }}>গফুর মিয়ার</div>
-      <div style={{ position: "absolute", top: 320, width: 1080, textAlign: "center", fontSize: 214, fontWeight: 700, lineHeight: 1.15, opacity: c.opacity, transform: `scale(${c.s})`, whiteSpace: "nowrap", ...outlined("#ffd62e", 26) }}>এক টাকা!</div>
-    </div>
-  );
+  const at = L("P1") - 0.1, out = ramp(t, LE("P1") + 0.0, LE("P1") + 0.25);
+  return <svg style={{ position: "absolute", inset: 0 }} width={1080} height={1920} viewBox="0 0 1080 1920"><Question y={560 - 150 * ramp(t, at, at + 0.35) - 700 * out} s={1 + 0.05 * punch(t)} /></svg>;
 };
 
 // P2: Palash introduces himself, then the customer who never gets her change
@@ -544,7 +539,7 @@ const lastGrave = (t: number): Shot => {
   };
 };
 const whoCard = (t: number): Shot => {
-  if (t > END - 0.45) return { cam: { x: 370, y: 1010, z: 1.75 }, world: <g><ShopBack sky="night" /><Shutters night /><Padlock x={370} y={1080} s={1.5} r={Math.sin(t * 30) * 5} /></g> }; // back to the lock: the loop
+  if (t > END - 0.45) return hook(0); // back to the first frame: the loop
   const a = LE("P13") + 0.1;
   const row: [Who, string, number, number][] = [["palash", "#fde9c8", 290, 810], ["haru", "#d9ecf7", 790, 810], ["gofur", "#e4f1d8", 290, 1210]];
   return {

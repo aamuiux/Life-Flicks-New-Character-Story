@@ -35,4 +35,4 @@ Related: [[script-test-rules]], [[story-writer-style]], [[minimal-credits]].
 
 Renamed 2026-12-25 to "গফুর মিয়ার এক টাকা" (user: drop "অদ্ভুত", clean the thumbnail; opening title, files, title tag and SEO matched). Cover: Gofur in the middle holding his head, the untouched 500s and the hand with the coin as two round pictures. Video v4 (gofur_v4.mp4): only the opening title changed.
 
-Thumbnail redone 2026-12-25 from the user's own concept: only bare footprints in the flour and one coin, the single text "চোর কে?"; no people, round pictures, ribbon or title. Awaiting feedback. The video was not touched, so its opening still shows the title.
+Thumbnail redone 2026-12-25 from the user's own concept: only bare footprints in the flour and one coin, the single text "চোর কে?"; no people, round pictures, ribbon or title. Then, on the user's yes, video v5 (gofur_v5.mp4) opens and loops on that picture: footprints land towards the coin on the three hits, "চোর কে?" stays until the hand takes the coin (`FlourFloor`, `Question` in Thumb.tsx). Voice, sound and the rest unchanged.

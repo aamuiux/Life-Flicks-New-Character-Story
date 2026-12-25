@@ -21,7 +21,7 @@ for k in ("M14", "M15"): LINES[k] = ("ma2_phone", *LINES[k][1:])  # she is on th
 SNIGDHA = f"rubberband=pitch={2 ** (3.73 / 12):.4f}:pitchq=quality"  # raised 3.73 semitones: the small, cute মিতু the user picked
 FX = {
     "mitu": ("mitu_snigdha", SNIGDHA), "mitu2": ("mitu2", SNIGDHA),
-    "ma2_phone": ("ma2", "highpass=f=380,lowpass=f=3600,acompressor=threshold=-24dB:ratio=3"),
+    **{f"{n}_phone": (n, "highpass=f=380,lowpass=f=3600,acompressor=threshold=-24dB:ratio=3") for n in ("ma2", "ma_suji")},
 }
 # numbers are pauses in seconds: longer ones leave room for a picture, a look or a sound
 ORDER = ["T1", 1.6, "T2", 0.5, "M1", 1.6, "M2", 0.5, "T3", 1.2, "M10", 1.3, "T4", 1.4,
@@ -41,7 +41,7 @@ def level(a):
     v = a[np.abs(a) > 0.1 * np.abs(a).max()]
     return np.sqrt((v ** 2).mean())
 
-audio = {n: load(n) for n in {v[0] for v in LINES.values()}}
+audio = {n: load(n) for n in {v[0] for v in LINES.values()} | {"ma_suji_phone"}}
 audio = {n: a * (0.12 / level(a)) for n, a in audio.items()}
 
 def quiet(a, t):
@@ -61,6 +61,9 @@ def cut(k):
     x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
     return x * np.clip(0.12 / level(x), 0.6, 1.8), s + i / SR, max(edge)
 
+# M14: "হরলিক্স" became "সুজি" (2026-12-25). The new line is longer, so the pause before it shrinks by exactly that much and nothing after it moves.
+OLD_LEN = len(cut("M14")[0]); LINES["M14"] = ("ma_suji_phone", 0, 9)
+g = ORDER.index("M14") - 1; ORDER[g] = (int(ORDER[g] * SR) - len(cut("M14")[0]) + OLD_LEN + 0.01) / SR
 out, where, t = [], {}, 0.0
 for it in ORDER:
     if isinstance(it, (int, float)):

@@ -36,4 +36,4 @@ Renamed 2026-12-25 to "মায়ের হুমকি" (user: drop "অদ�
 
 Thumbnail redone 2026-12-25 from the user's own concept: Ma's huge shadow on the wall, the frightened scissors under it, the text at the bottom "আমি এসে যদি পাই...!"; no title or round pictures. Then, on the user's yes, video v4 (humki_v5.mp4) opens and loops on that picture, the shadow swelling on the three hits (`ShadowWall`, `ThreatText` in Thumb.tsx; `Cast` is gone); the drawer gag has the same lamp light. Voice, sound and the rest unchanged.
 
-2026-12-25: the user decided "হরলিক্স" stays, on the jar and in Ma's line M14; do not ask again.
+2026-12-25: the brand name "হরলিক্স" became "সুজি" (user's final word), on the jar and in Ma's line M14 "চিনি সুজির বয়ামে।" (`vo/ma_suji.mp3`, Farzana, one take, 12 credits; the pause before it is shorter, nothing after it moved). Video v5 = humki_v6.mp4. Avoid brand names in new stories.

@@ -260,7 +260,7 @@ const KitchenJars: React.FC<{ t: number; open?: boolean }> = ({ t }) => (
     {JARS.map(([label, c, lid, fs], i) => <Jar key={label} at={[508 + (i % 4) * 140, i < 4 ? 588 : 788]} s={0.66} label={label} c={c} lid={lid} fs={fs} />)}
   </g>
 );
-const JARS: [string, string, string, number][] = [["ডাল", "#f0b43a", "#68b95a", 72], ["চা", "#6b3f25", "#e8434f", 84], ["হলুদ", TURMERIC, "#9b6bd1", 66], ["মুড়ি", "#fff3d6", "#ffb62e", 68], ["চিনি", SALT, "#3b8fd0", 72], ["নুন", CHILI, "#68b95a", 76], ["মরিচ", "#b9793f", "#e8434f", 62], ["হরলিক্স", SUGAR, "#ffb62e", 46]];
+const JARS: [string, string, string, number][] = [["ডাল", "#f0b43a", "#68b95a", 72], ["চা", "#6b3f25", "#e8434f", 84], ["হলুদ", TURMERIC, "#9b6bd1", 66], ["মুড়ি", "#fff3d6", "#ffb62e", 68], ["চিনি", SALT, "#3b8fd0", 72], ["নুন", CHILI, "#68b95a", 76], ["মরিচ", "#b9793f", "#e8434f", 62], ["সুজি", SUGAR, "#ffb62e", 72]];
 /** seen from behind: she never turns round */
 const MaBack: React.FC = () => (
   <g stroke={INK} strokeLinejoin="round" strokeLinecap="round">

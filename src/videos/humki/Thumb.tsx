@@ -1,14 +1,13 @@
-// Cover for "মায়ের হুমকি": Ma with one finger up, and a pair of scissors that has already heard the threat.
-// Clean version (2026-12-25): no "অদ্ভুত", Ma in the middle, মিতু and the scissors as round portraits; the reel opens on the same picture.
-// The label is the threat itself, cut short as in the reel. Everything important sits in the 1080x1350 centre crop (y 285-1635).
+// Cover for "মায়ের হুমকি" (user's idea, 2026-12-25): Ma's huge shadow on the wall and the frightened scissors under it.
+// The only text is the threat itself, at the bottom. `Cast` below is still the opening picture of the reel (Video.tsx). Everything important sits in the 1080x1350 centre crop (y 285-1635).
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { Char, INK } from "../dorji/chars";
-import { Sunburst } from "../dorji/set";
 import { HIND as FONT } from "../dorji/font";
 import { MaKit, TalkingEyes } from "../chokh/chars";
 import { HUMKI, Scissors } from "./chars";
 import { MituKit } from "../babama/chars";
+import { MaShadow } from "./set";
 import { Portrait } from "../babama/Thumb";
 
 const SH = { filter: "drop-shadow(0 12px 0 rgba(0,0,0,0.4))" };
@@ -39,21 +38,24 @@ export const Cast: React.FC<{ y: number; up?: number; k?: number; t?: number }> 
   );
 };
 
+/** the shadow's wall, lit by one lamp; the floor starts at y 1125 */
 export const HumkiThumb: React.FC = () => (
-  <AbsoluteFill style={{ background: "#2f9e5b" }}>
+  <AbsoluteFill style={{ background: "#2a2466" }}>
     <svg width="100%" height="100%" viewBox="0 0 1080 1920">
       <defs>
-        <linearGradient id="hshade" x1={0} y1={0} x2={0} y2={1}><stop offset="0" stopColor="#0b2a2a" stopOpacity={0.95} /><stop offset="0.3" stopColor="#0f3a38" stopOpacity={0.7} /><stop offset="0.42" stopColor="#0f3a38" stopOpacity={0} /></linearGradient>
+        <radialGradient id="hlamp" cx={540} cy={760} r={980} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#ffd98a" /><stop offset="0.45" stopColor="#f2a65a" /><stop offset="0.8" stopColor="#8a4a6e" /><stop offset="1" stopColor="#3a2a6a" /></radialGradient>
+        <linearGradient id="hfloor" x1={0} y1={0} x2={0} y2={1}><stop offset="0" stopColor="#6a4468" /><stop offset="0.5" stopColor="#2b1d4a" /><stop offset="1" stopColor="#1a1236" /></linearGradient>
+        <clipPath id="hwall"><rect width={1080} height={1125} /></clipPath>
       </defs>
-      <Sunburst a="#2f9e5b" b="#45b872" frame={40} cx={380} cy={1010} />
-      <rect width={1080} height={1920} fill="url(#hshade)" />
-      <Cast y={880} />
-      <T y={408} size={140} fill="#fff">মায়ের</T>
-      <T y={664} size={214} fill="#ffd62e">হুমকি!</T>
-      <g transform="rotate(-1.5 540 1556)">
-        <rect x={110} y={1496} width={860} height={122} rx={34} fill="#fffaf0" stroke={INK} strokeWidth={10} style={SH} />
-        <text x={540} y={1587} fontSize={92} fill={INK} textAnchor="middle" fontFamily={FONT} fontWeight={700}>আমি এসে <tspan fill="#d8222f">যদি পাই...!</tspan></text>
-      </g>
+      <rect width={1080} height={1135} fill="url(#hlamp)" />
+      <g clipPath="url(#hwall)"><MaShadow x={530} y={1525} s={2.2} o={1} c="#1d1438" /></g>
+      <rect y={1125} width={1080} height={795} fill="url(#hfloor)" />
+      <path d="M0 1125 H1080" stroke={INK} strokeWidth={10} />
+      <Scissors at={[540, 1222]} s={1.62} gx={-0.3} gy={-0.85} walk={5} sweat />
+      {/* its worried brows, light so they show on the shadow */}
+      <g transform="translate(540 1222) scale(1.62)" stroke="#ffe3c2" strokeWidth={10} strokeLinecap="round" fill="none"><path d="M-16 -284 Q-40 -280 -64 -262" /><path d="M16 -284 Q40 -280 64 -262" /></g>
+      <T y={1384} size={128} fill="#fff">আমি এসে</T>
+      <T y={1570} size={186} fill="#ffd62e">যদি পাই...!</T>
     </svg>
   </AbsoluteFill>
 );

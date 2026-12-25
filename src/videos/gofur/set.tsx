@@ -183,7 +183,7 @@ export const Bodna: React.FC<{ x: number; y: number; s?: number; r?: number }> =
 );
 
 /* ---------- the floor inside, with the flour ---------- */
-const Print: React.FC<{ x: number; y: number; s: number; left?: boolean }> = ({ x, y, s, left }) => (
+export const Print: React.FC<{ x: number; y: number; s: number; left?: boolean }> = ({ x, y, s, left }) => (
   <g transform={`translate(${x} ${y}) scale(${left ? s : -s} ${s * 0.8}) rotate(6)`} fill="#8a6242">
     <path d="M-22 -40 Q-30 10 -14 60 Q4 84 20 58 Q18 20 28 -30 Q20 -60 -22 -40Z" />
     {[[-24, -66, 12], [-6, -76, 10], [9, -74, 9], [22, -66, 8], [32, -54, 7]].map(([cx, cy, r], i) => <ellipse key={i} cx={cx} cy={cy} rx={r} ry={r * 1.3} />)}

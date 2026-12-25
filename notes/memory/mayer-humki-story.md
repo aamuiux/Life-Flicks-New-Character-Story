@@ -33,3 +33,5 @@ Script at `story/mayer_humki/SCRIPT.md`. The user asked for "মিতুকে 
 **Thumbnail + SEO (2026-12-24, delivered):** `src/videos/humki/Thumb.tsx` (HumkiThumb; Ma with one finger up, sweating scissors, label "আমি এসে যদি পাই...!"), `out/humki/SEO.md`.
 
 Renamed 2026-12-25 to "মায়ের হুমকি" (user: drop "অদ্ভুত" from the cover and the opening; files, title tag and SEO matched to it). Clean cover (Ma centre, মিতু and the scared scissors as round portraits); video v3 (humki_v4.mp4) opens on that same picture (`Cast` in src/videos/humki/Thumb.tsx), then the scissors gag as before.
+
+Thumbnail redone 2026-12-25 from the user's own concept: Ma's huge shadow on the wall, the frightened scissors under it, the text at the bottom "আমি এসে যদি পাই...!"; no title or round pictures. Awaiting feedback. The video was not touched: it still opens on `Cast` (the earlier cover).

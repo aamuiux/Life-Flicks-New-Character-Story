@@ -49,3 +49,5 @@ Hospital uncle + childhood friend reel. Both men are 55–60 ("হাফপ্�
 
 
 **v5 (2026-12-11):** the opening VO now says the title itself: "বন্ধুকে দেওয়া এক অদ্ভুত স্বীকৃতি... যেটা আমি আজও ভুলতে পারিনি।" It is an ElevenLabs take in the narrator voice **Rahat - Narrator (voice_id 2jEx4hVYePE2ZcBrZfqj, eleven_v4)**; a Mehedi take was used by mistake in v5 and the user caught the voice mismatch, so always use Rahat for the Bondhu narrator, spliced in by bondhu/make_vo3.py, giving voiceover3.mp3 and chunks3.json. That replaced the old question and answer lines (−3.68 s). On screen, HookTitle shows the title from frame 0. See [[first-3s-hook]].
+
+**Thumbnail v3 (2026-12-25), current:** the user asked for "the empty chair beside the hospital bed, text ৩ রাত" (no title on the cover). File: out/bondhu/বন্ধুকে দেওয়া এক অদ্ভুত স্বীকৃতি.png, code src/videos/bondhu/Thumb.tsx. The old BondhuThumb.png is kept.

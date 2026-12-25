@@ -1,14 +1,14 @@
-// "মায়ের হুমকি", script v2: Ma finds every lost thing, and the guilt that goes with it.
-// All timing comes from story/mayer_humki/build.py (timing.json). The first version is Video_v1.tsx.bak.
+// "মায়ের হুমকি", script v3: Ma finds every lost thing, and the guilt that goes with it; then she is away for one night.
+// All timing comes from story/mayer_humki/build.py (timing.json). Earlier versions: Video_v1.tsx.bak, Video_v2.tsx.bak.
 // Clues, never mentioned: each time she is called Ma leaves a cup of tea behind (chest, fridge, window); the "চিনি" jar holds salt.
 import React from "react";
 import { AbsoluteFill, Audio, Easing, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
 import { Char, CharProps, INK, Look, Pose, POSES } from "../dorji/chars";
 import { Heart, Sparkle, Sunburst } from "../dorji/set";
 import { HIND } from "../dorji/font";
-import { Kitchen, Lap, Table, Wall, Window } from "../babama/set";
+import { FrontDoor, Kitchen, Lap, Table, Wall, Window } from "../babama/set";
 import { Briefcase, MituKit, OfficeKit } from "../babama/chars";
-import { CHOKH, Cushion, MaKit, Sofa, TalkingEyes } from "../chokh/chars";
+import { CHOKH, Cushion, Handbag, MaKit, Sofa, TalkingEyes } from "../chokh/chars";
 import { Cup, LowTable, Quilt, Room } from "../chokh/set";
 import { HUMKI, HumkiPhone, Scissors } from "./chars";
 import { Chest, DrawerTop, Garment, Hall, Hand, MaShadow, Note } from "./set";
@@ -478,84 +478,179 @@ const lookBack = (t: number): Shot => {
   };
 };
 const howSaw = (t: number): Shot => ({
-  cam: push(t, L("B3") - 0.1, M.rat, 0.08),
+  cam: push(t, L("B3") - 0.1, M.biday, 0.08),
   world: <g><Burst a="#b2453d" b="#c0554c" t={t} />{A(t, "baba", { x: 540, y: 1960, s: 1.78, face: "shock", gaze: wave(t, 7, 1), pose: { l: [-92, -390], le: [-176, -270], r: [130, -300], re: [168, -220] }, front: <Mishti at={[136, -334]} s={0.9} bite /> })}<Sweat t={t} x={540} y={980} n={4} w={360} /></g>,
 });
 
 // night
 const NightWall: React.FC<{ lit?: number }> = ({ lit = 0 }) => <g><rect x={-400} y={-500} width={1880} height={3000} fill="#3b4a8c" />{Array.from({ length: 40 }, (_, i) => <circle key={i} cx={-180 + (i % 8) * 200 + (Math.floor(i / 8) % 2) * 100} cy={100 + Math.floor(i / 8) * 200} r={9} fill="#46559a" />)}{lit > 0 && <g opacity={lit}><circle cx={560} cy={1150} r={760} fill="#6a5c9c" /><circle cx={560} cy={1180} r={520} fill="#9c779f" /></g>}</g>;
 const Bed: React.FC = () => <g stroke={INK} strokeLinejoin="round"><path d="M-200 1540 V1230 Q540 1110 1280 1230 V1540Z" fill="#8a4f2c" strokeWidth={10} /><path d="M-160 1520 V1268 Q540 1156 1240 1268 V1520Z" fill="#a8683a" strokeWidth={6} /></g>;
-const nightWalk = (t: number): Shot => {
-  const q = lin(t, M.rat, M.alo);
-  return {
-    cam: { x: 540, y: 1130, z: 1.04 + 0.05 * q },
-    world: (
-      <g>
-        <NightWall />
-        <Window x={690} y={330} w={260} h={300} time="night" curtain="#7a5bb0" />
-        <MaShadow x={-60 + 760 * q} y={1330 - hop(t, 5, 12)} s={1.55} o={0.72} c="#141030" />
-        <Bed />
-        <g stroke={INK} strokeWidth={9}><path d="M210 1430 Q540 1360 870 1430 Q910 1540 860 1620 H220 Q170 1540 210 1430Z" fill="#dfe3f5" /></g>
-        {A(t, "mitu", { x: 540, y: 2010, s: 1.45, face: "shock", gaze: -1 + 2 * q, mute: true, pose: { l: [-104, -372], le: [-150, -270], r: [104, -372], re: [150, -270] } })}
-        <Quilt y={1452} />
-        {[-1, 1].map((d) => <circle key={d} cx={540 + d * 160} cy={1462} r={32} fill={HUMKI.mitu.skin} stroke={INK} strokeWidth={9} />)}
-        <rect x={-400} y={-500} width={1880} height={3000} fill="#1a1c4c" opacity={0.2} />
-      </g>
-    ),
-  };
-};
-/** the light comes on: this is how things get found */
-const tidying = (t: number): Shot => {
-  const q = t - M.alo, x = q < 0.8 ? 250 : 250 + 110 * ramp(q, 0.8, 1.3), keysUp = q > 1.1, shirt = q < 1.0;
-  return {
-    cam: { x: 545, y: 1110, z: 1.04 + 0.04 * lin(q, 0, 2.4) },
-    world: (
-      <g>
-        <Wall fill="#6e78b8" low="#5a64a4" dots="#7b85c4" floor={["#8d7a93", "#7a6882"]} />
-        <circle cx={470} cy={900} r={520} fill="#8488c4" /><circle cx={470} cy={900} r={330} fill="#a39ac6" /><rect x={-400} y={1330} width={1880} height={1200} fill="#8d7a93" stroke={INK} strokeWidth={6} /><rect x={-400} y={1090} width={1880} height={240} fill="#5a64a4" stroke={INK} strokeWidth={6} />
-        <Window x={740} y={480} w={250} h={290} time="night" curtain="#c96b5a" />
-        <g stroke={INK} strokeLinejoin="round"><rect x={400} y={870} width={260} height={48} rx={10} fill="#c98a55" strokeWidth={8} />{[450, 530, 610].map((k) => <path key={k} d={`M${k} 896 v26 q0 14 14 10`} strokeWidth={9} fill="none" />)}</g>
-        {keysUp && <Keys at={[530, 970]} s={0.85} r={wave(q, 9, 14) * Math.exp(-(q - 1.1) * 2)} />}
-        <Chest x={860} y={1700} s={0.86} open={0.75} inside={<Scissors at={[70, 6]} s={0.62} r={-90} plain />} />
-        <Cup x={900} y={1262} s={1.05} />
-        <Sofa at={[190, 1640]} w={430} />
-        {A(t, "ma", { x, y: 1820, s: 1.36, face: "smile", gaze: shirt ? -0.4 : 1, mute: true, tilt: q < 0.6 ? 6 : 0, pose: keysUp ? { l: [-44, -235], le: [-140, -215], r: [128, -545 + 235 * ramp(q, 1.5, 1.9)], re: [180, -390 + 130 * ramp(q, 1.5, 1.9)] } : { l: [-64, -240], le: [-150, -215], r: [130, -300], re: [160, -225] }, front: <g><g transform="translate(-40 -238)" stroke={INK} strokeLinejoin="round"><rect x={-58} y={-34} width={116} height={64} rx={8} fill="#8fd8b6" strokeWidth={6} /><path d="M-18 -34 L0 -14 L18 -34" strokeWidth={5} fill="none" /></g>{!keysUp && <Sock at={[130, -270]} s={0.62} />}</g> })}
-      </g>
-    ),
-  };
-};
-const bedside = (t: number, o: { ma?: Partial<AP>; mitu?: Partial<AP> } = {}, extra?: React.ReactNode) => (
-  <g>
-    <NightWall lit={1} />
-    <Window x={760} y={470} w={210} h={240} time="night" curtain="#c96b5a" />
-    <Bed />
-    {A(t, "ma", { x: 350, y: 1880, s: 1.42, face: "smile", gaze: 1, pose: POSES.hold, ...o.ma })}
-    {A(t, "mitu", { x: 745, y: 1900, s: 1.2, face: "smile", gaze: -1, pose: POSES.hold, ...o.mitu })}
-    <Quilt y={1580} />
-    {extra}
+// Ma is away for one night
+const HOME: [string, string, string] = ["#a9d3f5", "#86b9e6", "#bcdef8"];
+/** the lost phone, seen from the back: its torch is on. The light leaves the top edge. */
+const Mob: React.FC<{ x: number; y: number; s?: number; r?: number; on?: boolean; beam?: number }> = ({ x, y, s = 1, r = 0, on = true, beam = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} stroke={INK} strokeLinejoin="round">
+    {beam > 0 && <g stroke="none"><path d={`M-16 -50 L${-beam * 0.42} ${-beam} H${beam * 0.42} L16 -50Z`} fill="#fff3a0" opacity={0.42} /><path d={`M-10 -50 L${-beam * 0.24} ${-beam} H${beam * 0.24} L10 -50Z`} fill="#fffbe0" opacity={0.5} /></g>}
+    <rect x={-31} y={-58} width={62} height={116} rx={13} fill="#e8434f" strokeWidth={7} /><rect x={-20} y={-48} width={40} height={30} rx={9} fill="#2b2833" strokeWidth={4} />
+    {on && <circle cy={-33} r={26} fill="#fff6b0" opacity={0.6} stroke="none" />}<circle cy={-33} r={9} fill={on ? "#fffde8" : "#8fd0f0"} strokeWidth={4} />
   </g>
 );
-const askMa = (t: number): Shot => ({
-  cam: { x: 620, y: 1130, z: 1.16 + 0.05 * lin(t, L("T11") - 0.2, LE("T11")) },
-  world: bedside(t, { mitu: { face: "flat", gaze: -1, tilt: -4 }, ma: { gaze: 1 } }),
+const Grip: React.FC<{ x: number; y: number; skin: string; r?: number }> = ({ x, y, skin, r = 0 }) => <g transform={`translate(${x} ${y}) rotate(${r})`} stroke={INK} strokeWidth={5} fill={skin}>{[-20, -4, 12].map((k) => <rect key={k} x={-24} y={k} width={38} height={15} rx={7} />)}</g>;
+const maGoes = (t: number): Shot => {
+  const go = ramp(t, M.matro - 0.9, M.matro + 0.1), open = 1 - ramp(t, M.bondho, M.bondho + 0.5), shut = t > M.bondho + 0.55, w = wave(t, 11, 22);
+  return {
+    cam: { x: 550, y: 1085, z: 1.02 + 0.05 * lin(t, M.biday, M.khushi) },
+    world: (
+      <g>
+        <FrontDoor open={open} time="evening" wall={HOME} outside={A(t, "ma", { x: 600 + 420 * go, y: 1590 - (go > 0 && go < 1 ? hop(t, 13, 12) : 0), s: 1.2, face: "smile", gaze: go > 0 ? 1 : wave(t, 4, 0.8), mute: true, stride: go > 0 ? wave(t, 13, 14) : 0, pose: { ...FINGER, l: [-112, -190], le: [-130, -240], r: [150, -410 + wave(t, 12, 10) * (1 - go)] }, front: <><Handbag at={[-116, -170]} s={0.95} />{go < 1 && <g transform={`translate(0 ${wave(t, 12, 10) * (1 - go)})`}><Finger /></g>}</> })} />
+        {A(t, "baba", { x: 205, y: 1880, s: 1.3, face: shut ? "sly" : "smile", gaze: 1, mute: true, pose: shut ? POSES.hipR : { l: [-112, -170], r: [140 + w, -420], re: [165, -290] } })}
+        {A(t, "mitu", { x: 915, y: 1910, s: 1.1, face: shut ? "sly" : "smile", gaze: -1, mute: true, pose: shut ? POSES.hipR : { l: [-140 - w, -410], le: [-165, -285], r: [112, -170] } })}
+      </g>
+    ),
+  };
+};
+const highFive = (t: number): Shot => {
+  const u = ramp(t, M.khushi, M.khushi + 0.35), j = t > M.khushi + 0.35 ? hop(t - M.khushi - 0.35, 8, 46) : 0, k = pop(t, M.khushi + 0.33, 8);
+  return {
+    cam: { ...MID, z: 1 + 0.05 * lin(t, M.khushi, M.khoja) },
+    world: (
+      <g>
+        <Burst a="#f0a92e" b="#f7ba48" t={t} cy={980} />
+        {A(t, "baba", { x: 285, y: 1900 - j, s: 1.62, face: "happy", mute: true, tilt: 5, pose: { l: [-150, -330 - 60 * u], le: [-165, -240], r: [150, -300 - 130 * u], re: [150, -240] } })}
+        {A(t, "mitu", { x: 795, y: 1900 - j * 1.2, s: 1.45, face: "happy", mute: true, tilt: -5, pose: { l: [-172, -320 - 162 * u], le: [-160, -250], r: [150, -330 - 60 * u], re: [165, -240] } })}
+        {k > 0 && Array.from({ length: 22 }, (_, i) => { const a = i * 2.399, q = Math.min(1, (t - M.khushi - 0.33) / 1.1), d = (200 + (i % 5) * 95) * Math.sqrt(q); return <rect key={i} x={-15} y={-9} width={30} height={18} rx={4} transform={`translate(${535 + Math.cos(a) * d} ${1090 + Math.sin(a) * d + q * q * 260}) rotate(${i * 47 + t * 220})`} fill={["#e8434f", "#3b8fd0", "#68b95a", "#fff", "#ff7ba8"][i % 5]} stroke={INK} strokeWidth={5} />; })}
+      </g>
+    ),
+  };
+};
+const Mess: React.FC = () => <g>{([[215, 1790, "#68b95a", 14, 0], [900, 1830, "#ffb62e", -18, 1], [930, 1500, "#ff7ba8", 24, 0]] as const).map(([x, y, c, r, p]) => <g key={y} transform={`translate(${x} ${y}) rotate(${r}) scale(1.05)`}><Garment c={c} pants={p === 1} /></g>)}</g>;
+/** he looks under the sofa for his phone, by the light of his phone */
+const torchHunt = (t: number): Shot => {
+  const d = t < M.torch ? wave(t, 6, 7) : wave(t, 2, 3);
+  return {
+    cam: camSeq(t, [[0, { x: 540, y: 1140, z: 1.08 }], [M.torch, { x: 555, y: 1215, z: 1.32 }]], 0.6),
+    world: (
+      <g>
+        <Room bare time="night" /><rect x={-400} y={-500} width={1880} height={3000} fill="#1f2358" opacity={0.42} />
+        <Sofa at={[800, 1610]} w={640} /><ellipse cx={800} cy={1624} rx={330} ry={34} fill="#141433" opacity={0.7} />
+        <Mess />
+        {A(t, "mitu", { x: 850, y: 1590, s: 1.12, face: "flat", gaze: -1, mute: true, pose: { l: [-66, -200], le: [-150, -232], r: [36, -318], re: [140, -232] } })}
+        <g><Sofa at={[800, 1610]} w={640} /></g>
+        {Sit(t, "baba", { x: 300, y: 1790, s: 1.36, face: "sad", gaze: 1, tilt: 12 + d, pose: { l: [-104, -130], le: [-150, -220], r: [200, -210 + d], re: [140, -235] } })}
+        <Mob x={594} y={1553 + d * 1.36} r={98} s={1.25} beam={330} /><Grip x={572} y={1553 + d * 1.36} skin={HUMKI.baba.skin} r={98} />
+        {t > M.torch + 0.4 && [0, 1, 2].map((i) => <Sparkle key={i} x={[540, 640, 668][i]} y={[1462, 1448, 1640][i]} s={(1.2 + wave(t + i, 9, 0.3)) * pop(t, M.torch + 0.4 + i * 0.1)} />)}
+      </g>
+    ),
+  };
+};
+/** the pact is over: she takes that very phone out of his hand */
+const pactOver = (t: number): Shot => {
+  const g = ramp(t, M.phone - 0.25, M.phone + 0.15), hx = 540 + 70 * g, hy = 1330 - 60 * g;
+  return {
+    cam: { x: 540, y: 1150, z: 1.1 + 0.05 * lin(t, L("T17"), M.dial) },
+    world: (
+      <g>
+        <Room bare time="night" /><rect x={-400} y={-500} width={1880} height={3000} fill="#1f2358" opacity={0.36} />
+        <Sofa at={[560, 1560]} w={760} />
+        {A(t, "baba", { x: 285, y: 1830, s: 1.38, face: g > 0.5 ? "flat" : "sad", gaze: 1, mute: true, pose: { l: [-112, -170], r: g < 0.5 ? [185, -362] : [150, -240 - 60 * (1 - g)], re: [165, -250] } })}
+        {A(t, "mitu", { x: 800, y: 1840, s: 1.24, face: "angry", gaze: -1, tilt: wave(t, 8, 2), pose: { l: [(hx - 800) / 1.24, (hy - 1840) / 1.24 + 24], le: [-120, -290], r: [66, -200], re: [158, -232] } })}
+        <Mob x={hx} y={hy} r={-8 * g} s={1.3} beam={1100} /><Grip x={hx} y={hy + 26} skin={g < 0.5 ? HUMKI.baba.skin : HUMKI.mitu.skin} />
+      </g>
+    ),
+  };
+};
+const callMa = (t: number): Shot => ({
+  cam: { x: 540, y: 1140, z: 1.06 + 0.06 * lin(t, M.dial, L("M19")) },
+  world: (
+    <g>
+      <Room bare time="night" /><rect x={-400} y={-500} width={1880} height={3000} fill="#1f2358" opacity={0.36} />
+      <Sofa at={[290, 1600]} w={600} />
+      {A(t, "baba", { x: 270, y: 1790, s: 1.22, face: "sad", gaze: -1, tilt: -7 + wave(t, 5, 4), mute: true, pose: { l: [-150, -300 + wave(t, 7, 16)], le: [-165, -225], r: [130, -330 - wave(t, 7, 16)], re: [165, -240] }, front: <g transform={`translate(-10 ${-300 + wave(t, 7, 10)}) rotate(${wave(t, 5, 8)})`}><Cushion s={0.95} /></g> })}
+      <g transform="translate(730 1900) scale(1.6)"><Mob x={106} y={-396} r={8} s={0.92} beam={1000} /></g>
+      {A(t, "mitu", { x: 730, y: 1900, s: 1.6, face: "sad", gaze: 0, pose: { l: [-66, -200], le: [-158, -232], r: [108, -372], re: [172, -260] }, front: <><Mob x={106} y={-396} r={8} s={0.92} /><Grip x={108} y={-388} skin={HUMKI.mitu.skin} /></> })}
+    </g>
+  ),
 });
-/** the hand that found everything pushes the hair off her forehead */
-const seeYou = (t: number): Shot => {
-  const h = ramp(t, L("M16") - 0.1, L("M16") + 0.5), ask = t > LE("M16") + 0.1;
+const MaCall: React.FC = () => <g transform="translate(122 -420) rotate(6)" stroke={INK} strokeLinejoin="round"><rect x={-24} y={-48} width={48} height={92} rx={10} fill="#3b4a8c" strokeWidth={6} /><circle cx={-8} cy={-32} r={6} fill="#8fd0f0" strokeWidth={3} /><g transform="translate(-14 14)" fill={HUMKI.ma.skin} strokeWidth={5}>{[-14, 2, 18].map((y) => <rect key={y} x={-14} y={y} width={34} height={14} rx={7} />)}</g></g>;
+const Pillow: React.FC<{ x: number; y?: number; w?: number; c?: string }> = ({ x, y = 1430, w = 380, c = "#fff" }) => <g stroke={INK} strokeWidth={9} strokeLinejoin="round"><path d={`M${x - w / 2} ${y} Q${x} ${y - 66} ${x + w / 2} ${y} Q${x + w / 2 + 36} ${y + 100} ${x + w / 2 - 10} ${y + 180} H${x - w / 2 + 10} Q${x - w / 2 - 36} ${y + 100} ${x - w / 2} ${y}Z`} fill={c} /><path d={`M${x - w / 2 + 46} ${y + 34} q26 -18 60 -20`} fill="none" stroke="#cdd3ea" /></g>;
+/** her mother's house: a quilt, a pillow, and she is not even surprised */
+const NanuRoom: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <g>
+    <rect x={-400} y={-500} width={1880} height={3000} fill="#c98f6a" />{Array.from({ length: 40 }, (_, i) => <path key={i} transform={`translate(${-180 + (i % 8) * 200 + (Math.floor(i / 8) % 2) * 100} ${100 + Math.floor(i / 8) * 200})`} d="M0 -16 Q10 0 0 16 Q-10 0 0 -16Z" fill="#d9a37e" />)}
+    <circle cx={540} cy={1080} r={620} fill="#e3b189" opacity={0.7} />
+    <Window x={70} y={560} w={210} h={250} time="night" curtain="#4f9f8f" />
+    <Bed />{children}
+  </g>
+);
+const calmMa = (t: number): Shot => ({
+  cam: { x: 545, y: 1130, z: 1.12 + 0.08 * lin(t, L("M19") - 0.15, M.chup) },
+  world: <NanuRoom><Pillow x={540} y={1300} w={620} c="#ffe9c7" />{A(t, "ma", { x: 540, y: 1960, s: 1.7, face: "flat", gaze: t > M.diye ? 0 : 0.6, tilt: 5, pose: { l: [-66, -200], le: [-150, -232], r: [116, -392], re: [178, -270] }, front: <MaCall /> })}<Quilt y={1590} /></NanuRoom>,
+});
+/** a long silence; then both of them look at what she is holding */
+const slowLook = (t: number): Shot => {
+  const q = ramp(t, M.bojhe - 0.35, M.bojhe + 0.25), hit = t > M.bojhe + 0.33;
   return {
-    cam: { x: 540, y: 1140, z: 1.12 + 0.1 * lin(t, L("M16"), LE("T12")) },
-    world: bedside(t, { ma: { face: "smile", tilt: 5, pose: { l: [-70, -215], le: [-150, -215], r: [112 + 78 * h + wave(t, 3, 7) * h, -230 - 190 * h], re: [175, -230 - 60 * h] } }, mitu: { face: "smile", tilt: ask ? -4 : 3 } },
-      <g>{[0, 1].map((i) => { const q = (t * 0.4 + i / 2) % 1; return t > M.todor && !ask ? <Heart key={i} x={560 + i * 50 + wave(t + i, 3, 16)} y={1020 - q * 180} s={1.6} o={1 - q} /> : null; })}</g>),
+    cam: camSeq(t, [[0, { x: 540, y: 1130, z: 1.06 }], [M.bojhe + 0.3, { x: 545, y: 1130, z: 1.12 }]], 0.3),
+    world: (
+      <g>
+        <Room bare plain time="night" /><rect x={-400} y={-500} width={1880} height={3000} fill="#1f2358" opacity={0.36} />
+        {A(t, "baba", { x: 250, y: 1850, s: 1.42, face: hit ? "shock" : "flat", gaze: q, tilt: 9 * q, mute: true, pose: hit ? { l: [-92, -390], le: [-176, -270], r: [112, -170] } : { l: [-112, -170], r: [112, -170] } })}
+        <Mob x={590} y={1290} s={1.55} beam={1000} />
+        {A(t, "mitu", { x: 815, y: 1860, s: 1.3, face: hit ? "shock" : "flat", gaze: -q, tilt: -9 * q, mute: true, pose: { l: [-172, -410], le: [-150, -290], r: hit ? [92, -390] : [112, -170], re: hit ? [176, -270] : [130, -240] } })}
+        <g transform="translate(590 1330) scale(1.3)"><Grip x={0} y={0} skin={HUMKI.mitu.skin} /></g>
+        {hit && <Sweat t={t} x={250} y={1010} n={3} w={260} />}
+      </g>
+    ),
   };
 };
-const lostTea = (t: number): Shot => {
-  const g = Math.sin((t - L("M17")) * 3.2);
+/** her side of the bed is empty tonight */
+const emptyPillow = (t: number, face: CharProps["face"], hearts = false) => (
+  <g>
+    <NightWall lit={1} /><Window x={150} y={470} w={210} h={240} time="night" curtain="#c96b5a" /><Bed />
+    <Pillow x={270} y={1370} w={400} /><Pillow x={770} y={1370} w={400} />
+    {A(t, "mitu", { x: 745, y: 1910, s: 1.42, face, gaze: -1, tilt: -3, pose: { l: [-62, -230], le: [-150, -215], r: [108, -372], re: [172, -260] }, front: <><Mob x={106} y={-396} r={8} s={0.92} on={false} /><Grip x={108} y={-388} skin={HUMKI.mitu.skin} /></> })}
+    <Quilt y={1590} />
+    {hearts && [0, 1, 2].map((i) => { const q = (t * 0.45 + i / 3) % 1; return <Heart key={i} x={470 + i * 55 + wave(t + i, 3, 16)} y={1120 - q * 220} s={1.8} o={1 - q} />; })}
+  </g>
+);
+const askPhone = (t: number): Shot => ({ cam: { x: 540, y: 1130, z: 1.07 + 0.05 * lin(t, L("T11") - 0.2, LE("T11")) }, world: emptyPillow(t, "smile") });
+const heardIt = (t: number): Shot => ({ cam: { x: 540, y: 1130, z: 1.12 + 0.04 * lin(t, M.shone, M.ghor) }, world: emptyPillow(t, "smile", true) });
+const seeYouPhone = (t: number): Shot => ({
+  cam: { x: 545, y: 1130, z: 1.18 + 0.08 * lin(t, L("M16"), LE("M16")) },
+  world: <NanuRoom><Pillow x={540} y={1300} w={620} c="#ffe9c7" />{A(t, "ma", { x: 540, y: 1960, s: 1.7, face: "smile", tilt: 6, pose: { l: [-50, -235], le: [-150, -220], r: [116, -392], re: [178, -270] }, front: <>{t > M.todor - 0.1 && <TalkingEyes skin={HUMKI.ma.skin} soft gy={0.3} />}<MaCall /></> })}<Quilt y={1590} /></NanuRoom>,
+});
+/** the same torch goes round the sleeping house and stops at one thing */
+const teaHunt = (t: number): Shot => {
+  const q = ramp(t, M.ghor, M.shudhu), x = 130 + 260 * q, sw = wave(t, 2.6, 26) * (1 - q) - 18 * q;
   return {
-    cam: { x: 440, y: 1130, z: 1.18 + 0.06 * lin(t, L("M17"), LE("M17")) },
-    world: bedside(t, { ma: { face: "flat", gaze: g, tilt: g * 5, pose: { l: [-150, -300 + g * 14], le: [-162, -225], r: [150, -300 - g * 14], re: [162, -225] } }, mitu: { face: "smile", gaze: -1 } },
-      <g transform={`translate(560 850) scale(${pop(t, L("M17") + 0.9, 11)})`} stroke={INK}><circle r={112} fill="#fffdf6" strokeWidth={9} /><circle cx={-74} cy={128} r={18} fill="#fffdf6" strokeWidth={7} /><g strokeDasharray="13 10" opacity={0.75}><path d="M-56 -36 H56 Q54 38 22 44 H-22 Q-54 38 -56 -36Z" fill="none" strokeWidth={8} /><path d="M54 -20 q40 0 28 30 q-10 18 -38 10" fill="none" strokeWidth={8} /></g></g>),
+    cam: camSeq(t, [[0, { x: 520, y: 1130, z: 1.04 }], [M.shudhu, { x: 620, y: 1180, z: 1.24 }]], 0.6),
+    world: (
+      <g>
+        <NightWall /><rect x={-400} y={1330} width={1880} height={1200} fill="#2f3a72" stroke={INK} strokeWidth={7} />
+        <Window x={150} y={440} w={250} h={290} time="night" curtain="#7a5bb0" />
+        <Chest x={810} y={1700} s={1.05} open={0} /><Cup x={800} y={1158} s={1.25} />
+        <Mob x={x + 190} y={1390} r={62 + sw} s={1.2} beam={1500} />
+        {A(t, "mitu", { x, y: 1840 - (q < 1 ? hop(t, 7, 12) : 0), s: 1.3, face: q > 0.95 ? "sad" : "flat", gaze: 1, mute: true, stride: q < 1 ? wave(t, 7, 12) : 0, pose: { l: [-104, -190], r: [142, -334], re: [140, -240] } })}
+        <Grip x={x + 184} y={1394} skin={HUMKI.mitu.skin} r={62 + sw} />
+      </g>
+    ),
   };
 };
+const maBack = (t: number): Shot => {
+  const o = ramp(t, M.fera, M.fera + 0.35), q = ramp(t, M.fera + 0.35, M.fera + 1.05), j = t > M.fera + 0.7 ? hop(t, 9, 34) : 0;
+  return {
+    cam: { x: 550, y: 1085, z: 1.03 + 0.04 * lin(t, M.fera, M.cha) },
+    world: (
+      <g>
+        <FrontDoor open={o} time="day" wall={HOME} outside={q < 0.5 ? A(t, "ma", { x: 700, y: 1590, s: 1.2, face: "happy", mute: true, pose: { l: [-112, -190], le: [-130, -240], r: [112, -170] }, front: <Handbag at={[-116, -170]} s={0.95} /> }) : undefined} />
+        {q >= 0.5 && A(t, "ma", { x: 640, y: 1590 + 200 * (q - 0.5) * 2, s: 1.2 + 0.2 * (q - 0.5) * 2, face: "happy", mute: true, pose: { l: [-150, -300], le: [-165, -230], r: [150, -300], re: [165, -230] }, front: <Handbag at={[154, -290]} s={0.95} /> })}
+        {A(t, "mitu", { x: 270, y: 1870 - j, s: 1.2, face: "happy", mute: true, gaze: 1, pose: { l: [-140, -400], le: [-165, -280], r: [160, -400], re: [165, -280] } })}
+        {[0, 1].map((i) => { const k = (t * 0.7 + i / 2) % 1; return q > 0.8 ? <Heart key={i} x={430 + i * 50} y={1080 - k * 200} s={1.8} o={1 - k} /> : null; })}
+      </g>
+    ),
+  };
+};
+
 const cupAt = (i: number) => (t: number): Shot => {
   const a = M.khuje + i * 0.68, g = ramp(t, a, a + 0.24), up = ramp(t, a + 0.28, a + 0.6);
   const cx = [540, 540, 600][i], cy = 1000, X = cx - 40 * up, Y = cy - 210 * up;
@@ -606,17 +701,9 @@ const eachCall = (t: number): Shot => {
   };
 };
 const coldTea = (t: number): Shot => ({
-  cam: { ...MID, z: 1.02 + 0.08 * lin(t, M.thanda, L("T14")) },
-  world: <g><NightWall lit={1} />{A(t, "ma", { x: 540, y: 1970, s: 1.85, face: "smile", mute: true, tilt: 3, pose: { l: [-62, -240], le: [-150, -215], r: [62, -240], re: [150, -215] }, front: <g><TalkingEyes skin={HUMKI.ma.skin} soft gy={0.6} /><Cup x={0} y={-262} s={1.15} /></g> })}</g>,
+  cam: { ...MID, z: 1.02 + 0.08 * lin(t, M.thanda, M.fera) },
+  world: <g><rect x={-400} y={-500} width={1880} height={3000} fill="#f2b765" /><circle cx={540} cy={1100} r={780} fill="#f8cb82" /><circle cx={540} cy={1100} r={520} fill="#ffe0a6" />{A(t, "ma", { x: 540, y: 1970, s: 1.85, face: "smile", mute: true, tilt: 3, pose: { l: [-62, -240], le: [-150, -215], r: [62, -240], re: [150, -215] }, front: <g><TalkingEyes skin={HUMKI.ma.skin} soft gy={0.6} /><Cup x={0} y={-262} s={1.15} /></g> })}</g>,
 });
-const likeMa = (t: number): Shot => ({
-  cam: { x: 540, y: 1140, z: 1.1 + 0.05 * lin(t, L("T14"), M.cha) },
-  world: bedside(t, {
-    ma: { x: 780, s: 1.42, face: "happy", gaze: -1, mute: true, open: t > M.bajar - 0.1 ? 0.55 + wave(t, 16, 0.35) : 0, tilt: t > M.bajar ? wave(t, 12, 4) : 0, pose: { l: [-30, -300], le: [-150, -220], r: [60, -225], re: [150, -215] } },
-    mitu: { x: 330, y: 1890, s: 1.24, face: "angry", gaze: 1, tilt: wave(t, 9, 3), pose: { ...FINGER, r: [150, -410 + wave(t, 12, 10)] }, front: <g transform={`translate(0 ${wave(t, 12, 10)})`}><Finger /></g> },
-  }),
-});
-
 // Baba makes the fourth cup himself
 const TeaTable: React.FC<{ x: number }> = ({ x }) => <g><Table y={1500} x={x} w={380} /><Jar at={[x, 1500]} s={0.92} label="চিনি" c={SALT} open fs={72} /></g>;
 const babaTea = (t: number): Shot => {
@@ -625,7 +712,7 @@ const babaTea = (t: number): Shot => {
     cam: { x: 540, y: 1130, z: 1.05 + 0.06 * lin(t, L("B4"), LE("B4")) },
     world: (
       <g>
-        <Wall fill="#8f8fd0" low="#7a7abc" dots="#9d9ddb" floor={["#d9c0a8", "#bfa58c"]} /><Window x={730} y={450} w={270} h={310} time="night" curtain="#c96b5a" />
+        <Wall fill="#ffdf9a" low="#f2c274" dots="#ffe8b3" floor={["#f3dfc0", "#d9bf97"]} /><Window x={730} y={450} w={270} h={310} time="day" curtain="#ff9a6b" />
         <TeaTable x={150} />
         {A(t, "ma", { x: 885, y: 1810, s: 1.3, face: "smile", gaze: -1, mute: true, pose: POSES.hold })}
         {A(t, "baba", { x: 150 + 300 * q, y: 1820 - (q < 1 ? hop(t, 12, 16) : 0), s: 1.42, face: "happy", squash: -0.8, tilt: -4, pose: { l: [-66, -200], le: [-158, -232], r: [150, -300 + wave(t, 3, 4)], re: [165, -220] }, front: <g><path d="M96 -290 H208 L194 -268 H110Z" fill="#c9414b" stroke={INK} strokeWidth={6} strokeLinejoin="round" /><Cup x={152} y={-324} s={0.95} steam={t} /></g> })}
@@ -637,7 +724,7 @@ const openJar = (t: number): Shot => ({
   cam: { ...MID, z: 1.0 + 0.14 * lin(t, M.boyam, M.chumuk) },
   world: (
     <g>
-      <Wall fill="#8f8fd0" low="#7a7abc" dots="#9d9ddb" />
+      <Wall fill="#ffdf9a" low="#f2c274" dots="#ffe8b3" />
       <rect x={-400} y={1420} width={1880} height={1200} fill="#c98a4a" stroke={INK} strokeWidth={12} />
       <Jar at={[540, 1500]} s={3.5} label="চিনি" c={SALT} open fs={72} />
       <g stroke={INK} strokeLinejoin="round" strokeLinecap="round"><path d="M640 740 L850 420" strokeWidth={38} /><path d="M640 740 L850 420" stroke="#c9ced8" strokeWidth={20} /><g transform="translate(900 1530)"><rect x={-120} y={-50} width={240} height={90} rx={20} fill="#3b8fd0" strokeWidth={13} /></g><path d="M200 1540 q40 -50 90 -10 q50 -30 80 14Z" fill="#fff" strokeWidth={9} /></g>
@@ -662,7 +749,7 @@ const drinksAll = (t: number): Shot => {
     cam: { x: 540, y: 1130, z: 1.14 + 0.05 * lin(t, M.shob, M.sokal) },
     world: (
       <g>
-        <Wall fill="#8f8fd0" low="#7a7abc" dots="#9d9ddb" floor={["#d9c0a8", "#bfa58c"]} />
+        <Wall fill="#ffdf9a" low="#f2c274" dots="#ffe8b3" floor={["#f3dfc0", "#d9bf97"]} />
         <TeaTable x={150} />
         {A(t, "baba", { x: 370, y: 1810, s: 1.36, face: "happy", gaze: 1, mute: true, squash: hop(t, 10, 0.8), pose: POSES.hips })}
         {A(t, "ma", { x: 770, y: 1810, s: 1.36, face: "happy", mute: true, tilt: -7 * u, pose: { l: [-50, -240 - 125 * u], le: [-150, -230], r: [50, -240 - 125 * u], re: [150, -230] }, front: <g transform={`rotate(${-26 * u} 0 ${-370})`}><Cup x={0} y={-262 - 118 * u} s={1.0} /></g> })}
@@ -743,8 +830,9 @@ const SHOTS: [number, (t: number) => Shot][] = [
   [M.khat, babaSearch], [L("M11") - 0.15, maRoti], [M.pocket - 0.1, pocket], [M.sofa - 0.1, underSofa], [M.paye - 0.05, onFoot], [L("M12") - 0.2, maRoti], [M.fridge, fridgeOpen], [M.dhora, maFridge], [M.duita - 0.05, guilty],
   [M.chukti, pact], [L("T7") - 0.35, noPants], [M.jama - 0.08, hugeShirt], [M.jay, maLeaves],
   [L("B2") - 0.35, jarHunt], [L("T8") - 0.3, taste], [M.nuner - 0.05, taste], [L("T9") - 0.2, tin], [M.ring - 0.05, phoneRing], [L("M14") - 0.18, maPhone], [L("M15") - 0.1, phoneRing], [M.ghure, lookBack], [L("B3") - 0.12, howSaw],
-  [M.rat, nightWalk], [M.alo, tidying], [L("T11") - 0.25, askMa], [L("M16") - 0.2, seeYou], [L("M17") - 0.2, lostTea], [M.khuje, cup0], [M.khuje + 0.68, cup1], [M.khuje + 1.36, cup2],
-  [L("T13") - 0.12, threeCups], [M.joto - 0.05, eachCall], [M.thanda - 0.08, coldTea], [L("T14") - 0.2, likeMa],
+  [M.biday, maGoes], [M.khushi, highFive], [M.khoja, torchHunt], [L("T17") - 0.2, pactOver], [M.dial, callMa], [L("M19") - 0.18, calmMa], [M.chup, slowLook],
+  [L("T11") - 0.35, askPhone], [L("M16") - 0.2, seeYouPhone], [M.shone, heardIt], [M.ghor, teaHunt], [M.khuje, cup0], [M.khuje + 0.68, cup1], [M.khuje + 1.36, cup2],
+  [L("T13") - 0.12, threeCups], [M.joto - 0.05, eachCall], [M.thanda - 0.08, coldTea], [M.fera, maBack],
   [M.cha, babaTea], [M.boyam, openJar], [M.chumuk - 0.08, sip], [M.shob, drinksAll], [M.sokal, whisper], [M.chhaya, twoShadows], [M.loop, endCard],
 ];
 
@@ -767,10 +855,10 @@ const BigWords: React.FC<{ t: number }> = ({ t }) => {
 };
 
 /** room shots are lifted so the people stand higher; one person on a sunburst comes closer */
-const LIFTED = [search, kitchen, maComes, market, whoCut, babaSearch, maRoti, maFridge, pact, maLeaves, jarHunt, phoneRing, lookBack, nightWalk, tidying, askMa, seeYou, lostTea, likeMa, babaTea, drinksAll, whisper, twoShadows];
+const LIFTED = [search, kitchen, maComes, market, whoCut, babaSearch, maRoti, maFridge, pact, maLeaves, jarHunt, phoneRing, lookBack, maGoes, torchHunt, pactOver, callMa, calmMa, slowLook, askPhone, seeYouPhone, heardIt, teaHunt, maBack, babaTea, drinksAll, whisper, twoShadows];
 const SOLO = [swear, fault, howSaw, guilty];
 const CLOSE = [taste, tin, hugeShirt, noPants];
-const NEAR = [threat, threeCups, coldTea, sip, maPhone];
+const NEAR = [highFive, threat, threeCups, coldTea, sip, maPhone];
 
 export const HumkiVideo: React.FC = () => {
   const t = useCurrentFrame() / FPS;

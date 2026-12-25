@@ -92,7 +92,7 @@ const Sky: React.FC<{ warm?: boolean }> = ({ warm }) => <g><rect x={-400} y={-50
 /* ---------- hook ---------- */
 const HOOK_OUT = LE("T1") + 0.95;
 const BN = "০১২৩৪৫৬৭৮৯";
-/** five minutes stay marked on the clock; on "এক ঘণ্টা" the hand runs all the way round */
+/** same clean blue as the cover (Baba in foam is kept for the next shot: he is its surprise). Five minutes stay marked on the clock; on "এক ঘণ্টা" the hand runs all the way round */
 const hook = (t: number): Shot => {
   const k = HITS.reduce((s, h, i) => (t >= h ? s + [0.6, 0.7, 1.2][i] * Math.exp(-(t - h) * 9) : s), 0);
   const q = ramp(t, M.ekghonta, M.ekghonta + 1.7), m = 5 + 55 * q, said = t > L("T1") && t < M.ekghonta, done = pop(t, M.ekghonta + 1.7, 9), hour = t >= M.ekghonta + 1.7;
@@ -101,8 +101,7 @@ const hook = (t: number): Shot => {
     cam: { x: 540 + Math.sin(t * 95) * 9 * k, y: 1000 + Math.cos(t * 80) * 9 * k, z: 1.04 + 0.05 * k },
     world: (
       <g>
-        <Room bare />
-        <rect x={-400} y={-500} width={1880} height={3000} fill="#2a2466" opacity={0.42} />
+        <Sunburst a="#1f8fc4" b="#38a8da" frame={t * FPS} cx={540} cy={985} />
         {A(t, "mitu", { x: 270, y: 2200, s: 1.45, face: q > 0.25 ? "shock" : "smile", gaze: 1, open: 0, tilt: q > 0.25 ? 6 : 0, pose: q > 0.25 ? POSES.headHold : POSES.down })}
         <MarkedClock at={[540, 985]} s={3.5} m={m} glow={said ? hop(t, 6, 1) : 0} />
         <g transform={`translate(745 1560) rotate(-4) scale(${hour ? 0.9 + 0.2 * done : 1 + (said ? hop(t, 6, 0.05) : 0)})`}>
@@ -118,15 +117,12 @@ const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   const out = ramp(t, HOOK_OUT - 0.25, HOOK_OUT);
   if (out >= 1) return null;
   const land = (i: number, from: number) => ({ opacity: t >= HITS[i] || t > END - 0.45 ? 1 : 0, s: interpolate(pop(t, HITS[i] - 0.06, 11), [0, 1], [from, 1]) });
-  const a = land(0, 1.35), b = land(1, 1.6), c = land(2, 1.7);
+  const a = land(0, 1.35), c = land(2, 1.4);
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 800, transform: `translateY(${-out * 800}px)` }}>
-      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#000b, #0007 65%, transparent)" }} />
-      <div style={{ position: "absolute", left: 300, top: 245, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 150, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>বাবার</div>
-      <div style={{ position: "absolute", left: 765, top: 245, opacity: b.opacity, transform: `translate(-50%,-50%) rotate(-4deg) scale(${b.s})` }}>
-        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "4px 44px 22px", fontSize: 126, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>অদ্ভুত</div>
-      </div>
-      <div style={{ position: "absolute", left: 540, top: 480, opacity: c.opacity, transform: `translate(-50%,-50%) rotate(-2deg) scale(${c.s})`, fontSize: 200, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>পাঁচ মিনিট</div>
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(#0a1f3df2, #0d2b52b3 65%, transparent)" }} />
+      <div style={{ position: "absolute", left: 540, top: 235, opacity: a.opacity, transform: `translate(-50%,-50%) scale(${a.s})`, fontSize: 150, fontWeight: 700, whiteSpace: "nowrap", lineHeight: 1.2, ...outlined("#fff", 22) }}>বাবার</div>
+      <div style={{ position: "absolute", left: 540, top: 455, opacity: c.opacity, transform: `translate(-50%,-50%) scale(${c.s})`, fontSize: 200, fontWeight: 700, lineHeight: 1.15, whiteSpace: "nowrap", ...outlined("#ffd62e", 28) }}>পাঁচ মিনিট!</div>
     </div>
   );
 };

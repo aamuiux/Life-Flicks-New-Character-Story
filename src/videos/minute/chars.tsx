@@ -30,13 +30,14 @@ export const MINUTE = {
 } satisfies Record<string, Look>;
 
 /** a head full of shampoo; the same kit is used on বাবা (hook) and the groom (last shot) */
-export const Foam: React.FC = () => (
+/** `neat`: no loose bubbles around the head */
+export const Foam: React.FC<{ neat?: boolean }> = ({ neat }) => (
   <g transform="translate(0 -428)" {...J} fill="#fff" strokeWidth={6}>
     {[[104, -74, 30], [84, -104, 28], [-92, -36, 26], [-78, -74, 32], [82, -72, 32], [96, -34, 24], [-40, -106, 36], [44, -106, 36], [0, -132, 40], [-6, -84, 34], [-50, -66, 26], [46, -66, 26]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} />)}
     <path d="M-60 -78 Q-40 -104 0 -100 Q42 -104 62 -78 Q60 -56 36 -58 Q0 -70 -34 -56 Q-58 -56 -60 -78Z" stroke="none" />
     <path d="M-52 -112 q14 -16 28 -6 M10 -142 q14 -12 26 0 M58 -88 q12 -10 22 2" fill="none" stroke="#b9dcef" />
     <path d="M-104 -10 q-16 22 -2 40 q16 -14 2 -40Z" />
-    {[[-138, -96, 13], [130, -120, 16], [150, -64, 9], [-126, -140, 8]].map(([x, y, r], i) => <g key={i}><circle cx={x} cy={y} r={r} fill="#d8f1fc" strokeWidth={5} /><path d={`M${x - r * 0.4} ${y - r * 0.2} q2 -5 6 -5`} fill="none" stroke="#fff" strokeWidth={4} /></g>)}
+    {!neat && [[-138, -96, 13], [130, -120, 16], [150, -64, 9], [-126, -140, 8]].map(([x, y, r], i) => <g key={i}><circle cx={x} cy={y} r={r} fill="#d8f1fc" strokeWidth={5} /><path d={`M${x - r * 0.4} ${y - r * 0.2} q2 -5 6 -5`} fill="none" stroke="#fff" strokeWidth={4} /></g>)}
   </g>
 );
 /** phone at the ear, held by the hand at `at` */

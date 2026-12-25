@@ -46,3 +46,5 @@ On 2026-12-11 the user reviewed Bondhu v3 frame by frame and said: "পরবর
 - Check stills for repeats, contrast and blank areas.
 
 Related: [[low-text-load]], [[sunburst-backgrounds]], [[bondhu-video]].
+
+Covers (2026-12-25, two in a row: মামলা, পাঁচ মিনিট): the user wants them clean. One main person full size, the others as round portraits, no loose props or stray hair, no "অদ্ভুত" sticker, and the video's opening must match the cover.

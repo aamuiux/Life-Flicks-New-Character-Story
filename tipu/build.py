@@ -1,4 +1,4 @@
-# Timing, sound effects, music and mix for "টিপুর অদ্ভুত রিচার্জ".
+# Timing, sound effects, music and mix for "টিপুর রিচার্জ".
 # Each character was recorded in one ElevenLabs take (tipu/vo/*.mp3); the lines are cut out of those takes (cut points from
 # the ElevenLabs word timings) and laid on one timeline with gaps for the picture-only beats.
 # Writes src/videos/tipu/timing.json and public/tipu/mix.wav.
@@ -12,7 +12,7 @@ os.makedirs("public/tipu", exist_ok=True)
 
 # (key, who, take, cut from, cut to, text, silence before)
 SEQ = [
-    ("title", "narrator", "narrator", 0.10, 4.68, "নম্বর বলার আগেই যার রিচার্জ শেষ! টিপুর অদ্ভুত রিচার্জ।", 0.1),
+    ("title", "narrator", "narrator", 0.10, 4.68, "নম্বর বলার আগেই যার রিচার্জ শেষ! টিপুর রিচার্জ।", 0.1),
     ("h1", "helal", "helal", 0.05, 2.90, "টিপু, পঞ্চাশ টাকা দাও। জিরো ওয়ান সেভেন...", 0.9),
     ("done", "tipu", "tipu", 0.0, 1.00, "হয়ে গেছে ভাই।", 0.05),
     ("h2", "helal", "helal", 2.98, 4.95, "আরে, নম্বর তো শেষই করি নাই!", 0.3),
@@ -52,6 +52,17 @@ def load(name):
     hp = signal.sosfilt(signal.butter(2, 70, "highpass", fs=SR, output="sos"), x)
     return hp * 0.12 / np.sqrt((hp[np.abs(hp) > 0.02] ** 2).mean())  # every voice at the same speaking level
 TAKES = {n: load(n) for n in sorted({s[2] for s in SEQ})}
+# "অদ্ভুত" cut out of the title line (user, 2026-12-25). In the take: শেষ ends 2.38, টিপুর 2.75-3.11, অদ্ভুত 3.22-3.70, রিচার্জ 3.70-4.30.
+# The two words move so that everything after the title keeps its old time.
+def cut_odbhut(x):
+    y, n = x.copy(), int(0.012 * SR)
+    y[int(2.42 * SR):int(4.68 * SR)] = 0
+    for a, b, to in ((2.70, 3.18, 2.87), (3.70, 4.40, 3.35)):
+        seg = x[int(a * SR):int(b * SR)].copy()
+        seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n)
+        i = int(to * SR); y[i:i + len(seg)] += seg
+    return y
+TAKES["narrator"] = cut_odbhut(TAKES["narrator"])
 
 def phone_eq(x):  # the son through a phone speaker
     return signal.sosfilt(signal.butter(2, [320, 3600], "bandpass", fs=SR, output="sos"), x) * 1.15
@@ -73,6 +84,8 @@ for key, who, take, a, b, text, gap in SEQ:
     ws = [[w, round(t + s0 + size[i] * (s1 - s0), 2), round(t + s0 + size[i + 1] * (s1 - s0), 2)] for i, w in enumerate(words)]
     lines.append({"k": key, "who": who, "a": round(t + s0, 2), "b": round(t + s1, 2), "words": ws})
     t += (b - a)
+lines[0]["b"] = 4.24  # the title stays up a moment after the last word
+lines[0]["words"][5:] = [["শেষ!", 1.82, 2.38], ["টিপুর", 2.92, 3.29], ["রিচার্জ।", 3.35, 3.95]]
 LK = {l["k"]: l for l in lines}
 L = lambda k: LK[k]["a"]
 E = lambda k: LK[k]["b"]
@@ -208,7 +221,9 @@ for x in BIG:
 add(hit(), 0.0, 0.4); add(whoosh(0.3), 0.0, 0.25)
 keypad(0.2, 18, 0.07, 0.22)
 add(sent(), W("title", "শেষ"), 0.35)
-add(stamp(), W("title", "অদ্ভুত") - 0.05, 0.2)
+keep = rng.bit_generator.state  # one more whoosh without changing the random sounds after it
+add(stamp(), LK["title"]["words"][-1][1] - 0.05, 0.2); add(whoosh(0.4), 2.5, 0.3)
+rng.bit_generator.state = keep
 # day shop: street, keypad, chime before "হয়ে গেছে"
 night = E("k3") + 0.9
 add(traffic(night - E("title")), E("title"), 0.14, amb)

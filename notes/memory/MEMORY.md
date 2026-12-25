@@ -9,7 +9,7 @@
 - [Minimal credits](minimal-credits.md) — 1 ElevenLabs take only; least tokens/credits for best output
 - [Self-audit before sending](self-audit.md) — contact-sheet the whole render and fix all weak screens myself before sending
 - [Muri (জব্বার মামার অদ্ভুত ভাঙা মুড়ি) video](muri-video.md) — v1 2026-12-11; per-character ElevenLabs voices, one take each
-- [Tipu (টিপুর অদ্ভুত রিচার্জ) video](tipu-video.md) — v1 2026-12-12; built to match 3 reference videos (style notes inside), big-word halo for contrast
+- [Tipu (টিপুর রিচার্জ, formerly টিপুর অদ্ভুত রিচার্জ) video](tipu-video.md) — renamed 2026-12-25, v3 opening + clean cover, the word cut from the voice too; v1 2026-12-12; built to match 3 reference videos (style notes inside), big-word halo for contrast
 - [Nuru Mama series](nuru-mama-series.md) — recurring নুরু মামা (Kupjoler Manush voice, curly hair + gamchha, নুরু টি স্টল); code in src/videos/nuru, babul/build.py
 - [Gofur (গফুর মিয়ার এক টাকা, formerly গফুর মিয়ার অদ্ভুত এক টাকা) video](gofur-video.md) — renamed 2026-12-25, v4 opening title + clean cover; all-new characters; v3 (suspense-hit opening, "ডিগ্রি ছাড়া বিজ্ঞানী", 1:35) 2026-12-23, thumbnail + SEO delivered
 - [Village women in saree](village-women-saree.md) — khala/mother characters wear a saree with head covered, never a frock

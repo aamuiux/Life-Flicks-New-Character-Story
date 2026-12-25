@@ -1,4 +1,4 @@
-// Sets and props for "টিপুর অদ্ভুত রিচার্জ": the corner flexiload shop, phones, the folded paper, the "suggestion" book,
+// Sets and props for "টিপুর রিচার্জ": the corner flexiload shop, phones, the folded paper, the "suggestion" book,
 // the sick room and the Friday street. Flat shapes with ink outlines, to match the shared characters.
 import React from "react";
 import { INK } from "../dorji/chars";

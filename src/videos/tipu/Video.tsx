@@ -1,4 +1,4 @@
-// "টিপুর অদ্ভুত রিচার্জ": Tipu at the corner flexiload shop finishes every recharge before the number is said.
+// "টিপুর রিচার্জ": Tipu at the corner flexiload shop finishes every recharge before the number is said.
 // Three quick customers (a wife's number, a caller tune, a lover at night), then one old man who only wants to see his son.
 import React from "react";
 import { AbsoluteFill, Audio, Easing, interpolate, spring, staticFile, useCurrentFrame } from "remotion";
@@ -125,36 +125,26 @@ const blurOf = (b: number) => (b > 0.5 ? "url(#soft)" : b > 0.1 ? "url(#softer)"
 
 // HOOK: the title from frame 0; a phone whose recharge is done before the number ends
 const hook = (t: number): Shot => ({
-  cam: { x: 540, y: 1000, z: interpolate(t, [0, LE("title")], [1.0, 1.1], clamp) },
+  cam: { x: 540, y: 960, z: interpolate(t, [0, LE("title")], [1.0, 1.06], clamp) },
   at: {},
-  world: shopWorld({ t, tipu: { face: "flat", screen: "none" } }),
-  blur: 1,
-  dim: 0.45,
+  world: <Sunburst a="#f5a93a" b="#ffc65c" frame={t * FPS} cy={1180} />, // the cover's background
   over: <HookTitle t={t} />,
 });
 const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   const out = ramp(t, LE("title") + 0.05, LE("title") + 0.35);
   if (out >= 1) return null;
   const enter = interpolate(pop(t, 0, 10), [0, 1], [1.25, 1]);
-  const wO = Wd("title", "অদ্ভুত"), wD = Wd("title", "শেষ");
-  const stick = t < wO ? 0.9 : interpolate(pop(t, wO, 8), [0, 1], [1.45, 1]);
+  const wT = Wd("title", "টিপুর"), wR = LK["title"].words[LK["title"].words.length - 1][1] as number, wD = Wd("title", "শেষ");
+  const beat = (w: number, k: number) => 1 + (t >= w ? k * Math.exp(-(t - w) * 6) * Math.min(1, (t - w) * 25) : 0); // each word jumps when it is said
   const done = t >= wD;
   const digits = "০১৭১২৩৪৫৬৭৮".slice(0, Math.floor(ramp(t, 0.2, wD - 0.1) * 11));
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 1920, transform: `translateY(${-out * 900}px) scale(${enter})`, opacity: 1 - out, transformOrigin: "540px 900px" }}>
-      <div style={{ position: "absolute", top: 330, width: 1080, textAlign: "center", fontSize: 130, fontWeight: 700, ...outlined("#fff", 22) }}>টিপুর</div>
-      <div style={{ position: "absolute", left: 540, top: 640, transform: `translate(-50%,-50%) rotate(-5deg) scale(${stick})` }}>
-        <div style={{ background: "#e02f3c", border: `10px solid ${INK}`, borderRadius: 34, padding: "4px 56px 22px", fontSize: 140, fontWeight: 700, color: "#fff", lineHeight: 1.15, boxShadow: "0 14px 0 #0006" }}>অদ্ভুত</div>
-        {t >= wO && (
-          <svg width={620} height={300} viewBox="-310 -150 620 300" style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(-50%,-50%) scale(${pop(t, wO + 0.05, 9)})`, overflow: "visible" }}>
-            <path d="M270 -70 l58 -20 M276 0 l62 4 M268 66 l52 22 M-270 -70 l-58 -20 M-276 0 l-62 4 M-268 66 l-52 22" stroke="#ffd62e" strokeWidth={14} strokeLinecap="round" />
-          </svg>
-        )}
-      </div>
-      <div style={{ position: "absolute", top: 790, width: 1080, textAlign: "center", fontSize: 190, fontWeight: 700, lineHeight: 1, transform: "rotate(-3deg)", ...outlined("#ffd62e", 28) }}>রিচার্জ!</div>
+      <div style={{ position: "absolute", top: 210, width: 1080, textAlign: "center", fontSize: 150, fontWeight: 700, lineHeight: 1.2, transform: `scale(${beat(wT, 0.16)})`, ...outlined("#fff", 24) }}>টিপুর</div>
+      <div style={{ position: "absolute", top: 420, width: 1080, textAlign: "center", fontSize: 236, fontWeight: 700, lineHeight: 1.1, transform: `scale(${beat(wR, 0.16)})`, ...outlined("#ffd62e", 34) }}>রিচার্জ!</div>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", left: 0, top: 0 }}>
-        <BigPhone x={540} y={1440} s={0.82 * (done ? 1 + 0.08 * Math.exp(-(t - wD) * 6) : 1)} r={-4} screen={done ? "done" : "keypad"} frame={t * FPS} digits={digits} />
-        {done && [0, 1, 2].map((i) => <Sparkle key={i} x={300 + i * 240} y={1180 - (i % 2) * 60} s={1.2 * pop(t, wD + i * 0.06, 9)} />)}
+        <BigPhone x={540} y={1270} s={1.12 * (done ? 1 + 0.08 * Math.exp(-(t - wD) * 6) : 1)} r={-4} screen={done ? "done" : "keypad"} frame={t * FPS} digits={digits} />
+        {done && [0, 1, 2, 3].map((i) => <Sparkle key={i} x={i % 2 ? 900 : 180} y={i < 2 ? 960 : 1420} s={1.5 * pop(t, wD + i * 0.06, 9)} />)}
       </svg>
     </div>
   );

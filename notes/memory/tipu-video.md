@@ -47,3 +47,5 @@ Related: [[muri-video]], [[visual-rules]], [[self-audit]], [[minimal-credits]].
 - Add more short, relatable counter incidents instead, e.g. a lover at night asking how Tipu knows their girlfriend's number.
 
 **Why:** the single emotional thread stretched the video. **How to apply:** for this kind of shop story, use several quick comic customers and one short emotional beat, then end.
+
+Renamed 2026-12-25 to "টিপুর রিচার্জ" (user: drop "অদ্ভুত", clean the thumbnail; the upload title keeps its second half "নম্বর বলার আগেই রিচার্জ শেষ"). Cover: chacha with his question in the middle, Tipu and the son as round portraits, orange rays. Video v3 (tipu_v3.mp4): opening on the same rays, and "অদ্ভুত" also cut out of the narrator's spoken title in tipu/build.py (no new voice take). Final files in out/tipu/upload/ come from tipu/upload.py.

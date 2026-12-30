@@ -27,4 +27,4 @@
 - [Mayer Kichu Na (মায়ের অদ্ভুত কিছু না) story](mayer-kichu-na-story.md) — script v1 REJECTED 2026-12-25; replaced by the user's own idea below
 - [Mayer Kotha Ache (মায়ের ভয়ংকর একটা কথা আছে) story](mayer-kotha-ache-story.md) — user's idea: "তোর সাথে কথা আছে" starts a slide show of the day's deeds; script v3 2026-12-25 (real-life mother jokes, 30 lines) + design + voices; video v1 (2:49), thumbnail + SEO delivered 2026-12-25
 - [Kitchen (গোসলের আগে রান্না) video](kitchen-video.md) — covers cleaned 2026-12-25, "পর্ব ১" removed; the sandal covers still say "পর্ব ২"
-- [Babar Jor (বাবার একশো তিন জ্বর) story](babar-jor-story.md) — new boy বিল্টু instead of মিতু (no pencil behind his ear); script v2 + design sheets 2026-12-30, awaiting verdict; the 103 fever is really মা's, clues in pictures only
+- [Babar Jor (বাবার একশো তিন জ্বর) story](babar-jor-story.md) — new boy বিল্টু instead of মিতু (no pencil behind his ear); script v2 + design accepted, voices (2:44) 2026-12-30, awaiting verdict; the 103 fever is really মা's, clues in pictures only

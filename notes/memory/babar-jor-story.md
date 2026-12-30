@@ -22,3 +22,5 @@ Script at `story/babar_jor/SCRIPT.md`, written when the user asked "new ekta gol
 **Video (2026-12-30):** 42 shots, 2:55, `src/videos/jor/Video.tsx`, `story/babar_jor/build.py`. A new T take needs STARTS and BREAK in assemble_vo.py and the ("T..", second) marks in build.py redone.
 
 **v2 (2026-12-30), from the user's six screenshots:** the pointing finger looked weird (now one drawn hand, `PointHand`), introduce the visitor (name tag "রনির আম্মু / রোগী দেখতে এসেছেন"), no white flour spots on any face, big text "গরুর হাট!" on মা's line instead of the ruti on the wall. **How to apply:** in every story, no loose white marks on faces, name a new person when they first appear, and put a punchy spoken phrase on screen on solo shots. The voice and look of তুলি drew no complaint.
+
+**Thumbnail + SEO (2026-12-30), after the user accepted v2:** `src/videos/jor/Thumb.tsx` (JorThumb), Baba's face close up with the thermometer in his mouth, one finger up, text "আমি উইল লিখব!"; `out/jor/SEO.md`. Awaiting the verdict on the cover.

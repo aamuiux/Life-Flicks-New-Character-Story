@@ -31,6 +31,7 @@ import { KothaSheet1, KothaSheet2, KothaSheet3 } from "./videos/kotha/Sheet";
 import { KothaVideo, KOTHA_FRAMES } from "./videos/kotha/Video";
 import { JorSheet1, JorSheet2, JorSheet3 } from "./videos/jor/Sheet";
 import { JorVideo, JOR_FRAMES } from "./videos/jor/Video";
+import { JorThumb } from "./videos/jor/Thumb";
 import { KothaThumb } from "./videos/kotha/Thumb";
 import { MinuteSheet1, MinuteSheet2 } from "./videos/minute/Sheet";
 import { MinuteVideo, MINUTE_FRAMES } from "./videos/minute/Video";
@@ -53,6 +54,7 @@ export const Root: React.FC = () => (
     <Composition id="KothaVideo" component={KothaVideo} durationInFrames={KOTHA_FRAMES} fps={60} width={1080} height={1920} />
     <Still id="KothaThumb" component={KothaThumb} width={1080} height={1920} />
     <Composition id="JorVideo" component={JorVideo} durationInFrames={JOR_FRAMES} fps={60} width={1080} height={1920} />
+    <Still id="JorThumb" component={JorThumb} width={1080} height={1920} />
     <Still id="JorSheet1" component={JorSheet1} width={1080} height={1920} />
     <Still id="JorSheet2" component={JorSheet2} width={1080} height={1920} />
     <Still id="JorSheet3" component={JorSheet3} width={1080} height={1920} />

@@ -1,5 +1,5 @@
-// Cover for "বাবার একশো তিন জ্বর": the opening scene close up. Baba under the quilts, the thermometer in his mouth,
-// one finger up for his last words. Drawn for this size, not enlarged from the reel rig.
+// Cover for "বাবার একশো তিন জ্বর": the opening scene close up. Baba under the quilts, the thermometer in his mouth
+// (the user had the raised hand taken out). Drawn for this size, not enlarged from the reel rig.
 // Everything important sits in the 1080x1350 centre crop (y 285-1635).
 import React from "react";
 import { AbsoluteFill } from "remotion";
@@ -27,9 +27,6 @@ const Eye: React.FC<{ d: number }> = ({ d }) => (
   </g>
 );
 
-/** one silhouette: ink first, then skin, so there are no seams */
-const Limb: React.FC<{ parts: [string, number][] }> = ({ parts }) => <g fill="none" strokeLinecap="round" strokeLinejoin="round">{parts.map(([d, w]) => <path key={d} d={d} stroke={INK} strokeWidth={w + 2 * W} />)}{parts.map(([d, w]) => <path key={d} d={d} stroke={SKIN} strokeWidth={w} />)}</g>;
-
 export const JorThumb: React.FC = () => (
   <AbsoluteFill style={{ background: "#4a2f9c" }}>
     <svg width="100%" height="100%" viewBox="0 0 1080 1920">
@@ -49,7 +46,7 @@ export const JorThumb: React.FC = () => (
         <path d="M-20 780 Q540 330 1100 780 V1500 H-20Z" fill="#8a4f24" /><path d="M40 850 Q540 440 1040 850 V1500 H40Z" fill="url(#jwood)" />
         <path d="M-30 1330 Q-10 800 150 760 Q540 690 930 760 Q1090 800 1110 1330Z" fill="#fff" />
       </g>
-      <path d="M1010 1240 Q1030 1130 1016 1060" stroke="#cfd8ea" strokeWidth={14} strokeLinecap="round" fill="none" />
+      <path d="M1010 1240 Q1030 1130 1016 1060 M70 1240 Q50 1130 64 1060" stroke="#cfd8ea" strokeWidth={14} strokeLinecap="round" fill="none" />
       {/* head */}
       <g stroke={INK} strokeWidth={W} strokeLinejoin="round">
         {[-1, 1].map((d) => <g key={d}><circle cx={540 + d * 346} cy={930} r={62} fill={SKIN} /><path d={`M${540 + d * 362} 900 q${d * 22} 30 ${d * -8} 56`} fill="none" stroke="#a5683a" strokeWidth={9} strokeLinecap="round" /></g>)}
@@ -74,10 +71,6 @@ export const JorThumb: React.FC = () => (
       <ellipse cx={540} cy={1030} rx={50} ry={42} fill="url(#jnose)" stroke={INK} strokeWidth={W} /><ellipse cx={522} cy={1014} rx={13} ry={9} fill="#fff" opacity={0.8} />
       {/* the reading */}
       <g transform="translate(936 806) rotate(7) scale(0.86)" stroke={INK} strokeLinejoin="round"><path d="M-34 60 L-26 134 L22 60Z" fill="#e02b3a" strokeWidth={W} /><rect x={-150} y={-84} width={300} height={152} rx={36} fill="#e02b3a" strokeWidth={W} /><text y={38} fontSize={138} fill="#fff" stroke="none" textAnchor="middle" fontFamily={FONT} fontWeight={700}>১০৩</text></g>
-      {/* last words: one finger up, out of the quilt */}
-      <Limb parts={[["M150 1420 L146 1240", 92], ["M126 1150 H166", 118], ["M112 1130 V962", 50]]} />
-      <g fill="none" strokeLinecap="round" stroke={INK} strokeWidth={9}><path d="M146 1096 V1140 M184 1100 V1142" /></g>
-      <g fill="none" strokeLinecap="round"><path d="M88 1172 Q130 1140 176 1160" stroke={INK} strokeWidth={62} /><path d="M88 1172 Q130 1140 176 1160" stroke={SKIN} strokeWidth={42} /></g>
       {/* quilts up to the chin */}
       <g stroke={INK} strokeWidth={W} strokeLinejoin="round">
         <path d="M-20 1300 Q540 1150 1100 1300 V1500 H-20Z" fill="url(#jblue)" /><path d="M-20 1392 Q540 1250 1100 1392 V1600 H-20Z" fill="url(#jyel)" /><path d="M-20 1490 Q540 1356 1100 1490 V1980 H-20Z" fill="url(#jred)" />

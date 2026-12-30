@@ -1,4 +1,4 @@
-// Characters and props of "বাবার একশো তিন জ্বর". New: বিল্টু, the thermometer, the bolster with a fever. Family looks come from the earlier videos.
+// Characters and props of "বাবার একশো তিন জ্বর". New: তুলি, the thermometer, the bolster with a fever. Family looks come from the earlier videos.
 import React from "react";
 import { INK, Look, P } from "../dorji/chars";
 import { HIND } from "../dorji/font";
@@ -15,24 +15,25 @@ const Tx: React.FC<{ x?: number; y: number; size: number; fill?: string; childre
 const Rod: React.FC<{ d: string; c: string; w: number }> = ({ d, c, w }) => <><path d={d} fill="none" strokeWidth={w + 12} /><path d={d} fill="none" stroke={c} strokeWidth={w} /></>;
 
 export const JOR = {
-  /** narrator: the little clerk who writes the will */
-  biltu: { skin: "#dfa672", hair: "#2a1d1a", style: "kid", top: "#ff7a3d", outfit: "shirt", legs: "#dfa672", shorts: "#2f6fc4", fat: 0.9, sleeve: 0.42, glasses: true },
+  /** narrator: the little clerk who writes the will. Not মিতু: two ponytails with yellow bows, straight fringe, dotted frock */
+  tuli: { skin: "#e6ae78", hair: "#2a1d1a", style: "girl", top: "#1fb8a6", outfit: "frock", legs: "#e6ae78", fat: 1.02, sleeve: 0.36 },
   ma: CHOKH.ma,
   baba: HUMKI.baba,
   ronirMa: CHOKH.ronirMa,
 } satisfies Record<string, Look>;
 
-/** striped T-shirt, upright tuft, plaster on the knee */
-export const BiltuKit: React.FC = () => (
+/** dotted frock with a white collar and a yellow sash; fringe and bows */
+export const TuliKit: React.FC = () => (
   <g {...J}>
-    <path d="M-34 -331 L0 -290 L34 -331 L40 -300 L8 -262 V-158 H-8 V-262 L-40 -300Z" fill="#ff7a3d" stroke="none" />
-    <path d="M-30 -330 Q0 -300 30 -330" fill="#dfa672" strokeWidth={6} />
-    <path d="M-66 -268 Q0 -258 66 -268 M-68 -222 Q0 -212 68 -222 M-68 -178 Q0 -168 68 -178" stroke="#fff3d0" strokeWidth={17} fill="none" />
-    <g transform="translate(34 -72) rotate(-14)"><rect x={-19} y={-9} width={38} height={18} rx={8} fill="#ffe0b8" strokeWidth={4} /><rect x={-7} y={-9} width={14} height={18} fill="#f3c08c" stroke="none" /></g>
+    {[[-34, -262], [30, -274], [-52, -222], [6, -236], [50, -226], [-40, -134], [4, -146], [46, -130], [-62, -112], [22, -112], [66, -104]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r={8} fill="#fff" stroke="none" />)}
+    <path d="M-76 -196 Q0 -182 76 -196 L79 -166 Q0 -152 -79 -166Z" fill="#ffd034" strokeWidth={6} />
+    <path d="M-86 -100 Q0 -88 86 -100" stroke="#fff" strokeWidth={12} fill="none" />
+    <path d="M-6 -326 Q-34 -342 -60 -322 Q-58 -290 -26 -286 Q-6 -294 0 -312 Q6 -294 26 -286 Q58 -290 60 -322 Q34 -342 6 -326Z" fill="#fff" strokeWidth={6} />
     <g transform="translate(0 -428)">
-      <path d="M-34 -86 Q-50 -132 -28 -156 Q-20 -128 -8 -122 Q-8 -166 20 -182 Q18 -146 28 -128 Q46 -150 66 -148 Q50 -122 48 -84Z" fill="#2a1d1a" strokeWidth={7} />
-      <path d="M-30 -80 Q8 -96 46 -80 L40 -62 H-26Z" fill="#2a1d1a" stroke="none" />
-      <circle cx={-58} cy={36} r={4} fill="#b8733f" stroke="none" /><circle cx={-70} cy={28} r={4} fill="#b8733f" stroke="none" /><circle cx={58} cy={36} r={4} fill="#b8733f" stroke="none" /><circle cx={70} cy={28} r={4} fill="#b8733f" stroke="none" />
+      <path d="M-104 -8 C-116 -132 116 -132 104 -8 Q94 -40 80 -54 Q40 -48 0 -50 Q-40 -48 -80 -54 Q-94 -40 -104 -8Z" fill="#2a1d1a" strokeWidth={7} />
+      <path d="M-26 -92 Q-38 -76 -38 -60 M24 -92 Q38 -76 38 -60" stroke="#5a443c" strokeWidth={6} fill="none" />
+      {[-1, 1].map((d) => <g key={d} transform={`translate(${d * 121} 6) rotate(${d * 24}) scale(0.86)`}><path d="M0 0 L-40 -28 Q-52 0 -40 26Z M0 0 L40 -28 Q52 0 40 26Z" fill="#ffd034" strokeWidth={6} /><circle r={12} fill="#f0a020" strokeWidth={5} /></g>)}
+      <ellipse cx={-64} cy={32} rx={15} ry={9} fill="#f0787a" opacity={0.5} stroke="none" /><ellipse cx={64} cy={32} rx={15} ry={9} fill="#f0787a" opacity={0.5} stroke="none" />
     </g>
   </g>
 );

@@ -10,27 +10,27 @@ import { Handbag, MaKit, RonirMaKit } from "../chokh/chars";
 import { Cup, Room } from "../chokh/set";
 import { Remote } from "../humki/chars";
 import { Smoke } from "../humki/props";
-import { BiltuKit, Bolster, BrokenJug, CashShoe, HoleUmbrella, JOR, Kathas, Khichuri, MiniThermo, Orange, Peel, PeelPlate, Ruti, Shawl, SickKit, Soup, Thermo, Will } from "./chars";
+import { TuliKit, Bolster, BrokenJug, CashShoe, HoleUmbrella, JOR, Kathas, Khichuri, MiniThermo, Orange, Peel, PeelPlate, Ruti, Shawl, SickKit, Soup, Thermo, Will } from "./chars";
 
-const { biltu, ma, baba, ronirMa } = JOR;
+const { tuli, ma, baba, ronirMa } = JOR;
 const J = { stroke: INK, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 const Fist: React.FC<{ at: P; skin: string; r?: number }> = ({ at, skin, r = 23 }) => <circle cx={at[0]} cy={at[1]} r={r} fill={skin} stroke={INK} strokeWidth={7} />;
 const Clip: React.FC<{ h: number; children: React.ReactNode }> = ({ h, children }) => { const id = React.useId(); return <g><clipPath id={id}><path d={`M3 ${h - 98} V28 Q3 3 28 3 H308 Q333 3 333 28 V${h - 98}Z`} /></clipPath><g clipPath={`url(#${id})`}>{children}</g></g>; };
 
 type Kit = Pick<CharProps, "pose" | "front">;
 /** writing the will: book in the left hand, pencil in the right */
-const WRITE: Kit = { pose: { l: [-62, -214], le: [-140, -214], r: [40, -240], re: [140, -210] }, front: <><BiltuKit /><Will at={[-26, -206]} s={0.56} r={-6} title={false} /><Fist at={[-86, -192]} skin={biltu.skin} /><g transform="translate(46 -250) rotate(30)" {...J}><path d="M-7 -48 H7 V28 L0 44 L-7 28Z" fill="#ffd034" strokeWidth={5} /></g><Fist at={[50, -232]} skin={biltu.skin} /></> };
-const EARS: Kit = { pose: { l: [-104, -424], le: [-186, -330], r: [104, -424], re: [186, -330] }, front: <BiltuKit /> };
-const SHOWS: Kit = { pose: { l: [-112, -170], r: [142, -372], re: [156, -262] }, front: <><BiltuKit /><MiniThermo at={[146, -398]} s={1} r={-80} /><Fist at={[142, -372]} skin={biltu.skin} /></> };
+const WRITE: Kit = { pose: { l: [-62, -214], le: [-140, -214], r: [40, -240], re: [140, -210] }, front: <><TuliKit /><Will at={[-26, -206]} s={0.56} r={-6} title={false} /><Fist at={[-86, -192]} skin={tuli.skin} /><g transform="translate(46 -250) rotate(30)" {...J}><path d="M-7 -48 H7 V28 L0 44 L-7 28Z" fill="#ffd034" strokeWidth={5} /></g><Fist at={[50, -232]} skin={tuli.skin} /></> };
+const EARS: Kit = { pose: { l: [-104, -424], le: [-186, -330], r: [104, -424], re: [186, -330] }, front: <TuliKit /> };
+const SHOWS: Kit = { pose: { l: [-112, -170], r: [142, -372], re: [156, -262] }, front: <><TuliKit /><MiniThermo at={[146, -398]} s={1} r={-80} /><Fist at={[142, -372]} skin={tuli.skin} /></> };
 const SOUP: Kit = { pose: { l: [-58, -222], le: [-138, -210], r: [58, -222], re: [138, -210] }, front: <><MaKit /><Shawl /><Soup at={[0, -226]} s={0.8} /><Fist at={[-62, -222]} skin={ma.skin} /><Fist at={[62, -222]} skin={ma.skin} /></> };
 const STIR: Kit = { pose: { l: [-112, -176], r: [152, -318], re: [156, -236] }, front: <><MaKit /><Shawl /><Khunti at={[152, -298]} r={184} s={0.9} /><Fist at={[152, -318]} skin={ma.skin} /><Fist at={[-112, -160]} skin={ma.skin} /></> };
 
 /* ---------- 1. people ---------- */
 type Item = { look: Look; name: string; note: string; bg: string; back?: React.ReactNode; over?: React.ReactNode } & Partial<CharProps>;
 const PEOPLE: Item[] = [
-  { look: biltu, name: "বিল্টু", note: "উইলের খুদে মুহুরি", bg: "#d5efc0", s: 0.72, face: "smile", ...WRITE },
-  { look: biltu, name: "বিল্টু", note: "জগ ভেঙে বকার অপেক্ষায়", bg: "#d5efc0", s: 0.72, face: "sleepy", mouth: 0.2, ...EARS, over: <BrokenJug at={[90, 450]} s={0.5} /> },
-  { look: biltu, name: "বিল্টু", note: "“কোলবালিশেরও জ্বর!”", bg: "#d5efc0", s: 0.72, face: "shock", ...SHOWS },
+  { look: tuli, name: "তুলি", note: "উইলের খুদে মুহুরি", bg: "#d5efc0", s: 0.72, face: "smile", ...WRITE },
+  { look: tuli, name: "তুলি", note: "জগ ভেঙে বকার অপেক্ষায়", bg: "#d5efc0", s: 0.72, face: "sleepy", mouth: 0.2, ...EARS, over: <BrokenJug at={[90, 450]} s={0.5} /> },
+  { look: tuli, name: "তুলি", note: "“কোলবালিশেরও জ্বর!”", bg: "#d5efc0", s: 0.72, face: "shock", ...SHOWS },
   { look: baba, name: "বাবা", note: "“আমি উইল লিখব!”", bg: "#bfe6f5", face: "sad", mouth: 0.5, pose: { l: [-44, -228], le: [-132, -220], r: [138, -470], re: [172, -330] }, front: <><SickKit /><path d="M138 -490 L146 -540" stroke={INK} strokeWidth={34} strokeLinecap="round" /><path d="M138 -490 L146 -540" stroke={baba.skin} strokeWidth={20} strokeLinecap="round" /></>, over: <Kathas y={270} x={168} w={330} h={260} /> },
   { look: baba, name: "বাবা", note: "এক হাঁচিতেই মাপতে বসা", bg: "#bfe6f5", face: "shock", gaze: -1, pose: { l: [-90, -250], le: [-150, -226], r: [112, -170] }, front: <><MiniThermo at={[-116, -276]} s={0.95} r={16} /><Fist at={[-84, -250]} skin={baba.skin} /></> },
   { look: baba, name: "বাবা", note: "“মুখে একদম রুচি নাই!”", bg: "#bfe6f5", face: "sad", mouth: 0.8, pose: POSES.hold, front: <><SickKit /><Khichuri at={[0, -216]} s={0.72} /><Fist at={[-66, -212]} skin={baba.skin} /><Fist at={[66, -212]} skin={baba.skin} /></>, over: <><Khichuri at={[82, 452]} s={0.5} empty /><Khichuri at={[82, 440]} s={0.5} empty /></> },
@@ -66,7 +66,7 @@ const Hook: React.FC = () => (
     <Cut id="jh" y={1500}><Char look={baba} x={520} y={1652} s={1.32} frame={30} seed={2} face="sad" mouth={0.6} gaze={1} pose={{ l: [-60, -190], r: [168, -452], re: [176, -330] }} front={<><SickKit /><path d="M174 -474 L182 -528" stroke={INK} strokeWidth={34} strokeLinecap="round" /><path d="M174 -474 L182 -528" stroke={baba.skin} strokeWidth={20} strokeLinecap="round" /></>} /></Cut>
     <Kathas y={1250} w={900} h={450} />
     <Thermo at={[300, 1560]} s={1.2} r={-9} />
-    <Char look={biltu} x={850} y={1840} s={1.2} frame={30} seed={1} face="shock" gaze={-1} {...WRITE} />
+    <Char look={tuli} x={850} y={1840} s={1.2} frame={30} seed={1} face="shock" gaze={-1} {...WRITE} />
     <Title />
   </g>
 );
@@ -80,7 +80,7 @@ const Evening: React.FC = () => (
     <Sit id="je" look={baba} x={210} y={1530} s={1.24} seed={2} w={82} cloth={baba.legs} feet={baba.skin} face="shock" gaze={1} pose={POSES.down} front={<SickKit />} />
     <Bolster at={[512, 1470]} s={1.7} />
     <Kathas y={1370} x={362} w={640} h={330} />
-    <Char look={biltu} x={850} y={1790} s={1.38} frame={30} seed={1} face="shock" gaze={-1} pose={{ l: [-150, -400], le: [-158, -280], r: [150, -300], re: [130, -215] }} front={<><BiltuKit /><Fist at={[-150, -400]} skin={biltu.skin} /></>} />
+    <Char look={tuli} x={850} y={1790} s={1.38} frame={30} seed={1} face="shock" gaze={-1} pose={{ l: [-150, -400], le: [-158, -280], r: [150, -300], re: [130, -215] }} front={<><TuliKit /><Fist at={[-150, -400]} skin={tuli.skin} /></>} />
     <Thermo at={[540, 560]} s={2.1} r={-5} />
   </g>
 );
@@ -93,8 +93,8 @@ const Stove: React.FC = () => (
     <Char look={ma} x={664} y={1690} s={1.5} frame={30} seed={3} face="sleepy" tilt={-9} {...STIR} />
     <g {...J}><ellipse cx={612} cy={1086} rx={27} ry={16} fill="#f0605f" opacity={0.55} stroke="none" /><ellipse cx={742} cy={1072} rx={27} ry={16} fill="#f0605f" opacity={0.55} stroke="none" /></g>
     <g {...J} transform="translate(0 64)"><path d="M790 1560 V1790 M1040 1560 V1790" strokeWidth={42} /><path d="M790 1560 V1790 M1040 1560 V1790" stroke="#a8683a" strokeWidth={26} /><rect x={740} y={1530} width={400} height={46} rx={10} fill="#c98a4a" strokeWidth={9} /><rect x={790} y={1486} width={270} height={44} rx={8} fill="#5b5f6e" strokeWidth={8} /><path d="M850 1484 q-8 -26 12 -40 q8 18 22 -4 q18 14 26 -6 q14 18 26 6 q20 18 8 44Z" fill="#ffa22e" strokeWidth={6} /><path d="M786 1260 H1074 L1050 1424 Q930 1456 810 1424Z" fill="#c9ced8" strokeWidth={10} /><path d="M786 1284 h-44 M1074 1284 h44" strokeWidth={22} /><path d="M826 1300 L838 1392" stroke="#fff" strokeWidth={13} /></g>
-    <Char look={biltu} x={404} y={1800} s={1.2} frame={30} seed={1} face="shock" gaze={1} pose={{ l: [-112, -170], r: [106, -270], re: [130, -230] }} front={<BiltuKit />} />
-    <Fist at={[506, 1452]} skin={ma.skin} r={34} /><Fist at={[532, 1476]} skin={biltu.skin} r={28} />
+    <Char look={tuli} x={404} y={1800} s={1.2} frame={30} seed={1} face="shock" gaze={1} pose={{ l: [-112, -170], r: [106, -270], re: [130, -230] }} front={<TuliKit />} />
+    <Fist at={[506, 1452]} skin={ma.skin} r={34} /><Fist at={[532, 1476]} skin={tuli.skin} r={28} />
   </g>
 );
 const Morning: React.FC = () => (
@@ -105,7 +105,7 @@ const Morning: React.FC = () => (
     <g {...J}><path d="M120 1110 Q190 1040 270 1090 T440 1106 V1130 H110Z" fill="#fff" strokeWidth={7} /><path d="M400 1146 q-6 90 14 130 q22 -30 14 -130Z M300 1146 q-4 60 12 84 q14 -30 10 -84Z" fill="#f2a03c" strokeWidth={6} /></g>
     <Char look={ma} x={820} y={1720} s={1.46} frame={30} seed={3} face="angry" mouth={1} gaze={-1} pose={POSES.hips} front={<MaKit />} />
     <Char look={baba} x={236} y={1590} s={1.3} frame={30} seed={2} face="happy" mouth={0.9} tilt={8} stride={14} pose={{ l: [-160, -430], le: [-156, -300], r: [150, -250], re: [150, -300] }} />
-    <Char look={biltu} x={412} y={1660} s={1.08} frame={30} seed={1} face="happy" mouth={0.9} stride={16} pose={{ l: [-118, -250], le: [-120, -290], r: [128, -430], re: [150, -300] }} front={<BiltuKit />} />
+    <Char look={tuli} x={412} y={1660} s={1.08} frame={30} seed={1} face="happy" mouth={0.9} stride={16} pose={{ l: [-118, -250], le: [-120, -290], r: [128, -430], re: [150, -300] }} front={<TuliKit />} />
     <g {...J} fill="none"><path d="M120 1690 q50 30 110 6 M380 1748 q40 26 96 4" strokeWidth={10} /></g>
   </g>
 );

@@ -7,33 +7,31 @@ import numpy as np
 SR = 44100
 TEMPO = 0.91  # v2: everybody speaks a little slower, same pitch
 HERE = Path(__file__).parent
-# starts of the lines in each take. T = বিল্টু, B = বাবা, M = মা, R = রনির আম্মু
+# starts of the lines in each take. T = তুলি, B = বাবা, M = মা, R = রনির আম্মু
 STARTS = {
-    "T": ("biltu", [0.14, 5.40, 9.33, 12.22, 14.38, 16.77, 19.65, 22.54, 24.85, 31.13, 33.73, 35.28]),
-    "B": ("baba", [0.14, 3.14, 6.38, 9.26, 11.82, 14.30, 18.45, 20.62, 23.27, 26.54, 29.83, 32.07, 35.11, 36.43, 38.48]),
+    "T": ("tuli", [0.14, 5.71, 9.62, 12.56, 14.76, 17.08, 20.28, 23.16, 25.48, 31.88, 34.66, 36.56]),
+    "B": ("baba", [0.84, 3.14, 6.38, 9.26, 11.82, 14.30, 18.45, 20.62, 23.27, 26.54, 29.83, 32.07, 35.11, 36.43, 38.48]),
     "M": ("ma", [0.2, 3.02, 5.33, 8.14, 11.51, 13.28]),
     "R": ("ronir_ma", [0.14, 3.1, 5.84]),
 }
 LINES = {f"{k}{i + 1}": (n, ts[i], ts[i + 1]) for k, (n, ts) in STARTS.items() for i in range(len(ts) - 1)}
-FX = {
-    "biltu": ("biltu", f"rubberband=pitch={2 ** (1 / 12):.4f}:pitchq=quality"),  # Rimjhim raised 1 semitone: lower than মিতু, so he sounds like a boy
-}
+FX = {}
 # numbers are pauses in seconds: every event finishes, then a breath, then the next one
 ORDER = ["B1", 1.2, "T1", 2.6,  # hook
          "B2", 2.0, "B3", 1.4, "M1", 1.4, "T2", 2.7,  # morning, the sneeze
-         "B4", 2.0, "B5", 1.4, "T3", 1.5, "B6", 3.0,  # the will
-         "R1", 0.9, "B7", 1.1, "R2", 2.9,  # noon, the visitor
+         "B4", 3.0, "B5", 1.4, "T3", 1.5, "B6", 3.0,  # the will
+         "R1", 0.9, "B7", 1.1, "R2", 3.6,  # noon, the visitor
          "B8", 1.2, "T4", 3.2,  # three plates
          "M2", 1.5, "T5", 1.2, "B9", 3.3,  # the jug
-         "T6", 1.2, "B10", 2.1, "B11", 1.4, "T7", 4.9,  # dusk, the bolster; then the silent flashback
+         "T6", 1.2, "B10", 2.1, "B11", 1.4, "T7", 7.5,  # dusk, the bolster; then the silent flashback
          "T8", 1.2, "M3", 2.7, "T9", 3.6,  # the kitchen, the night
          "M4", 1.5, "T10", 0.9, "B12", 2.7, "B13", 0.8, "M5", 1.6, "B14", 1.0, "T11", 1.4]  # next day
 DROPPED = set()
 # extra silence inside a line, before the word at this second of the take
-BREAK = {"B1": [(0.80, 0.25), (1.78, 0.35)], "T1": [(2.24, 0.4)], "B2": [(5.0, 0.5)], "B3": [(7.8, 0.35)], "M1": [(1.32, 0.3)], "T2": [(6.84, 0.25), (8.46, 0.35)],
-         "B4": [(10.2, 0.4)], "B5": [(13.22, 0.5)], "B6": [(17.06, 0.5)], "B7": [(19.32, 0.3)], "R2": [(4.58, 0.3)], "M2": [(3.94, 0.4)], "T5": [(15.18, 0.4)],
-         "B9": [(24.52, 0.45)], "T6": [(17.42, 0.35)], "B10": [(27.5, 0.4)], "B11": [(30.86, 0.45)], "T7": [(21.58, 0.5)], "T8": [(23.14, 0.3)], "M3": [(6.18, 0.4)],
-         "T9": [(26.06, 0.3), (27.9, 0.6)], "M4": [(9.21, 0.15), (10.27, 0.35)], "T10": [(31.9, 0.3)], "B12": [(33.08, 0.4)]}
+BREAK = {"B1": [(1.78, 0.35)], "T1": [(2.40, 0.4)], "B2": [(5.0, 0.5)], "B3": [(7.8, 0.35)], "M1": [(1.32, 0.3)], "T2": [(7.24, 0.25), (8.92, 0.35)],
+         "B4": [(10.2, 0.4)], "B5": [(13.22, 0.5)], "B6": [(17.06, 0.5)], "B7": [(19.32, 0.3)], "R2": [(4.58, 0.3)], "M2": [(3.94, 0.4)], "T5": [(15.86, 0.4)],
+         "B9": [(24.52, 0.45)], "T6": [(17.90, 0.35)], "B10": [(27.5, 0.4)], "B11": [(30.86, 0.45)], "T7": [(22.38, 0.5)], "T8": [(23.80, 0.3)], "M3": [(6.18, 0.4)],
+         "T9": [(26.78, 0.3), (28.70, 0.6)], "M4": [(9.21, 0.15), (10.27, 0.35)], "T10": [(32.88, 0.3)], "B12": [(33.08, 0.4)]}
 assert sorted([x for x in ORDER if isinstance(x, str)] + list(DROPPED)) == sorted(LINES)
 
 def load(n):
@@ -62,7 +60,7 @@ def cut(k):
     env = np.flatnonzero(np.abs(x) > 0.01)
     i, j = max(env[0] - int(0.04 * SR), 0), min(env[-1] + int(0.10 * SR), len(x))
     edge = [np.sqrt((x[p:p + 441] ** 2).mean()) for p in (i, max(j - 441, 0))]  # should be near zero: no clipped word
-    x = x[i:j] * np.clip(0.12 / level(x[i:j]), 0.6, 1.8); s += i / SR; f = int(0.012 * SR)
+    x = x[i:j] * np.clip(0.12 / level(x[i:j]), 0.6, 3.6); s += i / SR; f = int(0.012 * SR)
     at = [0] + [int((quiet(a, b / TEMPO) - s) * SR) for b, d in BREAK.get(k, []) if d] + [len(x)]
     gaps = [0] + [d for _, d in BREAK.get(k, []) if d]
     y, m, n = [], [], 0

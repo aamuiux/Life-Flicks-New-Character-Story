@@ -1,11 +1,11 @@
 ---
 name: babar-jor-story
-description: "\"বাবার একশো তিন জ্বর\": family story with the new boy বিল্টু instead of মিতু; script v2 + design sheets 2026-12-30, design accepted, voices made 2026-12-30, awaiting the voice verdict"
+description: "\"বাবার একশো তিন জ্বর\": family story with the new girl তুলি (first drawn as a boy, বিল্টু); script v2, design, voices, video v1 2026-12-30"
 metadata:
   type: project
 ---
 
-Script at `story/babar_jor/SCRIPT.md`, written when the user asked "new ekta golpo lekho" (2026-12-30). বাবা sneezes once, reads 103 and dictates his will; at dusk the bolster also reads 103, because an unshaken glass thermometer keeps the last person's reading. The fever is মা's. 32 lines, existing voices for বাবা, মা, রনির আম্মু; বিল্টু needs a new boy voice.
+Script at `story/babar_jor/SCRIPT.md`, written when the user asked "new ekta golpo lekho" (2026-12-30). বাবা sneezes once, reads 103 and dictates his will; at dusk the bolster also reads 103, because an unshaken glass thermometer keeps the last person's reading. The fever is মা's. 32 lines, existing voices for বাবা, মা, রনির আম্মু; the narrator is a new child.
 
 **Why:** ordinary home life as in [[mayer-humki-story]], paced for [[slow-steady-pace]], level of [[story-writer-style]].
 
@@ -16,3 +16,7 @@ Script at `story/babar_jor/SCRIPT.md`, written when the user asked "new ekta gol
 **Design (2026-12-30):** `src/videos/jor/{chars,Sheet}.tsx` (BiltuKit, SickKit, Shawl, Thermo, Bolster, Will, HoleUmbrella, CashShoe, PeelPlate, Kathas); JorSheet2 holds four full 1080x1920 key frames to reuse. Sheets: `node story/babar_jor/sheets.mjs [1 2 3]` -> `out/jor/`. Voices only on the user's word.
 
 **Voices (2026-12-30, "ভয়েস তৈরি করো" accepts the design; one eleven_v4 take each, 671 credits, awaiting verdict):** বিল্টু = Rimjhim 8e81Dm4CldjBZSlArGoT raised 1 semitone (at +2 he was as high as মিতু; ElevenLabs has no Bengali child voice), বাবা = Sabbir, মা = Farzana, রনির আম্মু = Shirin. Flows: kYjhU9CI9Odpn01mNY5F, CjEYZtKb7l1O6yw0IB3s, NOhxd8q58bHmr8EwqlJx, TPyizOpAzSfkwilWY81E (word times come from their run status). `story/babar_jor/assemble_vo.py` lays out 32 lines (T1-T11, B1-B14, M1-M5, R1-R2) in 2:44 with scene gaps, room for opening hits and outro. The 5 s gap after T7 is for the silent flashback. Whisper is no use for checking Bengali here: slow and wrong.
+
+**তুলি instead of বিল্টু (2026-12-30):** the user rejected বিল্টু's voice (a raised female voice "sounds like a girl"), picked a girl's voice from their own ElevenLabs account and said to put in another girl, not মিতু, with a different dress. তুলি: two ponytails with yellow bows, straight fringe, teal dotted frock, white collar, yellow sash (`LOOK.tuli`, TuliKit). One eleven_v4 take, 245 credits, no pitch change. **Why:** voice and face must match. **How to apply:** never make a boy from a woman's voice. The voice is a private one: do not write in the public repo whose it is, its name or its id; the raw take `story/babar_jor/vo/tuli.mp3` is git-ignored, so a new PC has only the joined `vo_full.wav`.
+
+**Video (2026-12-30):** 42 shots, 2:55, `src/videos/jor/Video.tsx`, `story/babar_jor/build.py`. A new T take needs STARTS and BREAK in assemble_vo.py and the ("T..", second) marks in build.py redone.

@@ -35,7 +35,7 @@ M = {k: round(when(l, s), 2) for k, (l, s) in {
     "uil": ("B1", 1.84), "othocho": ("T1", 2.48), "dekhi": ("B2", 5.04), "shesh": ("B3", 7.84), "soup": ("M1", 1.36), "bokol": ("T2", 7.28), "bah": ("T2", 8.93),
     "chata": ("B4", 10.24), "tormayer": ("B5", 13.24), "taka": ("B6", 16.2), "setao": ("B6", 17.08), "mama": ("B7", 19.36), "oikotha": ("R2", 4.6),
     "muche": ("M2", 3.96), "bollo": ("T5", 15.88), "tahole": ("B9", 24.53), "kol": ("T6", 17.92), "najhakale": ("B10", 27.52), "amar": ("B11", 30.88), "kar": ("T7", 22.4),
-    "hat": ("T8", 24.12), "tor": ("M3", 6.2), "asole": ("T9", 28.72), "ke": ("M4", 10.29), "aha": ("B12", 33.12), "hacho": ("B14", 37.76),
+    "hat": ("T8", 24.12), "tor": ("M3", 6.2), "asole": ("T9", 28.72), "goru": ("M4", 9.36), "ke": ("M4", 10.29), "aha": ("B12", 33.12), "hacho": ("B14", 37.76),
 }.items()}
 def mark(k, x): M[k] = round(x, 2)
 mark("close", E("B1") + 0.35)                                   # title leaves, the clerk speaks
@@ -69,6 +69,7 @@ BIG = [
     ("অবস্থা *শেষ!*", M["tahole"] + 0.9, E("B9") + 0.6, False, 170),
     ("নতুন *রোগী!*", M["bolster"] + 0.0, E("T6") + 0.35, False, 165),
     ("*কার...?*", M["kar"] + 0.05, M["fb1"] - 0.1, True, 230),
+    ("*গরুর হাট!*", M["goru"], E("M4") + 0.1, False, 190),
     ("বকা *ফিরে এসেছে!*", L("T10") + 0.5, M["shanti"] - 0.1, False, 125),
     ("উইল *কার্যকর!*", M["mauil"] + 0.5, M["abar"] - 0.1, False, 150),
 ]
@@ -281,6 +282,7 @@ add(tictoc(0.9), M["sofa"], 0.6); add(boing(), E("B13") + 0.1, 0.3); add(stamp()
 add(suck(), M["hacho"] - 0.36, 0.4); add(achoo(), M["hacho"] - 0.33, 0.9); add(pop(), M["ready"] + 0.05, 0.9); add(rustle(0.3), M["ready"] + 0.1, 0.7)
 add(ding(), M["loop"] + 0.15, 0.5); add(thug(), END - 0.45, 0.6, sting)
 for x in BIG: add(pop(), x[1], 0.3)
+add(pop(), M["dupur"] + 0.55, 0.3)
 
 # ---------- music ----------
 def note(m, d, k, h2=0.4):

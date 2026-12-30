@@ -56,6 +56,14 @@ const Sit = (t: number, who: Who, { sink = 0, ...p }: AP & { s: number; sink?: n
 );
 const Fist: React.FC<{ at: P; who?: Who; r?: number }> = ({ at, who = "ma", r = 23 }) => <circle cx={at[0]} cy={at[1]} r={r} fill={LOOK[who].skin} stroke={INK} strokeWidth={7} />;
 const Finger: React.FC<{ from: P; to: P; who: Who }> = ({ from, to, who }) => { const d = `M${from[0]} ${from[1]} L${to[0]} ${to[1]}`; return <g {...J}><path d={d} strokeWidth={34} /><path d={d} stroke={LOOK[who].skin} strokeWidth={20} /></g>; };
+/** a fist with the first finger up, drawn as one hand: curled fingers and the thumb across them */
+const PointHand: React.FC<{ at: P; who: Who; r?: number; s?: number }> = ({ at, who, r = 0, s = 1 }) => (
+  <g {...J} transform={`translate(${at[0]} ${at[1]}) rotate(${r}) scale(${s})`}>
+    <path d="M-27 6 Q-29 -12 -21 -22 L-19 -62 Q-18 -76 -7 -76 Q5 -76 5 -62 L5 -29 Q14 -34 20 -26 Q30 -25 30 -12 Q33 28 3 30 Q-24 30 -27 6Z" fill={LOOK[who].skin} strokeWidth={7} />
+    <path d="M5 -28 V-10 M18 -26 V-10" fill="none" strokeWidth={5} />
+    <path d="M-24 8 Q-14 -8 8 -5 Q19 -3 17 6 Q14 13 2 11" fill={LOOK[who].skin} strokeWidth={6} />
+  </g>
+);
 const Burst: React.FC<{ a: string; b: string; t: number; cy?: number }> = ({ a, b, t, cy = 1250 }) => <Sunburst a={a} b={b} frame={t * FPS} cy={cy} />;
 const Tint: React.FC<{ c: string; o: number }> = ({ c, o }) => <rect x={-600} y={-600} width={2300} height={3200} fill={c} opacity={o} />;
 
@@ -67,7 +75,6 @@ const EARS: Pose = { l: [-104, -424], le: [-186, -330], r: [104, -424], re: [186
 const FREEZE: Pose = { l: [-150, -300], le: [-128, -220], r: [150, -300], re: [128, -220] };
 const SOUP: Kit = { pose: { l: [-58, -222], le: [-138, -210], r: [58, -222], re: [138, -210] }, front: <><Shawl /><Soup at={[0, -226]} s={0.8} /><Fist at={[-62, -222]} /><Fist at={[62, -222]} /></> };
 const Blush = <g transform="translate(0 -428)"><ellipse cx={-46} cy={30} rx={18} ry={11} fill="#f0605f" opacity={0.55} /><ellipse cx={46} cy={30} rx={18} ry={11} fill="#f0605f" opacity={0.55} /></g>;
-const Flour = <g transform="translate(0 -428)"><ellipse cx={-50} cy={26} rx={22} ry={14} fill="#fff" /><ellipse cx={34} cy={-38} rx={20} ry={12} fill="#fff" /></g>;
 const cough = (t: number) => wave(t, 38, 1.6);
 
 /* ---------- sets ---------- */
@@ -99,7 +106,7 @@ const HookTitle: React.FC<{ t: number }> = ({ t }) => {
   const row = (y: number, size: number, c: string, i: number, k: number, s: string) => <div style={{ position: "absolute", left: 540, top: y, transform: `translate(-50%,-50%) scale(${q(i, k)})`, fontSize: size, fontWeight: 700, lineHeight: 1.2, whiteSpace: "nowrap", ...outlined(c, 28) }}>{s}</div>;
   return <div style={{ position: "absolute", inset: 0 }}><div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 900, background: "linear-gradient(#000b, #0007 60%, transparent)" }} />{row(180, 150, "#fff", 0, 0.12, "বাবার")}{row(385, 220, "#ffe14a", 1, 0.12, "একশো তিন")}{row(630, 230, "#ff6a5e", 2, 0.2, "জ্বর!")}</div>;
 };
-const point = (t: number): Partial<AP> => { const y = wave(t, 31, 7); return { pose: { l: [-60, -190], r: [168, -452 + y], re: [176, -330] }, front: <Finger from={[174, -474 + y]} to={[182, -528 + y]} who="baba" /> }; };
+const point = (t: number): Partial<AP> => { const y = wave(t, 31, 7); return { pose: { l: [-60, -190], r: [168, -452 + y], re: [176, -330] }, front: <PointHand at={[168, -452 + y]} r={6} who="baba" /> }; };
 const hook = (t: number): Shot => {
   const k = HITS.reduce((s, h, i) => (t >= h ? s + [0.6, 0.7, 1.2][i] * Math.exp(-(t - h) * 9) : s), 0);
   return {
@@ -116,7 +123,7 @@ const oneSneeze = (t: number): Shot => {
     world: (
       <g><Burst a="#e58a2f" b="#f09c45" t={t} />
         <g transform={`translate(${330 + wave(t, 60, 14 * z)} 560) scale(${pop(t, a + 0.15)})`}><circle r={262} fill="#fffdf6" stroke={INK} strokeWidth={11} /><clipPath id="sn"><circle r={240} /></clipPath><g clipPath="url(#sn)"><rect x={-250} y={-250} width={500} height={500} fill="#bfe6f5" />{A(t, "baba", { x: 0, y: 570, s: 1.35, open: z > 0.2 ? 1 : 0.1, face: z > 0.2 ? "sleepy" : "flat", tilt: 12 * z, pose: POSES.down })}</g>{z > 0.05 && [0, 1, 2, 3, 4].map((i) => <circle key={i} cx={70 + (1 - z) * 260} cy={60 + (i - 2) * 60 * (1 - z)} r={15} fill="#dff4fb" stroke={INK} strokeWidth={5} opacity={z} />)}</g>
-        {A(t, "tuli", { x: 700, y: 1880, s: 2.0, face: "flat", gaze: -1, tilt: 4, pose: { l: [-168, -300], le: [-130, -215], r: [128, -430], re: [160, -300] }, front: <Finger from={[128, -448]} to={[130, -510]} who="tuli" /> })}
+        {A(t, "tuli", { x: 700, y: 1880, s: 2.0, face: "flat", gaze: -1, tilt: 4, pose: { l: [-168, -300], le: [-130, -215], r: [128, -430], re: [160, -300] }, front: <PointHand at={[128, -430]} r={3} s={0.9} who="tuli" /> })}
       </g>
     ),
   };
@@ -305,15 +312,15 @@ const night = (t: number): Shot => ({ cam: push({ x: 540, y: 1000, z: 1.02 }, t,
 const nightClose = (t: number): Shot => ({ cam: push({ x: 600, y: 1130, z: 1.4 }, t, M.asole - 0.1, M.porer, 0.06), world: nightBed(t, true) });
 
 /* ---------- next day ---------- */
-const Mess: React.FC<{ t: number; stuck?: boolean }> = ({ t, stuck = true }) => <g><Kitchen frame={t * FPS} lids={false} stove={0.7} />{stuck && <Ruti at={[620, 360]} s={1.4} r={-12} />}<Ruti at={[980, 560]} s={1} r={24} /><Soup at={[985, 748]} s={0.8} r={14} /><Smoke x={860} y={960} d={0.3} t={t} /><Splats /></g>;
+const Mess: React.FC<{ t: number }> = ({ t }) => <g><Kitchen frame={t * FPS} lids={false} stove={0.7} /><Ruti at={[980, 560]} s={1} r={24} /><Soup at={[985, 748]} s={0.8} r={14} /><Smoke x={860} y={960} d={0.3} t={t} /><Splats /></g>;
 const cooks = (t: number): Shot => {
   const f = lin(t, M.porer + 0.75, M.porer + 1.25);
-  return { cam: push({ x: 540, y: 980, z: 1.03 }, t, M.porer, M.maesche, 0.04), world: <g><Mess t={t} stuck={false} />{A(t, "baba", { x: 330, y: 1700, s: 1.5, open: 0.2, face: f >= 1 ? "shock" : "sheepish", gaze: 1, tilt: wave(t, 5, 3), pose: { l: [-112, -190], r: [150, -330 + wave(t, 9, 30)], re: [160, -240] }, front: <>{Flour}<Khunti at={[154, -362 + wave(t, 9, 30)]} r={10} /><Fist at={[150, -330 + wave(t, 9, 30)]} who="baba" /></> })}{A(t, "tuli", { x: 790, y: 1760, s: 1.4, open: 0, face: f >= 1 ? "flat" : "happy", gaze: f >= 1 ? 0 : -1, pose: { l: [-150, -300], r: [150, -300], le: [-140, -220], re: [140, -220] }, front: Flour })}<Ruti at={[790, 350 + 740 * f * f]} s={1.35} r={-12 + 14 * f} /><Table y={1640} x={540} w={1240} /><Pot x={330} y={1636} s={1.05} burnt /><Ruti at={[620, 1610]} s={1.2} /></g> };
+  return { cam: push({ x: 540, y: 980, z: 1.03 }, t, M.porer, M.maesche, 0.04), world: <g><Mess t={t} />{A(t, "baba", { x: 330, y: 1700, s: 1.5, open: 0.2, face: f >= 1 ? "shock" : "sheepish", gaze: 1, tilt: wave(t, 5, 3), pose: { l: [-112, -190], r: [150, -330 + wave(t, 9, 30)], re: [160, -240] }, front: <><Khunti at={[154, -362 + wave(t, 9, 30)]} r={10} /><Fist at={[150, -330 + wave(t, 9, 30)]} who="baba" /></> })}{A(t, "tuli", { x: 790, y: 1760, s: 1.4, open: 0, face: f >= 1 ? "flat" : "happy", gaze: f >= 1 ? 0 : -1, pose: { l: [-150, -300], r: [150, -300], le: [-140, -220], re: [140, -220] } })}<Ruti at={[790, -160 + 1250 * f * f]} s={1.35} r={-12 + 14 * f} /><Table y={1640} x={540} w={1240} /><Pot x={330} y={1636} s={1.05} burnt /><Ruti at={[620, 1610]} s={1.2} /></g> };
 };
 const scold = (t: number): Shot => { const m = mouthOf(t, "ma"); return { cam: { x: 540 + wave(t, 60, 5 * m), y: 960, z: 1 + 0.05 * lin(t, M.maesche, M.ke) }, world: <g><Mess t={t} />{A(t, "ma", { x: 540, y: 1820, s: 1.9 * (0.9 + 0.1 * pop(t, M.maesche)), face: "angry", gaze: t > L("M4") + 1.5 ? 1 : -1, tilt: wave(t, 5, 3), pose: POSES.hips })}</g> }; };
-const caught = (t: number): Shot => { const d = ramp(t, LE("M4") + 0.2, LE("M4") + 0.9); return { cam: push({ x: 540, y: 980, z: 1.04 }, t, M.ke - 0.15, M.bokche, 0.05), world: <g><Mess t={t} />{A(t, "ma", { x: 820, y: 1720, s: 1.5, face: "angry", gaze: -1, pose: POSES.hips })}{A(t, "baba", { x: 200, y: 1650, s: 1.36, open: 0.4 * d, face: d > 0.5 ? "happy" : "shock", gaze: d > 0.5 ? 0 : 1, pose: FREEZE, front: Flour })}{A(t, "tuli", { x: 440, y: 1770, s: 1.24, open: 0, face: d > 0.5 ? "happy" : "shock", gaze: d > 0.5 ? -1 : 1, pose: FREEZE, front: Flour })}</g> }; };
-const joy = (t: number): Shot => { const h = hop(t - M.bokche, 7.4, 90); return { cam: FULL, world: <g><Burst a="#e0982a" b="#eaa73e" t={t} />{A(t, "baba", { x: 350, y: 1830 - h, s: 1.7, open: hop(t, 9, 0.8), face: "happy", tilt: 7, stride: 12, pose: { l: [-160, -430], le: [-160, -300], r: [140, -250], re: [150, -300] }, front: Flour })}{A(t, "tuli", { x: 730, y: 1850 - h, s: 1.6, face: "happy", tilt: -6, stride: 14, pose: { l: [-140, -260], le: [-130, -300], r: [150, -440], re: [160, -310] }, front: Flour })}</g> }; };
-const bliss = (t: number): Shot => ({ cam: push({ x: 500, y: 980, z: 1.06 }, t, M.shanti, M.sofa, 0.06), world: <g><Mess t={t} />{A(t, "ma", { x: 840, y: 1660, s: 1.42, open: hop(t, 10, 0.9), face: "angry", gaze: -1, tilt: wave(t, 7, 4), pose: { l: [-66, -200], le: [-158, -232], r: [150, -380 + wave(t, 10, 26)], re: [170, -270] }, front: <><Khunti at={[152, -412 + wave(t, 10, 26)]} r={6} /><Fist at={[150, -380 + wave(t, 10, 26)]} /></> })}{A(t, "baba", { x: 380, y: 1840, s: 1.85, face: "happy", tilt: 8 + wave(t, 2.4, 4), pose: t > M.aha - 0.2 ? { l: [-30, -262], le: [-138, -216], r: [24, -248], re: [138, -216] } : { l: [-112, -170], r: [104, -420], re: [178, -320] }, front: Flour })}</g> });
+const caught = (t: number): Shot => { const d = ramp(t, LE("M4") + 0.2, LE("M4") + 0.9); return { cam: push({ x: 540, y: 980, z: 1.04 }, t, M.ke - 0.15, M.bokche, 0.05), world: <g><Mess t={t} />{A(t, "ma", { x: 820, y: 1720, s: 1.5, face: "angry", gaze: -1, pose: POSES.hips })}{A(t, "baba", { x: 200, y: 1650, s: 1.36, open: 0.4 * d, face: d > 0.5 ? "happy" : "shock", gaze: d > 0.5 ? 0 : 1, pose: FREEZE })}{A(t, "tuli", { x: 440, y: 1770, s: 1.24, open: 0, face: d > 0.5 ? "happy" : "shock", gaze: d > 0.5 ? -1 : 1, pose: FREEZE })}</g> }; };
+const joy = (t: number): Shot => { const h = hop(t - M.bokche, 7.4, 90); return { cam: FULL, world: <g><Burst a="#e0982a" b="#eaa73e" t={t} />{A(t, "baba", { x: 350, y: 1830 - h, s: 1.7, open: hop(t, 9, 0.8), face: "happy", tilt: 7, stride: 12, pose: { l: [-160, -430], le: [-160, -300], r: [140, -250], re: [150, -300] } })}{A(t, "tuli", { x: 730, y: 1850 - h, s: 1.6, face: "happy", tilt: -6, stride: 14, pose: { l: [-140, -260], le: [-130, -300], r: [150, -440], re: [160, -310] } })}</g> }; };
+const bliss = (t: number): Shot => ({ cam: push({ x: 500, y: 980, z: 1.06 }, t, M.shanti, M.sofa, 0.06), world: <g><Mess t={t} />{A(t, "ma", { x: 840, y: 1660, s: 1.42, open: hop(t, 10, 0.9), face: "angry", gaze: -1, tilt: wave(t, 7, 4), pose: { l: [-66, -200], le: [-158, -232], r: [150, -380 + wave(t, 10, 26)], re: [170, -270] }, front: <><Khunti at={[152, -412 + wave(t, 10, 26)]} r={6} /><Fist at={[150, -380 + wave(t, 10, 26)]} /></> })}{A(t, "baba", { x: 380, y: 1840, s: 1.85, face: "happy", tilt: 8 + wave(t, 2.4, 4), pose: t > M.aha - 0.2 ? { l: [-30, -262], le: [-138, -216], r: [24, -248], re: [138, -216] } : { l: [-112, -170], r: [104, -420], re: [178, -320] } })}</g> });
 
 /* ---------- the will is in force ---------- */
 const Cash: React.FC<{ at: P; s?: number }> = ({ at, s = 0.6 }) => <g><Taka1000 at={[at[0] - 14, at[1]]} r={-30} s={s} /><Taka1000 at={[at[0] + 14, at[1] - 6]} r={-8} s={s} /></g>;
@@ -363,14 +370,29 @@ function outlined(fill: string, stroke: number): React.CSSProperties {
 const BigWords: React.FC<{ t: number }> = ({ t }) => {
   const w = timing.big.find((b) => t >= b.a && t < b.b);
   if (!w) return null;
+  const up = w.a === M.goru ? 165 : 0; // above the kitchen window
   const s = pop(t, w.a - 0.03, w.soft ? 14 : 9), shake = Math.sin((t - w.a) * 55) * 12 * Math.exp(-(t - w.a) * 6);
   return (
     <>
-      <div style={{ position: "absolute", left: 0, top: 130, width: 1080, height: 520, opacity: 0.55, background: "radial-gradient(ellipse 60% 50% at 50% 50%, #0b0f2499 0%, #0b0f2444 55%, transparent 80%)" }} />
-      <div style={{ position: "absolute", top: 375, left: 10, width: 1060, textAlign: "center", whiteSpace: "pre-line", fontSize: w.size, lineHeight: 1.18, fontWeight: 700, transform: `translate(${shake}px, -50%) rotate(-3deg) scale(${interpolate(s, [0, 1], [1.3, 1])})`, ...outlined("#fff", 26) }}>
+      <div style={{ position: "absolute", left: 0, top: 130 - up, width: 1080, height: 520, opacity: 0.55, background: "radial-gradient(ellipse 60% 50% at 50% 50%, #0b0f2499 0%, #0b0f2444 55%, transparent 80%)" }} />
+      <div style={{ position: "absolute", top: 375 - up, left: 10, width: 1060, textAlign: "center", whiteSpace: "pre-line", fontSize: w.size, lineHeight: 1.18, fontWeight: 700, transform: `translate(${shake}px, -50%) rotate(-3deg) scale(${interpolate(s, [0, 1], [1.3, 1])})`, ...outlined("#fff", 26) }}>
         {w.text.split(/(\*[^*]+\*)/).map((p, i) => <span key={i} style={p.startsWith("*") ? outlined("#ffd62e", 26) : undefined}>{p.replace(/\*/g, "")}</span>)}
       </div>
     </>
+  );
+};
+/** the visitor's name, once, over her head */
+const Visitor: React.FC<{ t: number }> = ({ t }) => {
+  const a = M.dupur + 0.55, b = M.khosa - 0.05;
+  if (t < a || t >= b) return null;
+  return (
+    <div style={{ position: "absolute", left: 800, top: 850, transform: `translate(-50%, -100%) scale(${pop(t, a, 11)})`, transformOrigin: "50% 100%" }}>
+      <div style={{ background: "#ffd62e", color: INK, border: `9px solid ${INK}`, borderRadius: 30, padding: "6px 34px 16px", textAlign: "center", whiteSpace: "nowrap", boxShadow: "0 12px 0 #0004", fontWeight: 700 }}>
+        <div style={{ fontSize: 78, lineHeight: 1.2 }}>রনির আম্মু</div>
+        <div style={{ fontSize: 46, lineHeight: 1.2 }}>রোগী দেখতে এসেছেন</div>
+      </div>
+      <svg width={70} height={50} style={{ position: "absolute", left: "58%", bottom: -42 }}><path d="M6 0 L40 42 L62 0" fill="#ffd62e" stroke={INK} strokeWidth={9} strokeLinejoin="round" /></svg>
+    </div>
   );
 };
 /** when we are, once per scene */
@@ -395,6 +417,7 @@ export const JorVideo: React.FC = () => {
       {over}
       <BigWords t={t} />
       <Sign t={t} />
+      <Visitor t={t} />
       {a0 > 0 && t - a0 < 0.08 && <AbsoluteFill style={{ background: "#fff", opacity: 0.18 * (1 - (t - a0) / 0.08) }} />}
       <Audio src={staticFile("jor/mix.wav")} />
     </AbsoluteFill>

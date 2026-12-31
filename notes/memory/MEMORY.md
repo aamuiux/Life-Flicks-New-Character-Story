@@ -28,4 +28,4 @@
 - [Mayer Kotha Ache (মায়ের ভয়ংকর একটা কথা আছে) story](mayer-kotha-ache-story.md) — user's idea: "তোর সাথে কথা আছে" starts a slide show of the day's deeds; script v3 2026-12-25 (real-life mother jokes, 30 lines) + design + voices; video v1 (2:49), thumbnail + SEO delivered 2026-12-25
 - [Kitchen (গোসলের আগে রান্না) video](kitchen-video.md) — covers cleaned 2026-12-25, "পর্ব ১" removed; the sandal covers still say "পর্ব ২"
 - [Babar Jor (বাবার একশো তিন জ্বর) story](babar-jor-story.md) — new girl তুলি (not মিতু; replaced the boy বিল্টু 2026-12-30, voice chosen by the user, keep its owner private); video v2 (2:55, six fixes) accepted, thumbnail + SEO delivered 2026-12-30; the 103 fever is really মা's, clues in pictures only
-- [Apon Bheve (আপন ভেবে বললাম) story](apon-bheve-story.md) — animal fable (whispering fox) in the mould of two reference videos the user sent; script + design accepted, voices 2027-01-01 (2:38) awaiting verdict
+- [Apon Bheve (আপন ভেবে বললাম) story](apon-bheve-story.md) — animal fable (whispering fox) in the mould of two reference videos the user sent; script, design + voices accepted; video v1 (2:44) 2027-01-01 awaiting verdict

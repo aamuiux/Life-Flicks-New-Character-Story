@@ -1,6 +1,6 @@
 ---
 name: apon-bheve-story
-description: "\"আপন ভেবে বললাম\": animal fable about a fox who spreads whispers; script v1 accepted, design accepted, voices 2027-01-01, awaiting verdict; written in the mould of two reference videos the user sent (mould described here)"
+description: "\"আপন ভেবে বললাম\": animal fable about a fox who spreads whispers; script v1 accepted, design accepted, voices accepted, video v1 (2:44) 2027-01-01, awaiting verdict; written in the mould of two reference videos the user sent (mould described here)"
 metadata:
   type: project
 ---
@@ -13,7 +13,7 @@ On 2026-12-31 the user sent two animal-fable reels as references, had me say wha
 
 **Design (2027-01-01):** the user said "koi kaj start kore daw", taken as the go-ahead for the design. New animal rig in `src/videos/apon/chars.tsx` (`Animal`, `FoxShadow`), yard, walls and lamps in `set.tsx`, sheets `AponSheet1-3` (`node story/apon_bheve/sheets.mjs`). Each animal has one mark: fox = maroon shawl, hen = blue dotted scarf, duck = green scarf (their chicks wear the same colours), goat = red gamchha, rabbit = purple waistcoat.
 
-**Voices (2027-01-01, "ভয়েস তৈরি করো" accepts the design; one eleven_v4 take each, about 685 credits, awaiting verdict):**
+**Voices (2027-01-01, "ভয়েস তৈরি করো" accepts the design; one eleven_v4 take each, about 685 credits, accepted by "ভিডিও শুরু করো"):**
 
 | Who | Voice | voice_id | Flow |
 |---|---|---|---|
@@ -26,3 +26,5 @@ On 2026-12-31 the user sent two animal-fable reels as references, had me say wha
 | হাঁসের ছানা | Rimjhim, raised (pitch 1.10) | 8e81Dm4CldjBZSlArGoT | c58raq91h8b28LLcXg4H |
 
 `story/apon_bheve/assemble_vo.py` lays the lines out in 2:38 (tempo 0.91, scene gaps); the two chicks' shared line is C3+D2 and C4+D3 played together. No spoken line for the duck.
+
+**Video v1 (2027-01-01, 2:44, 42 shots, awaiting verdict):** `src/videos/apon/Video.tsx` (`AponVideo`), sound and timing `story/apon_bheve/build.py`, test frames `stills.mjs`. Lamps go out one per vanished animal; the fox-shaped shadow sits behind the human whisperer; the end card loops into frame 0. In the trap scene the big texts sit higher so they do not cover the goat over the wall. Thumbnail + SEO only on the user's word.

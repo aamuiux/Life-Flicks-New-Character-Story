@@ -1,6 +1,6 @@
 ---
 name: pete-kotha-story
-description: "\"পেটে কে কথা বলে\": owl swollen by swallowed words, one night in a doctor's room, no narrator; script v1 accepted, design accepted, voices 2027-01-01, awaiting verdict"
+description: "\"পেটে কে কথা বলে\": owl swollen by swallowed words, one night in a doctor's room, no narrator; script v1 accepted, design accepted, voices used without complaint; video v1 (2:28) 2027-01-01, awaiting verdict"
 metadata:
   type: project
 ---
@@ -26,3 +26,5 @@ Dialogue only, one room, one night. Rule: spoken words go to the air, swallowed 
 | তোতা | Huzaifa, pitch 1.16 | weckp3he1bDk1N4Oy6I0 | 7c9QcqndFRleHf0HAnkK |
 
 `story/pete_kotha/assemble_vo.py` lays the 31 lines out in 2:22 (opening hit and end card add about 9 s). Long gaps are left for knocks, burps, the slap and the silent jokes; those sounds belong to the video step, they are not in `vo_full`. Word times: `vo/words.json`.
+
+**Video v1 (2027-01-01, "ভিডিও শুরু করো"):** `out/pete/পেটে কে কথা বলে.mp4`, 2:28, composition `PeteVideo` in `src/videos/pete/Video.tsx`, sound `story/pete_kotha/build.py` (belly knocks, burps, slap, tea, floating). Flying words show a small picture of what they are about (price tag, arrow, leaf, salt, coin, crossed ear), not text. Pronunciation was never machine-checked. Next, on the user's word: thumbnail + SEO.

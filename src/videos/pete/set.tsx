@@ -34,9 +34,9 @@ export const Clinic: React.FC<{ floor?: number; window?: P | null; shelf?: P | n
   </g>
 );
 /** the tree village at night: each hollow has a round window; lit = which are awake */
-export const Village: React.FC<{ lit?: boolean[] }> = ({ lit = [] }) => (
+export const Village: React.FC<{ lit?: boolean[]; faces?: React.ReactNode[] }> = ({ lit = [], faces = [] }) => (
   <g><defs><linearGradient id="ptn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#141a4e" /><stop offset="1" stopColor="#3b4a9c" /></linearGradient></defs><rect x={-300} y={-300} width={1700} height={2600} fill="url(#ptn)" />{[[90, 190], [300, 90], [520, 220], [760, 110], [980, 260], [420, 380]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={6} fill="#fff" />)}
-    {[[180, 0], [870, 1]].map(([x, i]) => <g key={x} {...J}><path d={`M${x - 190} 1980 Q${x - 130} 1100 ${x - 150} 460 H${x + 150} Q${x + 130} 1100 ${x + 190} 1980Z`} fill="#6b4030" strokeWidth={11} /><path d={`M${x - 330} 560 Q${x - 380} 330 ${x - 130} 300 Q${x} 150 ${x + 150} 300 Q${x + 380} 340 ${x + 320} 560 Q${x} 690 ${x - 330} 560Z`} fill={i ? "#24508a" : "#1f6a72"} strokeWidth={11} />{[820, 1240, 1660].map((y, j) => <Round key={y} at={[x, y]} s={0.56} id={`v${i}${j}`} lit={lit[i * 3 + j] ?? false} />)}</g>)}
+    {[[180, 0], [870, 1]].map(([x, i]) => <g key={x} {...J}><path d={`M${x - 190} 1980 Q${x - 130} 1100 ${x - 150} 460 H${x + 150} Q${x + 130} 1100 ${x + 190} 1980Z`} fill="#6b4030" strokeWidth={11} /><path d={`M${x - 330} 560 Q${x - 380} 330 ${x - 130} 300 Q${x} 150 ${x + 150} 300 Q${x + 380} 340 ${x + 320} 560 Q${x} 690 ${x - 330} 560Z`} fill={i ? "#24508a" : "#1f6a72"} strokeWidth={11} />{[820, 1240, 1660].map((y, j) => <Round key={y} at={[x, y]} s={0.56} id={`v${i}${j}`} lit={lit[i * 3 + j] ?? false}>{lit[i * 3 + j] && faces[i * 3 + j]}</Round>)}</g>)}
   </g>
 );
 export const Desert: React.FC = () => (

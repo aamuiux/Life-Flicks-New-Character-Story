@@ -58,14 +58,14 @@ export const Owl: React.FC<PalProps & { fat?: number; knocks?: Knock[]; words?: 
 
 /* ---------- a word that was swallowed, now alive ---------- */
 const BUB = "M-62 -34 Q-62 -52 -40 -52 H40 Q62 -52 62 -34 V16 Q62 34 40 34 H-8 L-34 62 L-32 34 H-40 Q-62 34 -62 16Z";
-export const Word: React.FC<{ at: P; s?: number; r?: number; c?: string; w?: number; gaze?: number; frame?: number; children: string }> = ({ at, s = 1, r = 0, c = "#fffaf0", w = 300, gaze = 0, frame = 30, children }) => {
+export const Word: React.FC<{ at: P; s?: number; r?: number; c?: string; w?: number; gaze?: number; frame?: number; icon?: React.ReactNode; children?: string }> = ({ at, s = 1, r = 0, c = "#fffaf0", w = 300, gaze = 0, frame = 30, icon, children }) => {
   const h = w / 2, f = Math.sin(frame / 7) * 10;
   return (
     <g transform={`translate(${at[0]} ${at[1]}) rotate(${r}) scale(${s})`} {...J}>
       {[-1, 1].map((d) => <path key={d} d={`M${d * (h - 4)} -20 q${d * 60} ${-60 - f} ${d * 84} ${-10 - f} q${d * -10} 46 ${d * -84} 46Z`} fill="#fff" strokeWidth={8} />)}
       <path d={`M${-h} -40 Q${-h} -86 ${-h + 46} -86 H${h - 46} Q${h} -86 ${h} -40 V40 Q${h} 86 ${h - 46} 86 H-20 L-60 134 L-64 86 H${-h + 46} Q${-h} 86 ${-h} 40Z`} fill={c} strokeWidth={10} />
       {[-1, 1].map((d) => <g key={d}><circle cx={d * 30} cy={-88} r={27} fill="#fff" strokeWidth={8} /><circle cx={d * 30 + gaze * 9} cy={-86} r={12} fill={INK} stroke="none" /></g>)}
-      <text x={0} y={32} fontSize={62} textAnchor="middle" fontFamily={HIND} fontWeight={700} fill={INK} stroke="none">{children}</text>
+      {icon}{children && <text x={0} y={32} fontSize={62} textAnchor="middle" fontFamily={HIND} fontWeight={700} fill={INK} stroke="none">{children}</text>}
     </g>
   );
 };

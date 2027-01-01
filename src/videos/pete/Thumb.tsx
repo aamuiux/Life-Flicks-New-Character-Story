@@ -92,7 +92,7 @@ export const PeteThumb: React.FC = () => (
         <path d="M988 690 q-44 70 0 96 q44 -26 0 -96Z" fill="url(#pdrop)" strokeWidth={10} /><path d="M90 740 q-34 56 0 78 q34 -22 0 -78Z" fill="url(#pdrop)" strokeWidth={10} />
       </g>
 
-      <text x={540} y={490} fontSize={204} fill="#fff" stroke="#0e0733" strokeWidth={40} paintOrder="stroke" strokeLinejoin="round" textAnchor="middle" fontFamily={FONT} fontWeight={700} style={{ filter: "drop-shadow(0 13px 0 rgba(8,4,35,0.65))" }}>পেটে <tspan fill="#ffe03a">কে?</tspan></text>
+      <text x={540} y={478} fontSize={186} fill="#fff" stroke="#0e0733" strokeWidth={38} paintOrder="stroke" strokeLinejoin="round" textAnchor="middle" fontFamily={FONT} fontWeight={700} style={{ filter: "drop-shadow(0 13px 0 rgba(8,4,35,0.65))" }}><tspan fill="#ffe03a">কিচ্ছু</tspan> খাইনি!</text>
     </svg>
   </AbsoluteFill>
 );

@@ -42,7 +42,7 @@ export const PeteThumb: React.FC = () => (
       {[[80, 120, 6], [250, 210, 5], [430, 90, 7], [650, 170, 5], [860, 80, 6], [1000, 230, 7], [140, 330, 4], [980, 400, 4]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="#fff" />)}
       <circle cx={540} cy={960} r={760} fill="url(#pglow)" />
 
-      <g transform="translate(0 44)" strokeLinejoin="round" strokeLinecap="round" stroke={INK} strokeWidth={W}>
+      <g transform="translate(82 284) scale(0.848) translate(0 44)" strokeLinejoin="round" strokeLinecap="round" stroke={INK} strokeWidth={W}>
         {/* body with folded wings */}
         <path d={BODY} fill="url(#pbody)" />
         <g clipPath="url(#cb)"><Feathers x={0} y={960} w={1080} rows={14} dx={124} dy={74} c={["#7a46c6", "#6c3ab6", "#8450d0"]} edge="#4a2590" /></g>
@@ -92,7 +92,8 @@ export const PeteThumb: React.FC = () => (
         <path d="M988 690 q-44 70 0 96 q44 -26 0 -96Z" fill="url(#pdrop)" strokeWidth={10} /><path d="M90 740 q-34 56 0 78 q34 -22 0 -78Z" fill="url(#pdrop)" strokeWidth={10} />
       </g>
 
-      <text x={540} y={484} fontSize={188} fill="#fff" stroke="#0e0733" strokeWidth={38} paintOrder="stroke" strokeLinejoin="round" textAnchor="middle" fontFamily={FONT} fontWeight={700} style={{ filter: "drop-shadow(0 13px 0 rgba(8,4,35,0.65))" }}>কথা <tspan fill="#ffe03a">গিলেছি!</tspan></text>
+      {/* all outlines first, then all fills, so no row's outline covers the other row */}
+      {[0, 1].map((top) => ([["কথা গিলে", 486, 198, "#fff"], ["ফেলেছি!", 709, 226, "#ffe03a"]] as [string, number, number, string][]).map(([w, y, z, c]) => <text key={w + top} x={540} y={y} fontSize={z} fill={top ? c : "#0e0733"} stroke={top ? "none" : "#0e0733"} strokeWidth={40} strokeLinejoin="round" textAnchor="middle" fontFamily={FONT} fontWeight={700} style={top ? undefined : { filter: "drop-shadow(0 13px 0 rgba(8,4,35,0.65))" }}>{w}</text>))}
     </svg>
   </AbsoluteFill>
 );

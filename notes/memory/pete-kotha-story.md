@@ -1,6 +1,6 @@
 ---
 name: pete-kotha-story
-description: "\"পেটে কে কথা বলে\": owl swollen by swallowed words, one night in a doctor's room, no narrator; script v1 accepted, design v1 2027-01-01, awaiting verdict"
+description: "\"পেটে কে কথা বলে\": owl swollen by swallowed words, one night in a doctor's room, no narrator; script v1 accepted, design accepted, voices 2027-01-01, awaiting verdict"
 metadata:
   type: project
 ---
@@ -11,4 +11,18 @@ Dialogue only, one room, one night. Rule: spoken words go to the air, swallowed 
 
 **Why:** first story under the new rule. **How to apply:** design only on the user's word; title has no question mark (Windows file name).
 
-**Design v1 (2027-01-01):** `src/videos/pete/` (`chars.tsx`: Owl with `fat` 0..1, `knocks`, `words`, `big`; Heron with `hold`, `pop`; Frog with `gola`, `bucket`; Parrot, SareeHen with `tag`, Word, LeafCone; `set.tsx`: Clinic, Round, Bed, Poster, Board, Village, Desert). Sheets `out/pete/PeteSheet1-3.png` by `node story/pete_kotha/sheets.mjs [n]`. The cone goes narrow end to the doctor's ear, wide end at the owl's beak; the doctor then faces away (`flip`). Next on the user's word: voices.
+**Design v1 (2027-01-01):** `src/videos/pete/` (`chars.tsx`: Owl with `fat` 0..1, `knocks`, `words`, `big`; Heron with `hold`, `pop`; Frog with `gola`, `bucket`; Parrot, SareeHen with `tag`, Word, LeafCone; `set.tsx`: Clinic, Round, Bed, Poster, Board, Village, Desert). Sheets `out/pete/PeteSheet1-3.png` by `node story/pete_kotha/sheets.mjs [n]`. The cone goes narrow end to the doctor's ear, wide end at the owl's beak; the doctor then faces away (`flip`).
+
+**Voices (2027-01-01, "ভয়েস তৈরি করো" accepts the design; one eleven_v4 take each, about 1,260 credits, awaiting verdict):**
+
+| Who | Voice | voice_id | Flow |
+|---|---|---|---|
+| পেঁচা | Ahasan, pitch 1.05 | vk91MhJE73Z3oZlv7LCD | eTJq5za9CURliqtiFsH0 |
+| পেট | the owl's own take, muffled (lowpass, pitch 0.92) | same | same |
+| ডাক্তার বক | Rakib (deep), tempo 0.86 | VizHiwkPO7hXc967v4tE | rtyZJHpA6YrajI8eCYVQ |
+| ব্যাঙ | Sabbir (lively), pitch 1.05 | TLwE1OYUyTSnmOedYDK5 | MFPbFmaFQWmyRtoXmcQV |
+| মুরগি | Shapla | 17xaa7Tct3jRPmp2KQ4S | 4upOGc01ivKerFhDRd44 |
+| কচ্ছপ | Tanvir, pitch 0.84, tempo 0.78 | AQwO9VJtoBgYu6lkncCV | RXVoOMiFiHZDsAcGxCDf |
+| তোতা | Huzaifa, pitch 1.16 | weckp3he1bDk1N4Oy6I0 | 7c9QcqndFRleHf0HAnkK |
+
+`story/pete_kotha/assemble_vo.py` lays the 31 lines out in 2:22 (opening hit and end card add about 9 s). Long gaps are left for knocks, burps, the slap and the silent jokes; those sounds belong to the video step, they are not in `vo_full`. Word times: `vo/words.json`.

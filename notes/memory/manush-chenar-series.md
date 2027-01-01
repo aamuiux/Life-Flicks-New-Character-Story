@@ -14,3 +14,5 @@ Series trial of 5 beside the মিতু comedies: 1 [[apon-bheve-story]] (done
 **Fixed parts of every episode:** one kind of person; one absurd visible rule kept to the end; the goat asks the test question early and is unharmed from the first frame; the wrongdoer is not destroyed (from episode 2 on); a human scene with the animal's shadow and the same question; loop + comment CTA.
 
 **Why:** the user is testing this niche. **How to apply:** no episode number on screen, title or cover (the user had "পর্ব ১" removed before). One episode at a time, design only on the user's word.
+
+**Overruled 2027-01-01:** the user does not want the same plot, template or pattern again ([[no-repeated-pattern]]). The fixed parts above are no longer to be reused, and scripts 3-5 (monkey, crow, owl) in their v1 form must not be produced: rebuild them in different structures or drop them, on the user's word.

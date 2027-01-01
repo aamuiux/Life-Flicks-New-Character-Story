@@ -12,6 +12,7 @@ HERE = Path(__file__).parent
 STARTS = {
     "N": ("kothok", [0.2, 7.5, 13.66, 15.95, 20.04, 26.35, 30.65, 34.75, 43.56, 49.32, 52.45, 64.0]),
     "S": ("sojaru", [0.07, 7.34, 12.61, 17.59, 19.10, 21.17, 22.95, 25.3]),
+    "J": ("joking", [0.12, 1.58, 3.48, 6.48]),  # his "I am joking!" after each joke
     "G": ("chagol", [0.21, 2.9]),
     "F": ("sheyal", [0.66, 2.60, 4.12, 6.9]),
     "K": ("kochchop", [0.22, 3.2]),
@@ -20,11 +21,11 @@ STARTS = {
 }
 LINES = {f"{k}{i + 1}": (n, ts[i], ts[i + 1]) for k, (n, ts) in STARTS.items() for i in range(len(ts) - 1)}
 # small changes of pitch so that no two men sound alike
-FX = {"sojaru": ("sojaru", "rubberband=pitch=1.07:pitchq=quality"), "khorgosh": ("khorgosh", "rubberband=pitch=1.13:pitchq=quality"), "kochchop": ("kochchop", "rubberband=pitch=0.95:pitchq=quality")}
+FX = {"joking": ("joking", "rubberband=pitch=1.07:pitchq=quality"), "sojaru": ("sojaru", "rubberband=pitch=1.07:pitchq=quality"), "khorgosh": ("khorgosh", "rubberband=pitch=1.13:pitchq=quality"), "kochchop": ("kochchop", "rubberband=pitch=0.95:pitchq=quality")}
 # numbers are pauses in seconds: every event finishes, then a breath, then the next one. A tuple = two voices at once
 ORDER = ["N1", 2.4,  # hook
          "N2", 1.8,  # when nothing could get in
-         "N3", 1.0, "S1", 1.9, "S2", 1.9, "S3", 2.0,  # three jokes, three quills
+         "N3", 1.0, "S1", 0.15, "J1", 1.8, "S2", 0.15, "J2", 1.8, "S3", 0.15, "J3", 1.9,  # three jokes, three quills
          "G1", 1.1, "S4", 0.9, "N4", 2.2,  # the one who asks
          "N5", 2.2, "N6", 2.6,  # the night, the quills run out
          "N7", 1.6, "F1", 0.9, "F2", 1.2, "F3", 0.9, "S5", 1.3,  # the fox

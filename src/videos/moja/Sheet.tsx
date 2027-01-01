@@ -6,14 +6,9 @@ import { Sunburst } from "../dorji/set";
 import { HIND } from "../dorji/font";
 import { Card, Txt } from "../babama/Sheet";
 import { Animal, J } from "../apon/chars";
-import { Bricks, CellBg, Lamp, Sky } from "../apon/set";
-import { Porcupine, QuillShadow, Quill, Rooster, Stuck, Tortoise } from "./chars";
-import { CottonSun, Gate, Mirror } from "./set";
-
-/* where the quills sit on each of them */
-export const InRabbit: React.FC<{ n?: number }> = ({ n = 5 }) => <>{([[[-92, -236], -62], [[98, -214], 66], [[-104, -140], -84], [[104, -128], 88], [[-64, -276], -38]] as [[number, number], number][]).slice(0, n).map(([at, r], i) => <Stuck key={i} at={at} r={r} L={104} />)}</>;
-export const InRooster: React.FC<{ n?: number }> = ({ n = 5 }) => <>{([[[-112, -244], -58], [[108, -252], 50], [[-126, -170], -82], [[128, -160], 80], [[-90, -290], -40]] as [[number, number], number][]).slice(0, n).map(([at, r], i) => <Stuck key={i} at={at} r={r} L={110} />)}</>;
-export const InTortoise: React.FC<{ n?: number }> = ({ n = 5 }) => <>{([[[-124, -284], -46], [[124, -284], 46], [[-152, -206], -76], [[152, -206], 76], [[-88, -326], -26]] as [[number, number], number][]).slice(0, n).map(([at, r], i) => <Stuck key={i} at={at} r={r} L={108} />)}</>;
+import { CellBg, Lamp } from "../apon/set";
+import { InRabbit, InRooster, InTortoise, Porcupine, QuillShadow, Quill, Rooster, Stuck, Tortoise } from "./chars";
+import { CottonSun, Home, Mirror } from "./set";
 
 const Clip: React.FC<{ h: number; children: React.ReactNode }> = ({ h, children }) => { const id = React.useId(); return <g><clipPath id={id}><path d={`M3 ${h - 98} V28 Q3 3 28 3 H308 Q333 3 333 28 V${h - 98}Z`} /></clipPath><g clipPath={`url(#${id})`}>{children}</g></g>; };
 const X = 168, Y = 462;
@@ -38,11 +33,6 @@ export const MojaSheet1: React.FC = () => (
 );
 
 const Big: React.FC<{ y: number; size: number; fill?: string; x?: number; children: string }> = ({ y, size, fill = "#ffe14a", x = 540, children }) => <text x={x} y={y} fontSize={size} fill={fill} textAnchor="middle" fontFamily={HIND} fontWeight={700} stroke={INK} strokeWidth={26} strokeLinejoin="round" paintOrder="stroke">{children}</text>;
-/** the home yard: brick wall, the gate in it */
-const Home: React.FC<{ time?: "day" | "dusk" | "night"; open?: number; gx?: number; wall?: number }> = ({ time = "day", open = 0, gx = 800, wall = 760 }) => {
-  const n = time === "night";
-  return <g><Sky time={time} h={wall + 60} /><Bricks x={-60} y={wall} w={1200} h={520} k={1.25} c={n ? "#8a5468" : undefined} line={n ? "#643a50" : undefined} />{n && <rect x={-75} y={wall - 25} width={1230} height={40} rx={9} fill="#a9647a" {...J} strokeWidth={9} />}<Gate at={[gx, 1284]} open={open} night={n} /><rect x={-300} y={1280} width={1700} height={900} fill={n ? "#48618c" : time === "dusk" ? "#c39a86" : "#cfe08a"} /><path d="M-300 1280 H1400" stroke={INK} strokeWidth={9} /></g>;
-};
 const Hook: React.FC = () => (
   <g><Home time="night" gx={540} open={1} /><Lamp x={960} y={960} s={1.1} />
     <Animal kind="goat" x={540} y={1400} s={0.92} face="flat" gaze={0} seed={3} />

@@ -27,3 +27,5 @@ Design v1 (2027-01-01; the user picked this script of the four by name): `src/vi
 | চাচা | Sabbir (lively) | TLwE1OYUyTSnmOedYDK5 | 2c3lQwiv7TjW5jSgOqsr |
 
 `story/moja_korlam/assemble_vo.py` lays the 25 lines out in 2:42 (the end card adds about 7 s). Word times of every take: `vo/words.json`. The rooster has no line, only his call. The script's last narrator word "তুই মজাও বুঝিস না!" echoes the porcupine's own line on purpose.
+
+**Video v1 (2027-01-01, 2:55), awaiting verdict:** `story/moja_korlam/build.py` (sound, marks) + `src/videos/moja/Video.tsx` (`MojaVideo`), stills with `story/moja_korlam/stills.mjs`. While it was rendering the user asked: with "আমি তো মজা করলাম" he must also say "I am joking...". Done as the porcupine's catchphrase after all three jokes (lines J1-J3, one extra take `vo/joking.mp3`, 85 credits, same voice and flow); on screen only the first time. The rabbit's "এমনি। মজা করলাম!" and the uncle's line were left without it.

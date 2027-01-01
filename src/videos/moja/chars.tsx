@@ -29,13 +29,20 @@ export const Stuck: React.FC<{ at: P; r: number; L?: number }> = ({ at, r, L = 9
     <path d="M-15 4 L-24 -12 M15 4 L24 -12" strokeWidth={6} />
   </g>
 );
+/* where the quills sit on each of them */
+export const InRabbit: React.FC<{ n?: number }> = ({ n = 5 }) => <>{([[[-92, -236], -62], [[98, -214], 66], [[-104, -140], -84], [[104, -128], 88], [[-64, -276], -38]] as [[number, number], number][]).slice(0, n).map(([at, r], i) => <Stuck key={i} at={at} r={r} L={104} />)}</>;
+export const InRooster: React.FC<{ n?: number }> = ({ n = 5 }) => <>{([[[-112, -244], -58], [[108, -252], 50], [[-126, -170], -82], [[128, -160], 80], [[-90, -290], -40]] as [[number, number], number][]).slice(0, n).map(([at, r], i) => <Stuck key={i} at={at} r={r} L={110} />)}</>;
+export const InTortoise: React.FC<{ n?: number }> = ({ n = 5 }) => <>{([[[-124, -284], -46], [[124, -284], 46], [[-152, -206], -76], [[152, -206], 76], [[-88, -326], -26]] as [[number, number], number][]).slice(0, n).map(([at, r], i) => <Stuck key={i} at={at} r={r} L={108} />)}</>;
+
+/** small plasters where the quills came out */
+export const Patches: React.FC<{ at: P[] }> = ({ at }) => <>{at.map(([x, y], i) => <g key={i} transform={`translate(${x} ${y}) rotate(${i % 2 ? -28 : 32})`} {...J}><rect x={-30} y={-11} width={60} height={22} rx={10} fill="#ffe0bd" strokeWidth={6} /><rect x={-10} y={-11} width={20} height={22} fill="#fff" strokeWidth={4} /></g>)}</>;
 const fan = (cx: number, cy: number, r0: number, L: number, a0: number, a1: number, n: number) => Array.from({ length: n }, (_, i) => { const a = a0 + ((a1 - a0) * i) / (n - 1), q = (a * Math.PI) / 180; return { x: cx + Math.sin(q) * r0, y: cy - Math.cos(q) * r0, r: a, L: L * (0.92 + 0.16 * ((i * 7) % 3) / 2) }; });
 const QUILLS = [...fan(0, -190, 92, 186, -128, 128, 25), ...fan(0, -190, 78, 146, -120, 120, 20), ...fan(0, -352, 70, 118, -70, 70, 13)];
 /** how many he still has is q (1 = all, 0 = bald); they leave in a fixed, scattered order */
 const ORDER = QUILLS.map((_, i) => ((i * 37 + 11) % QUILLS.length) / QUILLS.length);
 export const QUILL_COUNT = QUILLS.length;
 
-export const Porcupine: React.FC<PalProps & { q?: number; puff?: number }> = (p) => {
+export const Porcupine: React.FC<PalProps & { q?: number; puff?: number; over?: boolean }> = (p) => {
   const { q = 1, puff = 0, face = "smile", mouth = 0, gaze = 0, gazeY = 0, tilt = 0, stride = 0 } = p, bald = q <= 0;
   const l: P = p.l ?? [-126, -148], r: P = p.r ?? [126, -148], skin = bald ? "#f4a795" : "#7d5846", o = mouth * 34;
   const arm = (d: 1 | -1, to: P) => { const e: P = [(d * 78 + to[0]) / 2 + d * 30, (-226 + to[1]) / 2 + 26]; return <><Rod d={`M${d * 78} -226 Q${e[0]} ${e[1]} ${to[0]} ${to[1]}`} c={skin} w={32} /><circle cx={to[0]} cy={to[1]} r={24} fill={bald ? "#f7bba9" : "#4f342a"} strokeWidth={8} /></>; };
@@ -47,7 +54,7 @@ export const Porcupine: React.FC<PalProps & { q?: number; puff?: number }> = (p)
         <path d="M-66 -286 Q-122 -240 -124 -140 Q-120 -44 0 -44 Q120 -44 124 -140 Q122 -240 66 -286Z" fill={skin} strokeWidth={10} />
         <ellipse cx={0} cy={-142} rx={76} ry={82} fill={bald ? "#fbd0c0" : "#f3d2a8"} stroke="none" />
         {bald && <g fill="#dc8776" stroke="none">{[[-104, -150], [-96, -196], [-90, -104], [104, -150], [96, -196], [90, -104], [-60, -64], [60, -64]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r={6} />)}</g>}
-        {arm(-1, l)}{arm(1, r)}
+        {arm(-1, l)}{!p.over && arm(1, r)}
         <g transform={`rotate(${tilt} 0 -290)`}>
           {[-1, 1].map((d) => <g key={d}><circle cx={d * 96} cy={-408} r={28} fill={skin} strokeWidth={9} /><circle cx={d * 96} cy={-406} r={13} fill="#f6b9a8" stroke="none" /></g>)}
           <path d="M0 -466 C84 -466 118 -416 116 -360 C114 -296 64 -258 0 -258 C-64 -258 -114 -296 -116 -360 C-118 -416 -84 -466 0 -466Z" fill={bald ? "#f7b5a3" : "#f0c594"} strokeWidth={10} />
@@ -61,7 +68,7 @@ export const Porcupine: React.FC<PalProps & { q?: number; puff?: number }> = (p)
         </g>
         {/* his bow tie stays with him when the quills are gone */}
         <path d="M0 -240 L-50 -266 Q-58 -238 -50 -212Z M0 -240 L50 -266 Q58 -238 50 -212Z" fill="#ffcf3a" strokeWidth={8} /><circle cx={0} cy={-240} r={14} fill="#f09a1c" strokeWidth={7} />{[[-36, -248], [-32, -230], [36, -248], [32, -230]].map(([x, y]) => <circle key={`${x}${y}`} cx={x} cy={y} r={5} fill="#e23d3d" stroke="none" />)}
-        {p.front}
+        {p.over && arm(1, r)}{p.front}
       </>
     )}</Body>
   );

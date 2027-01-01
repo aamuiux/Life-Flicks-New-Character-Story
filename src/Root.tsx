@@ -34,6 +34,7 @@ import { JorVideo, JOR_FRAMES } from "./videos/jor/Video";
 import { JorThumb } from "./videos/jor/Thumb";
 import { AponThumb } from "./videos/apon/Thumb";
 import { AponVideo, APON_FRAMES } from "./videos/apon/Video";
+import { MojaVideo, MOJA_FRAMES } from "./videos/moja/Video";
 import { MojaSheet1, MojaSheet2, MojaSheet3 } from "./videos/moja/Sheet";
 import { AponSheet1, AponSheet2, AponSheet3 } from "./videos/apon/Sheet";
 import { KothaThumb } from "./videos/kotha/Thumb";
@@ -61,6 +62,7 @@ export const Root: React.FC = () => (
     <Still id="JorThumb" component={JorThumb} width={1080} height={1920} />
     <Composition id="AponVideo" component={AponVideo} durationInFrames={APON_FRAMES} fps={60} width={1080} height={1920} />
     <Still id="AponThumb" component={AponThumb} width={1080} height={1920} />
+    <Composition id="MojaVideo" component={MojaVideo} durationInFrames={MOJA_FRAMES} fps={60} width={1080} height={1920} />
     <Still id="MojaSheet1" component={MojaSheet1} width={1080} height={1920} />
     <Still id="MojaSheet2" component={MojaSheet2} width={1080} height={1920} />
     <Still id="MojaSheet3" component={MojaSheet3} width={1080} height={1920} />

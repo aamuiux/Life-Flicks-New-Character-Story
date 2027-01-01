@@ -1,6 +1,6 @@
 ---
 name: kiser-line-story
-description: "\"কিসের লাইন\": a 4 km queue nobody knows the reason for, told as a live TV report walking from tail to head; script v1 2027-01-02, awaiting verdict"
+description: "\"কিসের লাইন\": a 4 km queue nobody knows the reason for, told as a live TV report walking from tail to head; script accepted, design v1 2027-01-02, awaiting verdict"
 metadata:
   type: project
 ---
@@ -11,4 +11,6 @@ Engine: people join a queue because others are in it. The first man only stopped
 
 Dropped before writing: a thief robbed by himself while sleepwalking; গফুর and the extra-cup story already use the sleepwalker twist and flour footprints.
 
-**Why:** the last three stories all turned spoken words into things, so this one had to leave that family ([[no-repeated-pattern]]). **How to apply:** design only on the user's word; the queue must never be explained aloud, the silent pan over the torn sandals does it.
+Design v1 (2027-01-02): `src/videos/line/{chars,set,Sheet}.tsx`, sheets `out/line/LineSheet1-3.png`. Everyone has bare feet with drawn sandals (`shoes`: ok, torn, string, pin, bare); `point` gives a pointing finger (keep fingertips off other faces); `Queue` + `Dots` draw the line to the horizon; `Legs` is the feet close-up. Price board: মাথা ৫০০, মাঝখান ২০০, লেজ ফ্রি.
+
+**Why:** the last three stories all turned spoken words into things, so this one had to leave that family ([[no-repeated-pattern]]). **How to apply:** voices only on the user's word; the queue must never be explained aloud, the silent pan over the torn sandals does it.

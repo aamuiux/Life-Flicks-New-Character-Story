@@ -1,6 +1,6 @@
 ---
 name: pete-kotha-story
-description: "\"পেটে কে কথা বলে\": owl swollen by swallowed words, one night in a doctor's room, no narrator; script v1 accepted, design accepted, voices used without complaint; video v1 (2:28) 2027-01-01, awaiting verdict"
+description: "\"পেটে কে কথা বলে\": owl swollen by swallowed words, one night in a doctor's room, no narrator; script v1 accepted, design accepted, voices used without complaint; video v1 (2:28) accepted, thumbnail + SEO delivered 2027-01-02"
 metadata:
   type: project
 ---
@@ -27,4 +27,6 @@ Dialogue only, one room, one night. Rule: spoken words go to the air, swallowed 
 
 `story/pete_kotha/assemble_vo.py` lays the 31 lines out in 2:22 (opening hit and end card add about 9 s). Long gaps are left for knocks, burps, the slap and the silent jokes; those sounds belong to the video step, they are not in `vo_full`. Word times: `vo/words.json`.
 
-**Video v1 (2027-01-01, "ভিডিও শুরু করো"):** `out/pete/পেটে কে কথা বলে.mp4`, 2:28, composition `PeteVideo` in `src/videos/pete/Video.tsx`, sound `story/pete_kotha/build.py` (belly knocks, burps, slap, tea, floating). Flying words show a small picture of what they are about (price tag, arrow, leaf, salt, coin, crossed ear), not text. Pronunciation was never machine-checked. Next, on the user's word: thumbnail + SEO.
+**Video v1 (2027-01-01, "ভিডিও শুরু করো"):** `out/pete/পেটে কে কথা বলে.mp4`, 2:28, composition `PeteVideo` in `src/videos/pete/Video.tsx`, sound `story/pete_kotha/build.py` (belly knocks, burps, slap, tea, floating). Flying words show a small picture of what they are about (price tag, arrow, leaf, salt, coin, crossed ear), not text. Pronunciation was never machine-checked. Accepted ("হ্যাঁ, শুরু করো").
+
+**Thumbnail + SEO (2027-01-02, awaiting verdict):** `src/videos/pete/Thumb.tsx` (`PeteThumb`) → `out/pete/পেটে কে কথা বলে.png`: owl staring down at its belly, a dark round face with yellow eyes inside it, frog screaming; text "পেটে কে?". The thing inside is deliberately NOT a speech bubble, that would give away the answer. SEO: `out/pete/SEO.md`; no joking about the doctor's hearing in replies.

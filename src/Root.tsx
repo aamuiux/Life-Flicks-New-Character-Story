@@ -39,6 +39,7 @@ import { MojaVideo, MOJA_FRAMES } from "./videos/moja/Video";
 import { MojaSheet1, MojaSheet2, MojaSheet3 } from "./videos/moja/Sheet";
 import { PeteVideo, PETE_FRAMES } from "./videos/pete/Video";
 import { PeteSheet1, PeteSheet2, PeteSheet3 } from "./videos/pete/Sheet";
+import { PeteThumb } from "./videos/pete/Thumb";
 import { AponSheet1, AponSheet2, AponSheet3 } from "./videos/apon/Sheet";
 import { KothaThumb } from "./videos/kotha/Thumb";
 import { MinuteSheet1, MinuteSheet2 } from "./videos/minute/Sheet";
@@ -71,6 +72,7 @@ export const Root: React.FC = () => (
     <Still id="MojaSheet2" component={MojaSheet2} width={1080} height={1920} />
     <Still id="MojaSheet3" component={MojaSheet3} width={1080} height={1920} />
     <Composition id="PeteVideo" component={PeteVideo} durationInFrames={PETE_FRAMES} fps={60} width={1080} height={1920} />
+    <Still id="PeteThumb" component={PeteThumb} width={1080} height={1920} />
     <Still id="PeteSheet1" component={PeteSheet1} width={1080} height={1920} />
     <Still id="PeteSheet2" component={PeteSheet2} width={1080} height={1920} />
     <Still id="PeteSheet3" component={PeteSheet3} width={1080} height={1920} />

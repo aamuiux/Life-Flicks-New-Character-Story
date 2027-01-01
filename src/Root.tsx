@@ -72,7 +72,7 @@ export const Root: React.FC = () => (
     <Still id="MojaSheet2" component={MojaSheet2} width={1080} height={1920} />
     <Still id="MojaSheet3" component={MojaSheet3} width={1080} height={1920} />
     <Composition id="PeteVideo" component={PeteVideo} durationInFrames={PETE_FRAMES} fps={60} width={1080} height={1920} />
-    <Still id="PeteThumb" component={PeteThumb} width={1080} height={1920} defaultProps={{ v: "main" }} />
+    <Still id="PeteThumb" component={PeteThumb} width={1080} height={1920} />
     <Still id="PeteSheet1" component={PeteSheet1} width={1080} height={1920} />
     <Still id="PeteSheet2" component={PeteSheet2} width={1080} height={1920} />
     <Still id="PeteSheet3" component={PeteSheet3} width={1080} height={1920} />

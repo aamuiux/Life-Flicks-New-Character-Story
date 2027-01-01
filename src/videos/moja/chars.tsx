@@ -111,7 +111,7 @@ export const Rooster: React.FC<PalProps & { shut?: boolean }> = (p) => {
 
 /* ---------- tortoise: keeper of the gate, the key hangs on his neck ---------- */
 export const Key: React.FC<{ at: P; s?: number; r?: number }> = ({ at, s = 1, r = 0 }) => <g transform={`translate(${at[0]} ${at[1]}) rotate(${r}) scale(${s})`} {...J}><path d="M0 18 V74 M0 56 H20 M0 72 H24" strokeWidth={19} fill="none" /><path d="M0 18 V74 M0 56 H20 M0 72 H24" stroke="#ffcf3a" strokeWidth={8} fill="none" /><circle r={19} fill="none" strokeWidth={19} /><circle r={19} fill="none" stroke="#ffcf3a" strokeWidth={8} /></g>;
-export const Tortoise: React.FC<PalProps & { hide?: number }> = (p) => {
+export const Tortoise: React.FC<PalProps & { hide?: number; keyless?: boolean }> = (p) => {
   const { hide = 0, face = "smile", mouth = 0, gaze = 0, gazeY = 0, tilt = 0, stride = 0 } = p, o = mouth * 30;
   const l: P = p.l ?? [-150, -120], r: P = p.r ?? [150, -120], c = "#9ccb5a";
   const shell = "M-158 -150 C-170 -290 -96 -352 0 -352 C96 -352 170 -290 158 -150 C150 -60 90 -34 0 -34 C-90 -34 -150 -60 -158 -150Z";
@@ -133,7 +133,7 @@ export const Tortoise: React.FC<PalProps & { hide?: number }> = (p) => {
           <path d="M-8 -368 v5 M8 -368 v5" strokeWidth={6} />
           {o > 3 ? <path d={`M-38 -350 Q0 -340 38 -350 Q32 ${-330 + o} 0 ${-328 + o} Q-32 ${-330 + o} -38 -350Z`} fill="#8e2436" strokeWidth={7} /> : <path d={face === "sad" || face === "shock" ? "M-30 -338 Q0 -354 30 -338" : "M-40 -350 Q0 -326 40 -350"} fill="none" strokeWidth={8} />}
           {face === "sad" && <Tear x={56} y={-380} />}
-          <path d="M-46 -276 Q0 -226 46 -276" fill="none" stroke="#e23d3d" strokeWidth={9} /><Key at={[0, -236]} s={0.8} />
+          {!p.keyless && <><path d="M-46 -276 Q0 -226 46 -276" fill="none" stroke="#e23d3d" strokeWidth={9} /><Key at={[0, -236]} s={0.8} /></>}
         </g>}
         {p.front}
       </>

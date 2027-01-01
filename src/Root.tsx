@@ -37,6 +37,7 @@ import { AponVideo, APON_FRAMES } from "./videos/apon/Video";
 import { MojaThumb } from "./videos/moja/Thumb";
 import { MojaVideo, MOJA_FRAMES } from "./videos/moja/Video";
 import { MojaSheet1, MojaSheet2, MojaSheet3 } from "./videos/moja/Sheet";
+import { PeteSheet1, PeteSheet2, PeteSheet3 } from "./videos/pete/Sheet";
 import { AponSheet1, AponSheet2, AponSheet3 } from "./videos/apon/Sheet";
 import { KothaThumb } from "./videos/kotha/Thumb";
 import { MinuteSheet1, MinuteSheet2 } from "./videos/minute/Sheet";
@@ -68,6 +69,9 @@ export const Root: React.FC = () => (
     <Still id="MojaSheet1" component={MojaSheet1} width={1080} height={1920} />
     <Still id="MojaSheet2" component={MojaSheet2} width={1080} height={1920} />
     <Still id="MojaSheet3" component={MojaSheet3} width={1080} height={1920} />
+    <Still id="PeteSheet1" component={PeteSheet1} width={1080} height={1920} />
+    <Still id="PeteSheet2" component={PeteSheet2} width={1080} height={1920} />
+    <Still id="PeteSheet3" component={PeteSheet3} width={1080} height={1920} />
     <Still id="AponSheet1" component={AponSheet1} width={1080} height={1920} />
     <Still id="AponSheet2" component={AponSheet2} width={1080} height={1920} />
     <Still id="AponSheet3" component={AponSheet3} width={1080} height={1920} />

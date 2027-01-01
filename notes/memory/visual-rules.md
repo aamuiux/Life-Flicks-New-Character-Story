@@ -52,3 +52,5 @@ Covers (2026-12-25, two in a row: মামলা, পাঁচ মিনিট)
 Cover concepts the user wrote 2026-12-25 (এক টাকা, হুমকি): one striking image from a story moment plus one short line (a question or a line of dialogue), no title, people portraits or ribbon.
 
 Close-up covers: draw the face, hands and food at full size with thin outlines, gradients and highlights; never blow up the small reel rig (rejected 2026-12-25 on চোখের ভাষা). Keep hands and props on a colour that contrasts with the skin.
+
+Cover quality (2027-01-02, পেটে কে কথা বলে v1 rejected): before sending a cover, put it beside the accepted ones (জ্বর, আপন ভেবে বললাম). One subject filling the frame, layered shading and texture, saturated background that contrasts with the character, big text. A figure built from plain ovals on a dull background is not good enough.

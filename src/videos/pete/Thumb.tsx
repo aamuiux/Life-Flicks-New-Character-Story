@@ -1,5 +1,5 @@
-// Cover for "পেটে কে কথা বলে": the owl staring down at its own huge belly, somebody looking back out of it, the frog screaming beside it.
-// Faces only, no hands or wings. Drawn for this size, not enlarged from the reel rig.
+// Cover for "পেটে কে কথা বলে" (v2): one picture, the owl alone and close up, staring down at its own belly, and somebody in there looking straight back up.
+// Drawn for this size, not enlarged from the reel rig. No hands; the wings are folded at the sides.
 // Everything important sits in the 1080x1350 centre crop (y 285-1635).
 import React from "react";
 import { AbsoluteFill } from "remotion";
@@ -7,66 +7,92 @@ import { INK } from "../dorji/chars";
 import { HIND as FONT } from "../dorji/font";
 
 const W = 13;
-const BUMPS = [[962, 1200, 88]];
-const TALK = "M0 -186 C132 -190 206 -104 198 4 C192 118 110 172 0 170 C-110 172 -192 118 -198 4 C-206 -104 -132 -190 0 -186Z";
+/** rows of overlapping feathers, lowest row first so each one lies over the next */
+const Feathers: React.FC<{ x: number; y: number; w: number; rows: number; dx: number; dy: number; c: string[]; edge: string; o?: number }> = ({ x, y, w, rows, dx, dy, c, edge, o = 1 }) => (
+  <g opacity={o}>{Array.from({ length: rows }, (_, k) => rows - 1 - k).map((j) => Array.from({ length: Math.ceil(w / dx) + 2 }, (_, i) => {
+    const X = x + (i - 1) * dx + (j % 2 ? dx / 2 : 0), Y = y + j * dy, r = dx * 0.56;
+    return <path key={`${j}-${i}`} d={`M${X - r} ${Y - dy} V${Y} Q${X - r} ${Y + dy * 0.95} ${X} ${Y + dy * 1.1} Q${X + r} ${Y + dy * 0.95} ${X + r} ${Y} V${Y - dy}Z`} fill={c[(i + j) % c.length]} stroke={edge} strokeWidth={6} />;
+  }))}</g>
+);
+const BODY = "M540 760 C880 760 1096 1050 1104 1420 C1110 1740 1000 1990 540 2000 C80 1990 -30 1740 -24 1420 C-16 1050 200 760 540 760Z";
+const BELLY = "M540 1060 C790 1060 930 1230 934 1480 C938 1760 800 1960 540 1960 C280 1960 142 1760 146 1480 C150 1230 290 1060 540 1060Z";
+const HEAD = "M540 590 C670 590 770 590 884 500 C900 620 958 690 956 830 C952 1010 770 1122 540 1122 C310 1122 128 1010 124 830 C122 690 180 620 196 500 C310 590 410 590 540 590Z";
+const DISC = "M540 742 C572 640 690 612 790 650 C900 694 920 820 876 920 C828 1024 690 1078 540 1078 C390 1078 252 1024 204 920 C160 820 180 694 290 650 C390 612 508 640 540 742Z";
 
 export const PeteThumb: React.FC = () => (
-  <AbsoluteFill style={{ background: "#123c40" }}>
+  <AbsoluteFill style={{ background: "#1a1150" }}>
     <svg width="100%" height="100%" viewBox="0 0 1080 1920">
       <defs>
-        <linearGradient id="pbg" x1={0} y1={0} x2={0} y2={1}><stop offset="0" stopColor="#0b2b33" /><stop offset="0.55" stopColor="#1d6662" /><stop offset="1" stopColor="#123c40" /></linearGradient>
-        <radialGradient id="pglow"><stop offset="0" stopColor="#ffd35c" stopOpacity={0.95} /><stop offset="0.5" stopColor="#ffb53c" stopOpacity={0.4} /><stop offset="1" stopColor="#ffb53c" stopOpacity={0} /></radialGradient>
-        <radialGradient id="pfur" cx={600} cy={700} r={1000} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#a67fd6" /><stop offset="0.55" stopColor="#8457b8" /><stop offset="1" stopColor="#5a3888" /></radialGradient>
-        <radialGradient id="pbelly" cx="0.56" cy="0.34" r="0.72"><stop offset="0" stopColor="#fff3c4" /><stop offset="0.55" stopColor="#fbdc9c" /><stop offset="1" stopColor="#e0a864" /></radialGradient>
-        <radialGradient id="pdisc" cx="0.5" cy="0.4" r="0.7"><stop offset="0" stopColor="#fff8e6" /><stop offset="1" stopColor="#f0d3a0" /></radialGradient>
-        <radialGradient id="piris"><stop offset="0" stopColor="#ffd23c" /><stop offset="1" stopColor="#f08c14" /></radialGradient>
-        <linearGradient id="pbill" x1={0} y1={0} x2={0} y2={1}><stop offset="0" stopColor="#ffd04a" /><stop offset="1" stopColor="#f59a1c" /></linearGradient>
-        <linearGradient id="ptalk" x1={0} y1={0} x2={0} y2={1}><stop offset="0" stopColor="#3a1c3a" /><stop offset="1" stopColor="#1c0d22" /></linearGradient>
-        <radialGradient id="pfrog" cx="0.45" cy="0.25" r="0.85"><stop offset="0" stopColor="#9be05c" /><stop offset="0.65" stopColor="#69b843" /><stop offset="1" stopColor="#3f8a2c" /></radialGradient>
+        <linearGradient id="pbg" x1={0} y1={0} x2={0} y2={1}><stop offset="0" stopColor="#120c3e" /><stop offset="0.26" stopColor="#2a1670" /><stop offset="0.5" stopColor="#c2476a" /><stop offset="0.75" stopColor="#ff9a3c" /></linearGradient>
+        <radialGradient id="pglow"><stop offset="0" stopColor="#ffd76a" /><stop offset="0.45" stopColor="#ff9f45" stopOpacity={0.75} /><stop offset="1" stopColor="#ff7a4a" stopOpacity={0} /></radialGradient>
+        <linearGradient id="pbody" x1={0} y1={760} x2={0} y2={1800} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#8a55d6" /><stop offset="1" stopColor="#4b2692" /></linearGradient>
+        <radialGradient id="phead" cx={540} cy={700} r={480} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#b184f2" /><stop offset="0.6" stopColor="#8a56d8" /><stop offset="1" stopColor="#6535ae" /></radialGradient>
+        <radialGradient id="pdisc" cx={540} cy={800} r={400} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fffaf0" /><stop offset="0.65" stopColor="#ffe9c6" /><stop offset="1" stopColor="#f3c48e" /></radialGradient>
+        <radialGradient id="pbelly" cx={540} cy={1370} r={520} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#ffe27a" /><stop offset="0.5" stopColor="#ffc860" /><stop offset="1" stopColor="#f09a4a" /></radialGradient>
+        <radialGradient id="plit" cx={540} cy={1370} r={430} gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff3a0" stopOpacity={0.95} /><stop offset="0.6" stopColor="#ffe27a" stopOpacity={0.55} /><stop offset="1" stopColor="#ffe27a" stopOpacity={0} /></radialGradient>
+        <radialGradient id="pshade" cx={540} cy={1340} r={290} gradientUnits="userSpaceOnUse" gradientTransform="translate(0 0)"><stop offset="0" stopColor="#2a0f3c" /><stop offset="0.72" stopColor="#3a1548" /><stop offset="0.86" stopColor="#6a2a4a" stopOpacity={0.75} /><stop offset="1" stopColor="#b0562f" stopOpacity={0} /></radialGradient>
+        <radialGradient id="pwhite" cx="0.45" cy="0.35" r="0.75"><stop offset="0" stopColor="#fff" /><stop offset="0.75" stopColor="#fdfdff" /><stop offset="1" stopColor="#cdd2ee" /></radialGradient>
+        <radialGradient id="piris" cx="0.5" cy="0.65" r="0.62"><stop offset="0" stopColor="#ffe95a" /><stop offset="0.6" stopColor="#ffb31f" /><stop offset="1" stopColor="#e06a0c" /></radialGradient>
+        <radialGradient id="pinner" cx="0.5" cy="0.5" r="0.55"><stop offset="0" stopColor="#fffde0" /><stop offset="0.7" stopColor="#fff07a" /><stop offset="1" stopColor="#ffc531" /></radialGradient>
+        <linearGradient id="pbill" x1={0} y1={0} x2={0} y2={1}><stop offset="0" stopColor="#ffdf5a" /><stop offset="0.55" stopColor="#ffad26" /><stop offset="1" stopColor="#e8780f" /></linearGradient>
+        <linearGradient id="pdrop" x1={0} y1={0} x2={0} y2={1}><stop offset="0" stopColor="#e6f8ff" /><stop offset="1" stopColor="#4fb4f2" /></linearGradient>
+        <clipPath id="cb"><path d={BODY} /></clipPath><clipPath id="cy"><path d={BELLY} /></clipPath><clipPath id="ch"><path d={HEAD} /></clipPath>
       </defs>
       <rect width={1080} height={1920} fill="url(#pbg)" />
-      <g stroke="#0c3238" strokeWidth={14} fill="none" opacity={0.55}><path d="M70 -20 Q130 700 40 1960 M210 -20 Q250 700 150 1960 M900 -20 Q850 700 940 1960 M1030 -20 Q990 700 1060 1960" /></g>
-      <circle cx={600} cy={860} r={660} fill="url(#pglow)" />
+      {[[80, 120, 6], [250, 210, 5], [430, 90, 7], [650, 170, 5], [860, 80, 6], [1000, 230, 7], [140, 330, 4], [980, 400, 4]].map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} fill="#fff" />)}
+      <circle cx={540} cy={960} r={760} fill="url(#pglow)" />
 
-      {/* owl: the belly and the knocks share one outline */}
-      <g strokeLinejoin="round" strokeLinecap="round" stroke={INK} strokeWidth={W}>
-        <g strokeWidth={W * 2}>{BUMPS.map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} />)}<ellipse cx={625} cy={1560} rx={465} ry={560} /></g>
-        <g stroke="none" fill="url(#pfur)">{BUMPS.map(([x, y, r]) => <circle key={x} cx={x} cy={y} r={r} />)}<ellipse cx={625} cy={1560} rx={465} ry={560} /></g>
-        <ellipse cx={650} cy={1580} rx={370} ry={478} fill="url(#pbelly)" stroke="none" />
-        {/* somebody in there */}
-        <g transform="translate(706 1385) rotate(5)">
-          <path d={TALK} fill="#ffe9a8" stroke="#ffc65a" strokeWidth={60} opacity={0.55} /><path d={TALK} fill="url(#ptalk)" stroke="none" />
-          {[-1, 1].map((d) => <g key={d}><circle cx={d * 78} cy={-44} r={70} fill="#fff27a" stroke="none" /><circle cx={d * 78 - 12} cy={-66} r={30} fill="#17101a" stroke="none" /><circle cx={d * 78 - 2} cy={-78} r={10} fill="#fff" stroke="none" /></g>)}
-          <path d="M-74 56 Q0 42 74 56 Q62 120 0 122 Q-62 120 -74 56Z" fill="#e0384a" stroke="none" /><path d="M-44 106 Q0 78 44 106 Q22 120 0 121 Q-22 120 -44 106Z" fill="#ff8f96" stroke="none" />
+      <g transform="translate(0 44)" strokeLinejoin="round" strokeLinecap="round" stroke={INK} strokeWidth={W}>
+        {/* body with folded wings */}
+        <path d={BODY} fill="url(#pbody)" />
+        <g clipPath="url(#cb)"><Feathers x={0} y={960} w={1080} rows={14} dx={124} dy={74} c={["#7a46c6", "#6c3ab6", "#8450d0"]} edge="#4a2590" /></g>
+        <path d={BODY} fill="none" />
+        {/* the belly, lit up from inside */}
+        <path d={BELLY} fill="url(#pbelly)" /><g clipPath="url(#cy)" stroke="none"><g stroke="#dd8434" strokeWidth={9} fill="none" opacity={0.55}>{Array.from({ length: 9 }, (_, j) => Array.from({ length: 8 }, (_, i) => <path key={`${j}-${i}`} d={`M${150 + i * 116 + (j % 2) * 58} ${1180 + j * 88} q24 30 48 0`} />))}</g><circle cx={540} cy={1370} r={430} fill="url(#plit)" />
+          {/* somebody in there */}
+          <ellipse cx={540} cy={1340} rx={290} ry={262} fill="url(#pshade)" />
+        </g>
+        <path d={BELLY} fill="none" />
+        <g stroke="none">
+          {[-1, 1].map((d) => <g key={d} transform={`translate(${540 + d * 98} 1290)`}><ellipse rx={80} ry={86} fill="url(#pinner)" /><circle cx={0} cy={-34} r={38} fill="#22092e" /><circle cx={14} cy={-50} r={13} fill="#fff" /></g>)}
+          <g transform="translate(0 -54)"><path d="M424 1468 Q540 1506 656 1468 Q640 1590 540 1592 Q440 1590 424 1468Z" fill="#ff4d5e" /><path d="M452 1476 Q540 1502 628 1476 L622 1506 Q540 1526 458 1506Z" fill="#fff" /><path d="M478 1570 Q540 1520 602 1570 Q574 1591 540 1592 Q506 1591 478 1570Z" fill="#ffa0a4" /></g>
         </g>
 
-        {/* the knock */}
-        <path d="M1040 1090 l26 -34 M1000 1060 l10 -44 M946 1066 l-10 -42" stroke="#ffe03a" strokeWidth={20} />
-        {/* owl's head, tipped down to look */}
-        <g transform="translate(590 838) rotate(4)">
-          {[-1, 1].map((d) => <path key={d} d={`M${d * 96} -196 L${d * 262} -306 L${d * 268} -70Z`} fill="#5f3d8e" />)}
-          <path d="M0 -226 C206 -226 318 -120 314 14 C308 160 176 232 0 232 C-176 232 -308 160 -314 14 C-318 -120 -206 -226 0 -226Z" fill="url(#pfur)" />
-          <path d="M0 -94 C32 -206 276 -196 272 -6 C268 128 116 188 0 188 C-116 188 -268 128 -272 -6 C-276 -196 -32 -206 0 -94Z" fill="url(#pdisc)" stroke="none" />
-          <path d="M-54 -192 l26 38 l28 -38 l28 38 l26 -38" stroke="#c3a2e8" strokeWidth={15} fill="none" />
-          {[-1, 1].map((d) => <ellipse key={d} cx={d * 212} cy={104} rx={40} ry={25} fill="#f0605f" opacity={0.45} stroke="none" />)}
-          {/* eyes wide open, looking down */}
-          {[-1, 1].map((d) => <g key={d} transform={`translate(${d * 134} -24)`}><circle r={116} fill="#fff" /><circle cx={d * -6 + 10} cy={42} r={62} fill="url(#piris)" strokeWidth={9} /><circle cx={d * -6 + 12} cy={50} r={33} fill="#17101a" stroke="none" /><circle cx={d * -6 + 28} cy={32} r={13} fill="#fff" stroke="none" /><path d={d < 0 ? "M-96 -112 Q-40 -160 44 -146" : "M96 -112 Q40 -160 -44 -146"} stroke="#3c2460" strokeWidth={20} fill="none" /></g>)}
-          <path d="M-50 92 Q0 118 50 92 Q44 176 0 182 Q-44 176 -50 92Z" fill="#8e2436" /><path d="M-26 150 Q0 134 26 150 L0 196Z" fill="url(#pbill)" /><path d="M0 34 Q58 54 60 92 Q30 124 0 128 Q-30 124 -60 92 Q-58 54 0 34Z" fill="url(#pbill)" />
-        </g>
+        {/* head */}
+        <g clipPath="url(#cb)"><path d="M100 1000 Q300 1172 540 1172 Q780 1172 980 1000 L940 900 H140Z" fill="#2c1060" opacity={0.3} stroke="none" /></g>
+        <path d={HEAD} fill="url(#phead)" />
+        <g clipPath="url(#ch)" stroke="none"><path d="M196 500 C226 590 250 640 300 664 L150 800 Z M884 500 C854 590 830 640 780 664 L930 800Z" fill="#5a2da0" /><path d="M236 590 Q262 640 314 652 M844 590 Q818 640 766 652" stroke="#c9a2ff" strokeWidth={14} fill="none" opacity={0.7} /></g>
+        <path d={HEAD} fill="none" />
+        <path d="M470 622 l35 40 l35 -40 l35 40 l35 -40" stroke="#e0c6ff" strokeWidth={15} fill="none" />
+        <path d={DISC} fill="url(#pdisc)" strokeWidth={9} stroke="#7a3f2a" />
+        {[-1, 1].map((d) => <ellipse key={d} cx={540 + d * 252} cy={978} rx={48} ry={27} fill="#ff5f5f" opacity={0.42} stroke="none" />)}
+
+        {/* eyes: huge, rolled down to the belly */}
+        {[-1, 1].map((d) => (
+          <g key={d} transform={`translate(${540 + d * 166} 812)`}>
+            <clipPath id={`pe${d}`}><circle r={148} /></clipPath>
+            <circle r={148} fill="url(#pwhite)" />
+            <g clipPath={`url(#pe${d})`}>
+              <circle cx={d * -22} cy={58} r={88} fill="url(#piris)" strokeWidth={10} />
+              <g stroke="#b85408" strokeWidth={6} opacity={0.55}>{Array.from({ length: 20 }, (_, i) => { const a = (i / 20) * Math.PI * 2; return <path key={i} d={`M${d * -22 + Math.cos(a) * 62} ${58 + Math.sin(a) * 62} L${d * -22 + Math.cos(a) * 80} ${58 + Math.sin(a) * 80}`} />; })}</g>
+              <circle cx={d * -22} cy={66} r={50} fill="#17101a" stroke="none" /><circle cx={d * -22 + 26} cy={36} r={21} fill="#fff" stroke="none" /><circle cx={d * -22 - 24} cy={92} r={10} fill="#fff" stroke="none" opacity={0.85} />
+              <path d="M-160 -160 H160 V-70 Q0 -150 -160 -70Z" fill="#9a66e2" strokeWidth={10} />
+            </g>
+            <circle r={148} fill="none" strokeWidth={W + 2} />
+          </g>
+        ))}
+        {/* worried brows */}
+        {[-1, 1].map((d) => <path key={d} d={`M${540 + d * 96} 622 Q${540 + d * 196} 606 ${540 + d * 292} 684`} fill="none" stroke="#3b1c70" strokeWidth={26} />)}
+
+        {/* beak: open just a crack */}
+        <path d="M484 976 Q540 1000 596 976 Q588 1052 540 1060 Q492 1052 484 976Z" fill="#7c1c2e" strokeWidth={11} /><path d="M506 1034 Q540 1012 574 1034 Q562 1066 540 1070 Q518 1066 506 1034Z" fill="url(#pbill)" strokeWidth={9} />
+        <path d="M540 868 C594 876 618 926 610 972 C590 992 566 990 552 1008 Q540 1026 528 1008 C514 990 490 992 470 972 C462 926 486 876 540 868Z" fill="url(#pbill)" /><path d="M516 898 Q498 916 496 944" stroke="#fff6c8" strokeWidth={13} fill="none" /><path d="M520 926 v10 M560 926 v10" strokeWidth={9} />
+
+        {/* sweat */}
+        <path d="M988 690 q-44 70 0 96 q44 -26 0 -96Z" fill="url(#pdrop)" strokeWidth={10} /><path d="M90 740 q-34 56 0 78 q34 -22 0 -78Z" fill="url(#pdrop)" strokeWidth={10} />
       </g>
 
-      {/* frog: he heard it too */}
-      <g transform="translate(232 1420) rotate(-6)" strokeLinejoin="round" strokeLinecap="round" stroke={INK} strokeWidth={W}>
-        <path d="M-210 640 Q-220 260 -120 130 H120 Q220 260 210 640Z" fill="url(#pfrog)" /><path d="M-130 640 L-96 210 Q0 250 96 210 L130 640Z" fill="#fdfdfb" />
-        {[-1, 1].map((d) => <circle key={d} cx={d * 106} cy={-130} r={92} fill="url(#pfrog)" />)}
-        <path d="M0 -130 C148 -130 226 -62 222 30 C216 144 120 196 0 196 C-120 196 -216 144 -222 30 C-226 -62 -148 -130 0 -130Z" fill="url(#pfrog)" />
-        <path d="M-90 -200 H90 V-90 H-90Z" fill="#84cc50" stroke="none" />{[-1, 1].map((d) => <g key={d}><circle cx={d * 106} cy={-130} r={80} fill="#84cc50" stroke="none" /><circle cx={d * 106} cy={-134} r={68} fill="#fff" strokeWidth={11} /><circle cx={d * 106 + 26} cy={-138} r={25} fill="#17101a" stroke="none" /><circle cx={d * 106 + 34} cy={-148} r={9} fill="#fff" stroke="none" /></g>)}
-        <path d="M-17 -46 v8 M17 -46 v8" strokeWidth={11} />{[-1, 1].map((d) => <ellipse key={d} cx={d * 178} cy={4} rx={26} ry={18} fill="#f0605f" opacity={0.5} stroke="none" />)}
-        <path d="M0 2 C78 2 122 66 132 148 Q66 168 0 168 Q-66 168 -132 148 C-122 66 -78 2 0 2Z" fill="#7c1c2e" /><path d="M-78 158 Q0 96 78 158 Q40 167 0 167 Q-40 167 -78 158Z" fill="#f47c86" stroke="none" />
-        <g transform="translate(0 -216)"><path d="M-84 48 L-98 -44 Q0 -90 98 -44 L84 48 Q0 22 -84 48Z" fill="#fdfdfb" /><path d="M0 -46 V16 M-31 -15 H31" stroke="#e5343f" strokeWidth={21} /></g>
-      </g>
-
-      <text x={540} y={474} fontSize={186} fill="#fff" stroke="#08222a" strokeWidth={36} paintOrder="stroke" strokeLinejoin="round" textAnchor="middle" fontFamily={FONT} fontWeight={700} style={{ filter: "drop-shadow(0 12px 0 rgba(4,20,26,0.6))" }}>পেটে <tspan fill="#ffe03a">কে?</tspan></text>
+      <text x={540} y={490} fontSize={204} fill="#fff" stroke="#0e0733" strokeWidth={40} paintOrder="stroke" strokeLinejoin="round" textAnchor="middle" fontFamily={FONT} fontWeight={700} style={{ filter: "drop-shadow(0 13px 0 rgba(8,4,35,0.65))" }}>পেটে <tspan fill="#ffe03a">কে?</tspan></text>
     </svg>
   </AbsoluteFill>
 );

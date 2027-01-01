@@ -14,13 +14,15 @@ export type AnimalProps = {
   /** draw this arm over the head (a paw at the mouth) */
   over?: "l" | "r";
   shawl?: boolean; hurt?: boolean; cotton?: boolean;
+  /** rabbit: degrees each ear leans out (11 = up, 78 = spread like a kite, 132 = hanging); tied = a cloth holds them down */
+  ear?: number; tied?: boolean;
   behind?: React.ReactNode; front?: React.ReactNode;
 };
 
-const Rod: React.FC<{ d: string; c: string; w: number }> = ({ d, c, w }) => <><path d={d} fill="none" strokeWidth={w + 13} /><path d={d} fill="none" stroke={c} strokeWidth={w} /></>;
+export const Rod: React.FC<{ d: string; c: string; w: number }> = ({ d, c, w }) => <><path d={d} fill="none" strokeWidth={w + 13} /><path d={d} fill="none" stroke={c} strokeWidth={w} /></>;
 
 /* ---------- eyes ---------- */
-const Eyes: React.FC<{ face: Mood; gap: number; r: number; y: number; gaze: number; gazeY: number; blink: boolean; lid: string; iris?: string }> = ({ face, gap, r, y, gaze, gazeY, blink, lid, iris = INK }) => (
+export const Eyes: React.FC<{ face: Mood; gap: number; r: number; y: number; gaze: number; gazeY: number; blink: boolean; lid: string; iris?: string }> = ({ face, gap, r, y, gaze, gazeY, blink, lid, iris = INK }) => (
   <g transform={`translate(0 ${y})`}>
     {[-1, 1].map((d) => {
       if (face === "happy" || blink) return <path key={d} d={face === "happy" ? `M${d * gap - r * 0.8} ${r * 0.3} Q${d * gap} ${-r * 1.1} ${d * gap + r * 0.8} ${r * 0.3}` : `M${d * gap - r * 0.8} 0 Q${d * gap} ${r * 0.5} ${d * gap + r * 0.8} 0`} fill="none" strokeWidth={9} />;
@@ -47,7 +49,7 @@ const Eyes: React.FC<{ face: Mood; gap: number; r: number; y: number; gaze: numb
     })}
   </g>
 );
-const Tear: React.FC<{ x: number; y: number }> = ({ x, y }) => <path d={`M${x} ${y} q-15 24 0 34 q15 -10 0 -34Z`} fill="#8fd6ff" strokeWidth={5} />;
+export const Tear: React.FC<{ x: number; y: number }> = ({ x, y }) => <path d={`M${x} ${y} q-15 24 0 34 q15 -10 0 -34Z`} fill="#8fd6ff" strokeWidth={5} />;
 
 /* ---------- birds ---------- */
 type BirdCfg = { c: string; low: string; belly: string; leg: string; bill: string; head: string; hr: number; hy: number; bw: number; by: number; wing: string };
@@ -59,7 +61,7 @@ const BIRDS: Record<"hen" | "duck" | "titir" | "quail" | "chick" | "duckling", B
   chick: { c: "#ffd23f", low: "#efb01e", belly: "#ffe88c", head: "#ffd23f", leg: "#f08a2c", bill: "#f58a2c", hr: 84, hy: -206, bw: 92, by: -92, wing: "#efb01e" },
   duckling: { c: "#fff0b8", low: "#ecd482", belly: "#fffbe6", head: "#fff0b8", leg: "#ff8a24", bill: "#ff8a24", hr: 82, hy: -212, bw: 90, by: -92, wing: "#ecd482" },
 };
-const Wing: React.FC<{ from: P; to: P; c: string; w: number }> = ({ from, to, c, w }) => {
+export const Wing: React.FC<{ from: P; to: P; c: string; w: number }> = ({ from, to, c, w }) => {
   const dx = to[0] - from[0], dy = to[1] - from[1], L = Math.hypot(dx, dy) || 1, a = (Math.atan2(dy, dx) * 180) / Math.PI;
   return (
     <g transform={`translate(${from[0]} ${from[1]}) rotate(${a})`}>
@@ -68,7 +70,7 @@ const Wing: React.FC<{ from: P; to: P; c: string; w: number }> = ({ from, to, c,
     </g>
   );
 };
-const Bill: React.FC<{ kind: Kind; c: string; m: number; y: number; face: Mood }> = ({ kind, c, m, y, face }) => {
+export const Bill: React.FC<{ kind: Kind; c: string; m: number; y: number; face: Mood }> = ({ kind, c, m, y, face }) => {
   const o = m * 30;
   if (kind === "duck" || kind === "duckling") {
     const k = kind === "duck" ? 1 : 0.8;
@@ -174,13 +176,14 @@ const Mammal: React.FC<AnimalProps & { t: number; blink: boolean }> = (p) => {
           {face === "sad" && <Tear x={58} y={-362} />}
         </>}
         {k === "rabbit" && <>
-          {[-1, 1].map((d) => <g key={d} transform={`rotate(${d * 11} 0 -400)`}><path d={`M${d * 14} -430 Q${d * -2} -590 ${d * 44} -598 Q${d * 92} -590 ${d * 72} -424Z`} fill={b.c} strokeWidth={9} /><path d={`M${d * 30} -440 Q${d * 22} -558 ${d * 46} -566 Q${d * 70} -558 ${d * 58} -436Z`} fill="#f6b9c4" stroke="none" /></g>)}
+          {[-1, 1].map((d) => <g key={d} transform={`rotate(${d * (p.tied ? 134 : p.ear ?? 11)} 0 -400)`}><path d={`M${d * 14} -430 Q${d * -2} -590 ${d * 44} -598 Q${d * 92} -590 ${d * 72} -424Z`} fill={b.c} strokeWidth={9} /><path d={`M${d * 30} -440 Q${d * 22} -558 ${d * 46} -566 Q${d * 70} -558 ${d * 58} -436Z`} fill="#f6b9c4" stroke="none" /></g>)}
           <ellipse cx={0} cy={-368} rx={100} ry={90} fill={b.c} strokeWidth={10} />
           <ellipse cx={0} cy={-328} rx={54} ry={38} fill="#fff" stroke="none" />
           <Eyes face={face} gap={44} r={28} y={-388} gaze={gaze} gazeY={gazeY} blink={blink} lid={b.low} />
           <path d="M-13 -346 Q0 -354 13 -346 Q8 -332 0 -330 Q-8 -332 -13 -346Z" fill="#f0788a" strokeWidth={6} />
           {o > 3 ? <path d={`M-24 -316 H24 Q20 ${-296 + o} 0 ${-294 + o} Q-20 ${-296 + o} -24 -316Z`} fill="#8e2436" strokeWidth={7} /> : <path d={face === "sad" || face === "shock" ? "M-22 -306 Q0 -320 22 -306" : "M-26 -322 Q-12 -304 0 -320 Q12 -304 26 -322"} fill="none" strokeWidth={7} />}
           <path d="M-12 -316 h24 v18 h-24Z M0 -316 v18" fill="#fff" strokeWidth={5} />
+          {p.tied && <><path d="M-98 -404 Q0 -520 98 -404 L112 -372 Q0 -486 -112 -372Z" fill="#f2b632" strokeWidth={8} /><path d="M-104 -376 Q-112 -286 -22 -262 L-16 -282 Q-86 -302 -84 -376Z M104 -376 Q112 -286 22 -262 L16 -282 Q86 -302 84 -376Z" fill="#f2b632" strokeWidth={8} /><path d="M0 -268 L-44 -292 L-46 -240Z M0 -268 L44 -292 L46 -240Z" fill="#f2b632" strokeWidth={8} /><circle cx={0} cy={-267} r={12} fill="#d9951c" strokeWidth={7} />{[[-50, -430], [0, -446], [50, -430]].map(([x, y]) => <circle key={x} cx={x} cy={y} r={7} fill="#fff" stroke="none" />)}</>}
         </>}
       </g>
       {p.over && <Arm d={p.over === "l" ? -1 : 1} to={p.over === "l" ? l : r} c={shawl ? "#7d2248" : b.c} hand={b.hand} />}

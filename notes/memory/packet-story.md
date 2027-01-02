@@ -1,6 +1,6 @@
 ---
 name: packet-story
-description: "\"প্যাকেটটা খুলবেন না\": an unopened dinner set is re-gifted through eight weddings and tells the story itself; idea picked by the user; script v2 (stronger first 30 s) 2027-01-02, design v1 accepted, voices accepted, video v1 (2:39) awaiting verdict"
+description: "\"প্যাকেটটা খুলবেন না\": an unopened dinner set is re-gifted through eight weddings and tells the story itself; idea picked by the user; script v2 (stronger first 30 s) 2027-01-02, design v1 accepted, voices accepted, video v1 (2:39) accepted, thumbnail + SEO 2027-01-03 awaiting verdict"
 metadata:
   type: project
 ---
@@ -21,4 +21,6 @@ Voices needed: packet, বাবা, মা, শিলা, নাসিমা �
 
 **Voices (accepted 2027-01-02):** one eleven_v4 take each in `story/packet/vo/`, about 1,517 credits. Packet = Habib (Mellow and Grounded), বাবা = Sabbir, মা = Farzana, শিলা = Niharika, নাসিমা ভাবি = Shapla, ম্যানেজার = Rafiq, খালু = Hasan (pitch 0.95). `assemble_vo.py` -> `vo_full` 2:26, `lines.json` has every line's start. The shout is three voices together at the start, ভাবি + ম্যানেজার the second time. Long gaps are left for silent pictures (spatula, window, paper, necklace). Video only on the user's word.
 
-**Video v1 (2:39, 2027-01-02, awaiting verdict):** `out/packet/প্যাকেটটা খুলবেন না.mp4`. `story/packet/build.py` (sound; has a synthesized `shehnai()`), `src/videos/packet/Video.tsx` (composition `PacketVideo`), test frames `node story/packet/stills.mjs <seconds>`. Between weddings a short "wrap" shot: card goes in, a new paper closes over. The hook shot (`Leap`) comes back twice: silently when শিলা first cuts, and with the second shout at the small blue packet. Names on the cards: হায়দার, নাসিমা, খালু, কামাল, রতন, শেফালি, লতিফ, ম্যানেজার. Thumbnail + SEO only on the user's word.
+**Video v1 (2:39, accepted 2027-01-03):** `out/packet/প্যাকেটটা খুলবেন না.mp4`. `story/packet/build.py` (sound; has a synthesized `shehnai()`), `src/videos/packet/Video.tsx` (composition `PacketVideo`), test frames `node story/packet/stills.mjs <seconds>`. Between weddings a short "wrap" shot: card goes in, a new paper closes over. The hook shot (`Leap`) comes back twice: silently when শিলা first cuts, and with the second shout at the small blue packet. Names on the cards: হায়দার, নাসিমা, খালু, কামাল, রতন, শেফালি, লতিফ, ম্যানেজার.
+
+**Cover + SEO (2027-01-03, awaiting verdict):** `src/videos/packet/Thumb.tsx` (`PacketThumb`), `out/packet/SEO.md`. শিলা wide-eyed behind the packet, whose gold paper is ripped to show paper under paper; text is the full title, which is also the shouted line. Rejected by my own check: a round hole with curled corners (looked like a rug with paws). Nothing of the necklace in cover or SEO.

@@ -20,3 +20,5 @@ The user, 2026-12-11, after Bondhu v4: the video must **start** with the title "
 - **Before rendering:** check that 0–3 s alone would make someone stay.
 
 Related: [[visual-rules]], [[bondhu-video]], [[low-text-load]].
+
+**2027-01-02:** for [[packet-story]] the user had the "ধুম, ধুম, ধুম" hits removed; it opens on sounds from the scene itself. Do not add the three booms by habit; prefer a sound that belongs to the scene.

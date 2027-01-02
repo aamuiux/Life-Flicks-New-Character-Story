@@ -12,3 +12,5 @@ Engine: nobody opens it, each giver only adds a layer of paper and a card, so it
 Voices needed: packet, বাবা, মা, শিলা, নাসিমা ভাবি, ম্যানেজার, খালু (one line).
 
 **Why:** the user wants relatable, everyday situations. **How to apply:** design only on the user's word; do not let the narrator hint at the necklace before the end.
+
+**Opening sound (user, 2027-01-02):** "ধুম, ধুম, ধুম! bepar ta bad daw na": no boom hits in this story. It opens on wedding shehnai, the scissors snip, the music stops dead, then everyone shouts. Said about this script; whether it also holds for later stories is not stated, see [[first-3s-hook]].

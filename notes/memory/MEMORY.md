@@ -34,3 +34,4 @@
 - [No repeated pattern](no-repeated-pattern.md) — every new story needs a new plot, template and structure (2027-01-01); 8-point check in WRITER_GUIDE section 9
 - [Pete Kotha (পেটে কে কথা বলে) story](pete-kotha-story.md) — owl swollen by unsaid words, doctor's room, no narrator, first story in a new structure; video v1 (2:28) accepted, final cover "এটা বলা যাবে না!" accepted + SEO delivered 2027-01-02; story finished
 - [Kiser Line (কিসের লাইন) story](kiser-line-story.md) — 4 km queue nobody knows the reason for, live TV report from tail to head, human characters; script, design + voices accepted; video v1 (2:44) 2027-01-02, awaiting verdict
+- [Ordhek Coat (অর্ধেক কোট) story](ordhek-coat-story.md) — asked for as "like Dorji Mama, relatable": interview in a studio coat with no back; script v1 2027-01-02, awaiting verdict

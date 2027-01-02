@@ -1,6 +1,6 @@
 ---
 name: packet-story
-description: "\"প্যাকেটটা খুলবেন না\": an unopened dinner set is re-gifted through eight weddings and tells the story itself; idea picked by the user; script v2 (stronger first 30 s) 2027-01-02, design v1 accepted, voices accepted, video v1 (2:39) accepted, thumbnail + SEO 2027-01-03 awaiting verdict"
+description: "\"প্যাকেটটা খুলবেন না\": an unopened dinner set is re-gifted through eight weddings and tells the story itself; idea picked by the user; script v2 (stronger first 30 s) 2027-01-02, design v1 accepted, voices accepted, video v1 (2:39) accepted, thumbnail v2 accepted + SEO delivered 2027-01-03; story finished"
 metadata:
   type: project
 ---
@@ -23,4 +23,4 @@ Voices needed: packet, বাবা, মা, শিলা, নাসিমা �
 
 **Video v1 (2:39, accepted 2027-01-03):** `out/packet/প্যাকেটটা খুলবেন না.mp4`. `story/packet/build.py` (sound; has a synthesized `shehnai()`), `src/videos/packet/Video.tsx` (composition `PacketVideo`), test frames `node story/packet/stills.mjs <seconds>`. Between weddings a short "wrap" shot: card goes in, a new paper closes over. The hook shot (`Leap`) comes back twice: silently when শিলা first cuts, and with the second shout at the small blue packet. Names on the cards: হায়দার, নাসিমা, খালু, কামাল, রতন, শেফালি, লতিফ, ম্যানেজার.
 
-**Cover + SEO (2027-01-03, awaiting verdict):** `src/videos/packet/Thumb.tsx` (`PacketThumb`), `out/packet/SEO.md`. v2: the packet alone, red bow on top, gold paper ripped from the top right corner to show paper under paper (v1 had শিলা's face behind it; the user had her taken out); text is the full title, which is also the shouted line. Rejected by my own check: a round hole with curled corners (looked like a rug with paws), a centred rip under the bow (looked like a face with a moustache). Nothing of the necklace in cover or SEO.
+**Cover + SEO (cover v2 accepted 2027-01-03):** `src/videos/packet/Thumb.tsx` (`PacketThumb`), `out/packet/SEO.md`. v2: the packet alone, red bow on top, gold paper ripped from the top right corner to show paper under paper (v1 had শিলা's face behind it; the user had her taken out); text is the full title, which is also the shouted line. Rejected by my own check: a round hole with curled corners (looked like a rug with paws), a centred rip under the bow (looked like a face with a moustache). Nothing of the necklace in cover or SEO.

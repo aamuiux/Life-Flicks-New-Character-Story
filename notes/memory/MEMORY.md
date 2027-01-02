@@ -36,3 +36,4 @@
 - [Kiser Line (কিসের লাইন) story](kiser-line-story.md) — 4 km queue nobody knows the reason for, live TV report from tail to head, human characters; script, design + voices accepted; video v1 (2:44) 2027-01-02, awaiting verdict
 - [Ordhek Coat (অর্ধেক কোট) story](ordhek-coat-story.md) — asked for as "like Dorji Mama, relatable": interview in a studio coat with no back; script v1 REJECTED 2027-01-02, need not be a tailor; three short ideas offered instead
 - [Packet (প্যাকেটটা খুলবেন না) story](packet-story.md) — re-gifted unopened dinner set tells its own story; idea picked by the user from three; script v2 2027-01-02 (no boom hits, stronger first 30 s) , design + voices accepted; video v1 (2:39) accepted; final cover (packet alone, no person) accepted + SEO delivered 2027-01-03; story finished
+- [Story ideas 2027-01-03](story-ideas-2027-01-03.md) — three short ideas offered (on the way / the goodbye / the dripping tap); script only the one the user picks

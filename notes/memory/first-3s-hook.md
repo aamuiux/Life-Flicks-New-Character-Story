@@ -22,3 +22,5 @@ The user, 2026-12-11, after Bondhu v4: the video must **start** with the title "
 Related: [[visual-rules]], [[bondhu-video]], [[low-text-load]].
 
 **2027-01-02:** for [[packet-story]] the user had the "ধুম, ধুম, ধুম" hits removed; it opens on sounds from the scene itself. Do not add the three booms by habit; prefer a sound that belongs to the scene.
+
+**First 30 s too (2027-01-02):** the user checks the whole first 30 s, not only the first 3. Raise the big question aloud by about 7 s, give the premise by about 13 s, land the first big laugh before 30 s, and never follow the hook with calm backstory.

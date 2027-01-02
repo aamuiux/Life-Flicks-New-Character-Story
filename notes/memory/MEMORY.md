@@ -5,7 +5,7 @@
 - [Low text load](low-text-load.md) — no running bottom captions; labels fade after ~2.5 s; keep music/SFX ≥10 dB under voice
 - [Visual rules](visual-rules.md) — NO "অদ্ভুত" in new titles (2026-12-25), clean covers, opening matches the cover, no repeated text, labels once, contrast, no empty screens, short montages, avatars for named people, avatar outro
 - [Hind Siliguri font](font-hind-siliguri.md) — use for all Bengali text in this project; loader in src/videos/dorji/font.ts
-- [First 3 s hook](first-3s-hook.md) — open every reel with the title/trigger line itself, spoken + on screen, within 1–2 s; mystery stories: suspense hit sound first, then voice
+- [First 3 s hook](first-3s-hook.md) — open every reel with the title/trigger line itself, spoken + on screen, within 1–2 s; mystery stories: suspense hit sound first, then voice; no habitual "ধুম ধুম ধুম", and the whole first 30 s must hold (2027-01-02)
 - [Minimal credits](minimal-credits.md) — 1 ElevenLabs take only; least tokens/credits for best output
 - [Self-audit before sending](self-audit.md) — contact-sheet the whole render and fix all weak screens myself before sending
 - [Muri (জব্বার মামার অদ্ভুত ভাঙা মুড়ি) video](muri-video.md) — v1 2026-12-11; per-character ElevenLabs voices, one take each
@@ -35,4 +35,4 @@
 - [Pete Kotha (পেটে কে কথা বলে) story](pete-kotha-story.md) — owl swollen by unsaid words, doctor's room, no narrator, first story in a new structure; video v1 (2:28) accepted, final cover "এটা বলা যাবে না!" accepted + SEO delivered 2027-01-02; story finished
 - [Kiser Line (কিসের লাইন) story](kiser-line-story.md) — 4 km queue nobody knows the reason for, live TV report from tail to head, human characters; script, design + voices accepted; video v1 (2:44) 2027-01-02, awaiting verdict
 - [Ordhek Coat (অর্ধেক কোট) story](ordhek-coat-story.md) — asked for as "like Dorji Mama, relatable": interview in a studio coat with no back; script v1 REJECTED 2027-01-02, need not be a tailor; three short ideas offered instead
-- [Packet (প্যাকেটটা খুলবেন না) story](packet-story.md) — re-gifted unopened dinner set tells its own story; idea picked by the user from three; script v1 2027-01-02, awaiting verdict
+- [Packet (প্যাকেটটা খুলবেন না) story](packet-story.md) — re-gifted unopened dinner set tells its own story; idea picked by the user from three; script v2 2027-01-02 (no boom hits, stronger first 30 s), next = design

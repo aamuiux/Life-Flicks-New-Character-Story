@@ -1,6 +1,6 @@
 ---
 name: packet-story
-description: "\"প্যাকেটটা খুলবেন না\": an unopened dinner set is re-gifted through eight weddings and tells the story itself; idea picked by the user; script v2 (stronger first 30 s) 2027-01-02, design v1 made, awaiting verdict"
+description: "\"প্যাকেটটা খুলবেন না\": an unopened dinner set is re-gifted through eight weddings and tells the story itself; idea picked by the user; script v2 (stronger first 30 s) 2027-01-02, design v1 accepted, voices made, awaiting verdict"
 metadata:
   type: project
 ---
@@ -17,4 +17,6 @@ Voices needed: packet, বাবা, মা, শিলা, নাসিমা �
 
 **First 30 s (v2, accepted by the user 2027-01-02):** they asked whether the first 30 s was a strong hook; 0:11-0:31 was slack backstory. Now: shout at 0:00, "কেন? ভেতরে কী?" by 0:07, the premise by 0:13, the first big laugh (ভাবি's lie) inside 30 s.
 
-**Design v1 (2027-01-02, awaiting verdict):** `src/videos/packet/{chars,set,Sheet}.tsx`, sheets `out/packet/PacketSheet1-3.png`, rendered by `node story/packet/sheets.mjs`. The packet has no face: its bow shows the mood (`mood` 1 perky, 0 drooping). `Packet n=1..8` = number of papers (size grows; `PAPERS` order red father, blue ভাবি, green খালু ... gold manager). শিলা's `neck`: bare / flower / gold. মা wears the key bunch. Once the necklace is on, the tin must be drawn `empty`.
+**Design v1 (accepted 2027-01-02):** `src/videos/packet/{chars,set,Sheet}.tsx`, sheets `out/packet/PacketSheet1-3.png`, rendered by `node story/packet/sheets.mjs`. The packet has no face: its bow shows the mood (`mood` 1 perky, 0 drooping). `Packet n=1..8` = number of papers (size grows; `PAPERS` order red father, blue ভাবি, green খালু ... gold manager). শিলা's `neck`: bare / flower / gold. মা wears the key bunch. Once the necklace is on, the tin must be drawn `empty`.
+
+**Voices (2027-01-02, awaiting verdict):** one eleven_v4 take each in `story/packet/vo/`, about 1,517 credits. Packet = Habib (Mellow and Grounded), বাবা = Sabbir, মা = Farzana, শিলা = Niharika, নাসিমা ভাবি = Shapla, ম্যানেজার = Rafiq, খালু = Hasan (pitch 0.95). `assemble_vo.py` -> `vo_full` 2:26, `lines.json` has every line's start. The shout is three voices together at the start, ভাবি + ম্যানেজার the second time. Long gaps are left for silent pictures (spatula, window, paper, necklace). Video only on the user's word.

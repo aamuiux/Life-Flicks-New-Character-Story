@@ -33,7 +33,7 @@ const Live: React.FC = () => <g {...J}><rect x={60} y={600} width={250} height={
 const snake = (z: number) => 560 - (400 * Math.cos(Math.log(z) * 2.9)) / Math.pow(z, 0.16);
 
 const Hook: React.FC = () => (
-  <g><Country h={800} road={false} /><Queue h={800} near={1800} size={560} at={snake} z0={1.12} z1={16} far={1.22} gap={0.36} /><Dots pts={[[330, 862], [620, 842], [760, 816], [560, 796], [440, 744], [385, 716], [405, 690]]} r={6} /><Rubina x={800} y={1900} s={1.42} face="shock" mouth={0.8} gaze={-0.3} /><Big y={290} size={150} fill="#fff">কিসের</Big><Big y={520} size={216}>লাইন</Big><Big y={290} size={150} fill="#fff" line={0}>কিসের</Big><Live /></g>
+  <g><Country h={800} road={false} top={false} /><Queue h={800} near={1800} size={560} at={snake} z0={1.12} z1={16} far={1.22} gap={0.36} /><Dots pts={[[330, 862], [620, 842], [760, 816], [560, 796], [440, 744], [385, 716], [405, 690]]} r={6} /><Rubina x={800} y={1900} s={1.42} face="shock" mouth={0.8} gaze={-0.3} /><Big y={290} size={150} fill="#fff">কিসের</Big><Big y={520} size={216}>লাইন</Big><Big y={290} size={150} fill="#fff" line={0}>কিসের</Big><Live /></g>
 );
 const Tail: React.FC = () => (
   <g><Country h={880} river={false} /><Hut x={170} y={1010} s={0.8} /><Palm x={350} y={1000} s={0.72} /><Queue h={880} near={1800} size={760} at={(z) => 1180 - 640 / z} z0={1.45} z1={60} gap={0.3} seed={2} /><BagMan x={600} y={1800} s={1.4} face="flat" gaze={-0.7} /><Rubina x={205} y={1870} s={1.3} face="talk" mouth={0.4} gaze={0.9} /></g>

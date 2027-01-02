@@ -1,20 +1,21 @@
 // Places of "কিসের লাইন": the open country the queue crosses, the queue itself in perspective, the shut shop, the broker's stand, the wedding gate, a long row of feet.
 import React from "react";
-import { INK, Look, P, Pose } from "../dorji/chars";
+import { Face, INK, Look, P, Pose } from "../dorji/chars";
 import { CROWD, J, Person, Shoe, Tx } from "./chars";
 
 export type Sky = "day" | "dusk";
 const SKY = { day: ["#4fb3ee", "#c9efff"], dusk: ["#4a2f7a", "#ffae6a"] };
 const LAND = { day: ["#9fd873", "#6fbd57", "#4d9e4a", "#ecd0a0"], dusk: ["#a7794f", "#7f5f45", "#5d4a3e", "#d9a070"] };
 /** open country; `h` is the horizon */
-export const Country: React.FC<{ sky?: Sky; h?: number; road?: boolean; river?: boolean }> = ({ sky = "day", h = 820, road = true, river = true }) => {
+export const Country: React.FC<{ sky?: Sky; h?: number; road?: boolean; river?: boolean; /** high clouds and birds; off where a title stands */ top?: boolean; sun?: boolean }> = ({ sky = "day", h = 820, road = true, river = true, top = true, sun = true }) => {
   const id = `ksky-${sky}`, [a, b, c, r] = LAND[sky];
   return (
     <g {...J}>
       <defs><linearGradient id={id} x1={0} y1={0} x2={0} y2={1}><stop offset="0" stopColor={SKY[sky][0]} /><stop offset="1" stopColor={SKY[sky][1]} /></linearGradient></defs>
       <rect x={-60} y={-60} width={1200} height={h + 80} fill={`url(#${id})`} stroke="none" />
-      <circle cx={sky === "day" ? 860 : 540} cy={sky === "day" ? 560 : h - 60} r={sky === "day" ? 74 : 150} fill={sky === "day" ? "#ffe14a" : "#ffe08a"} strokeWidth={sky === "day" ? 9 : 0} stroke={sky === "day" ? INK : "none"} />
+      {sun && <circle cx={sky === "day" ? 860 : 540} cy={sky === "day" ? 560 : h - 60} r={sky === "day" ? 74 : 150} fill={sky === "day" ? "#ffe14a" : "#ffe08a"} strokeWidth={sky === "day" ? 9 : 0} stroke={sky === "day" ? INK : "none"} />}
       {(sky === "day" ? [[640, 690, 0.7], [960, 330, 0.62]] : [[120, 640, 0.7], [960, 590, 0.62]]).map(([x, y, s]) => <path key={x} transform={`translate(${x} ${y}) scale(${s})`} d="M-96 20 Q-104 -22 -62 -24 Q-44 -66 0 -50 Q44 -74 62 -28 Q108 -26 98 20Z" fill={sky === "day" ? "#fff" : "#ffc9a0"} strokeWidth={8} />)}
+      {top && <>{([[210, 330, 1.25], [700, 190, 0.95]] as const).map(([x, y, s]) => <path key={x} transform={`translate(${x} ${y}) scale(${s})`} d="M-130 24 Q-142 -18 -96 -26 Q-78 -74 -24 -62 Q14 -98 58 -62 Q112 -70 118 -22 Q150 -12 138 24Z" fill={sky === "day" ? "#fff" : "#c98aa0"} strokeWidth={8} />)}{[[470, 400], [560, 450], [420, 480]].map(([x, y]) => <path key={x} d={`M${x - 34} ${y - 12} Q${x - 14} ${y - 26} ${x} ${y} Q${x + 14} ${y - 26} ${x + 34} ${y - 12}`} strokeWidth={9} fill="none" />)}</>}
       <path d={`M-60 ${h + 30} Q90 ${h - 150} 260 ${h - 40} Q400 ${h - 190} 590 ${h - 50} Q760 ${h - 170} 900 ${h - 40} Q1010 ${h - 120} 1140 ${h - 10} V${h + 60} H-60Z`} fill={c} strokeWidth={8} />
       <rect x={-60} y={h} width={1200} height={2100 - h} fill={a} stroke="none" /><path d={`M-60 ${h} H1140`} strokeWidth={8} />
       <path d={`M-60 ${h + 130} Q300 ${h + 90} 1140 ${h + 180} V2100 H-60Z`} fill={b} stroke="none" opacity={0.55} />
@@ -29,10 +30,10 @@ export const Palm: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s =
 /* ---------- the queue ---------- */
 const TOPS = ["#4f8fd6", "#e0304e", "#3bb273", "#f0a83c", "#8a5ad0", "#ff8a5c", "#1fa8a0", "#ffd34a", "#f4f4f4"], BOT = ["#363c4c", "#f2ede0", "#c9573a", "#4d8a6a", "#8a5ad0"], SKN = ["#c98b55", "#dca36c", "#b97c4a", "#e6ae78"];
 /** someone far away; `s` is the height in px */
-const Mini: React.FC<{ x: number; y: number; s: number; i: number }> = ({ x, y, s, i }) => {
+const Mini: React.FC<{ x: number; y: number; s: number; i: number; frame?: number; wow?: boolean }> = ({ x, y, s, i, frame = 0, wow }) => {
   const k = s / 100, c = TOPS[(i * 5) % 9], sk = SKN[(i * 3) % 4], woman = i % 3 === 1, w = s > 34 ? 5 : s > 16 ? 7 : 9;
   return (
-    <g transform={`translate(${x} ${y}) scale(${k})`} {...J} strokeWidth={w}>
+    <g transform={`translate(${x} ${y}) rotate(${Math.sin(frame / 34 + i * 1.7) * 2.2}) scale(${k} ${k * (wow ? 1.08 : 1)})`} {...J} strokeWidth={w}>
       {woman ? <path d="M-16 -58 L-21 0 H21 L16 -58Z" fill={c} /> : <path d="M-15 -34 V0 H-2 V-26 H2 V0 H15 V-34Z" fill={BOT[i % 5]} />}
       <path d="M-18 -60 Q0 -68 18 -60 L17 -28 H-17Z" fill={c} /><circle cy={-79} r={20} fill={woman ? c : sk} />
       {woman ? <circle cy={-77} r={13} fill={sk} strokeWidth={s > 34 ? 3 : 0} /> : <path d="M-20 -80 Q-16 -102 0 -101 Q16 -102 20 -80 Q0 -92 -20 -80Z" fill="#2a2630" strokeWidth={3} />}
@@ -41,17 +42,17 @@ const Mini: React.FC<{ x: number; y: number; s: number; i: number }> = ({ x, y, 
   );
 };
 /** people standing on a curve that runs to the horizon. z = 1 is nearest. `at(z)` gives the x; size and y follow from z */
-export const Queue: React.FC<{ h: number; near: number; size: number; at: (z: number) => number; z0?: number; z1?: number; gap?: number; far?: number; frame?: number; rigFrom?: number; seed?: number; gaze?: number; children?: React.ReactNode }> = ({ h, near, size, at, z0 = 1, z1 = 60, gap = 0.34, far = 1, frame = 30, rigFrom = 230, seed = 0, gaze = 0.6 }) => {
+export const Queue: React.FC<{ h: number; near: number; size: number; at: (z: number) => number; z0?: number; z1?: number; gap?: number; far?: number; frame?: number; rigFrom?: number; seed?: number; gaze?: number; max?: number; face?: Face; children?: React.ReactNode }> = ({ h, near, size, at, z0 = 1, z1 = 60, gap = 0.34, far = 1, frame = 30, rigFrom = 230, seed = 0, gaze = 0.6, max = 260, face }) => {
   const L: { x: number; y: number; s: number }[] = []; let z = z0, px = -1e6, py = 0;
-  while (z < z1 && L.length < 260) { const s = size / Math.pow(z, far), x = at(z), y = h + (near - h) / z; if (Math.hypot(x - px, (y - py) * 1.4) >= Math.max(3.4, s * gap)) { L.push({ x, y, s }); px = x; py = y; } z *= 1.006; }
-  return <g>{L.map((q, i) => ({ ...q, i })).reverse().map(({ x, y, s, i }) => s > rigFrom ? <Person key={i} look={CROWD[(i + seed) % CROWD.length]} x={x} y={y} s={s / 545} seed={i + seed + 3} frame={frame} gaze={gaze} face={(["flat", "smile", "sleepy", "flat", "smile"] as const)[(i + seed) % 5]} /> : <Mini key={i} x={x} y={y} s={s} i={i + seed} />)}</g>;
+  while (z < z1 && L.length < max) { const s = size / Math.pow(z, far), x = at(z), y = h + (near - h) / z; if (Math.hypot(x - px, (y - py) * 1.4) >= Math.max(3.4, s * gap)) { L.push({ x, y, s }); px = x; py = y; } z *= 1.006; }
+  return <g>{L.map((q, i) => ({ ...q, i })).reverse().map(({ x, y, s, i }) => s > rigFrom ? <Person key={i} look={CROWD[(i + seed) % CROWD.length]} x={x} y={y} s={s / 545} seed={i + seed + 3} frame={frame} gaze={gaze} face={face ?? (["flat", "smile", "sleepy", "flat", "smile"] as const)[(i + seed) % 5]} /> : <Mini key={i} x={x} y={y} s={s} i={i + seed} frame={frame} wow={face === "shock"} />)}</g>;
 };
 
 /** the queue going on over the hills: tiny heads along a path */
 export const Dots: React.FC<{ pts: P[]; r?: number }> = ({ pts, r = 7 }) => <g>{pts.slice(1).flatMap((b, j) => { const a = pts[j], n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / (r * 1.75)); return Array.from({ length: n }, (_, i) => { const u = i / n, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u; return <g key={`${j}-${i}`}><path d={`M${x - r * 0.7} ${y + r * 2} V${y + r * 0.4} H${x + r * 0.7} V${y + r * 2}Z`} fill={TOPS[(i * 5 + j) % 9]} stroke={INK} strokeWidth={2.5} /><circle cx={x} cy={y} r={r * 0.72} fill="#3a2a2a" /></g>; }); })}</g>;
 
 /* ---------- the head of the queue ---------- */
-const Web: React.FC<{ x: number; y: number; s?: number; r?: number }> = ({ x, y, s = 1, r = 0 }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} stroke="#fff" strokeWidth={5} fill="none" opacity={0.85}><path d="M0 0 L150 0 M0 0 L138 62 M0 0 L98 112 M0 0 L40 146 M0 0 L0 152 M50 0 Q50 20 46 21 Q40 36 33 37 Q24 46 13 48 Q6 50 0 50 M100 0 Q100 36 92 42 Q82 66 65 75 Q46 92 27 97 Q12 100 0 101 M146 2 Q146 50 134 60 Q120 96 96 109 Q66 136 40 142 Q16 148 0 148" /></g>;
+export const Web: React.FC<{ x: number; y: number; s?: number; r?: number }> = ({ x, y, s = 1, r = 0 }) => <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`} stroke="#fff" strokeWidth={5} fill="none" opacity={0.85}><path d="M0 0 L150 0 M0 0 L138 62 M0 0 L98 112 M0 0 L40 146 M0 0 L0 152 M50 0 Q50 20 46 21 Q40 36 33 37 Q24 46 13 48 Q6 50 0 50 M100 0 Q100 36 92 42 Q82 66 65 75 Q46 92 27 97 Q12 100 0 101 M146 2 Q146 50 134 60 Q120 96 96 109 Q66 136 40 142 Q16 148 0 148" /></g>;
 /** the old shop. open 0..1; web: the sign is still hidden */
 export const Shop: React.FC<{ x?: number; y?: number; open?: number; web?: boolean; children?: React.ReactNode }> = ({ x = 540, y = 1560, open = 0, web = true, children }) => (
   <g transform={`translate(${x} ${y})`} {...J}>

@@ -107,9 +107,9 @@ export const Rubina: React.FC<K> = ({ pose, shoes = ["ok", "ok"], front, ...p })
     <Lashes face={p.face} /><Ear /><path d="M-34 -328 L-8 -232 L18 -328" stroke="#3f8fd0" strokeWidth={8} fill="none" /><g {...J}><rect x={-38} y={-236} width={60} height={42} rx={7} fill="#fff" strokeWidth={6} /><path d="M-26 -214 h36" stroke="#e0304e" strokeWidth={9} /></g>
     {withProp(LINE.rubina, q.r, <Mic at={[0, -24]} />)}<Hand at={out(q.r, LINE.rubina)} c={LINE.rubina.skin} />{front}</g>} />;
 };
-export const BagMan: React.FC<K> = ({ pose, front, ...p }) => {
+export const BagMan: React.FC<K & { finger?: boolean }> = ({ pose, front, finger = true, ...p }) => {
   const q = pose ?? { ...POINT.r, l: [-118, -170] as P };
-  return <Person {...p} point="r" look={LINE.bag} pose={q} front={<g>{withProp(LINE.bag, q.l, <FishBag at={[-8, 34]} s={0.92} />)}<Hand at={out(q.l, LINE.bag)} c={LINE.bag.skin} />{front}</g>} />;
+  return <Person {...p} point={finger ? "r" : undefined} look={LINE.bag} pose={q} front={<g>{withProp(LINE.bag, q.l, <FishBag at={[-8, 34]} s={0.92} />)}<Hand at={out(q.l, LINE.bag)} c={LINE.bag.skin} />{front}</g>} />;
 };
 export const Khala: React.FC<K & { sack?: boolean }> = ({ pose, sack = true, front, ...p }) => {
   const q = pose ?? { l: [-62, -196] as P, le: [-140, -220] as P, r: [62, -196] as P, re: [140, -220] as P };

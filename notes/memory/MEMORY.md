@@ -33,4 +33,4 @@
 - [Manush Chenar Golpo series](manush-chenar-series.md) — 5-episode fable trial; fixed parts of every episode; scripts 3-5 (monkey, crow, owl) v1 are on the old fixed template, do NOT produce as they are
 - [No repeated pattern](no-repeated-pattern.md) — every new story needs a new plot, template and structure (2027-01-01); 8-point check in WRITER_GUIDE section 9
 - [Pete Kotha (পেটে কে কথা বলে) story](pete-kotha-story.md) — owl swollen by unsaid words, doctor's room, no narrator, first story in a new structure; video v1 (2:28) accepted, final cover "এটা বলা যাবে না!" accepted + SEO delivered 2027-01-02; story finished
-- [Kiser Line (কিসের লাইন) story](kiser-line-story.md) — 4 km queue nobody knows the reason for, live TV report from tail to head, human characters; script + design accepted, voices (2:35) 2027-01-02, awaiting verdict
+- [Kiser Line (কিসের লাইন) story](kiser-line-story.md) — 4 km queue nobody knows the reason for, live TV report from tail to head, human characters; script, design + voices accepted; video v1 (2:44) 2027-01-02, awaiting verdict

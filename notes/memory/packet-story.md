@@ -1,6 +1,6 @@
 ---
 name: packet-story
-description: "\"প্যাকেটটা খুলবেন না\": an unopened dinner set is re-gifted through eight weddings and tells the story itself; idea picked by the user; script v2 (stronger first 30 s) 2027-01-02, design v1 accepted, voices made, awaiting verdict"
+description: "\"প্যাকেটটা খুলবেন না\": an unopened dinner set is re-gifted through eight weddings and tells the story itself; idea picked by the user; script v2 (stronger first 30 s) 2027-01-02, design v1 accepted, voices accepted, video v1 (2:39) awaiting verdict"
 metadata:
   type: project
 ---
@@ -19,4 +19,6 @@ Voices needed: packet, বাবা, মা, শিলা, নাসিমা �
 
 **Design v1 (accepted 2027-01-02):** `src/videos/packet/{chars,set,Sheet}.tsx`, sheets `out/packet/PacketSheet1-3.png`, rendered by `node story/packet/sheets.mjs`. The packet has no face: its bow shows the mood (`mood` 1 perky, 0 drooping). `Packet n=1..8` = number of papers (size grows; `PAPERS` order red father, blue ভাবি, green খালু ... gold manager). শিলা's `neck`: bare / flower / gold. মা wears the key bunch. Once the necklace is on, the tin must be drawn `empty`.
 
-**Voices (2027-01-02, awaiting verdict):** one eleven_v4 take each in `story/packet/vo/`, about 1,517 credits. Packet = Habib (Mellow and Grounded), বাবা = Sabbir, মা = Farzana, শিলা = Niharika, নাসিমা ভাবি = Shapla, ম্যানেজার = Rafiq, খালু = Hasan (pitch 0.95). `assemble_vo.py` -> `vo_full` 2:26, `lines.json` has every line's start. The shout is three voices together at the start, ভাবি + ম্যানেজার the second time. Long gaps are left for silent pictures (spatula, window, paper, necklace). Video only on the user's word.
+**Voices (accepted 2027-01-02):** one eleven_v4 take each in `story/packet/vo/`, about 1,517 credits. Packet = Habib (Mellow and Grounded), বাবা = Sabbir, মা = Farzana, শিলা = Niharika, নাসিমা ভাবি = Shapla, ম্যানেজার = Rafiq, খালু = Hasan (pitch 0.95). `assemble_vo.py` -> `vo_full` 2:26, `lines.json` has every line's start. The shout is three voices together at the start, ভাবি + ম্যানেজার the second time. Long gaps are left for silent pictures (spatula, window, paper, necklace). Video only on the user's word.
+
+**Video v1 (2:39, 2027-01-02, awaiting verdict):** `out/packet/প্যাকেটটা খুলবেন না.mp4`. `story/packet/build.py` (sound; has a synthesized `shehnai()`), `src/videos/packet/Video.tsx` (composition `PacketVideo`), test frames `node story/packet/stills.mjs <seconds>`. Between weddings a short "wrap" shot: card goes in, a new paper closes over. The hook shot (`Leap`) comes back twice: silently when শিলা first cuts, and with the second shout at the small blue packet. Names on the cards: হায়দার, নাসিমা, খালু, কামাল, রতন, শেফালি, লতিফ, ম্যানেজার. Thumbnail + SEO only on the user's word.

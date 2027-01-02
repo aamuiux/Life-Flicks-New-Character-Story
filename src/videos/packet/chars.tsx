@@ -75,7 +75,7 @@ export const Packet: React.FC<At & { n?: number; mood?: number; sway?: number; b
 /** a torn piece of paper i (0..7) on the floor or in the air */
 export const Scrap: React.FC<At & { i: number }> = ({ i, ...p }) => <g transform={tf(p)} {...J}><path d="M-92 -30 L-50 -56 L-28 -38 L10 -62 L44 -40 L96 -46 L78 2 L100 34 L40 30 L12 52 L-30 34 L-84 44 L-70 6Z" fill={PAPERS[i].c} strokeWidth={8} /><path d="M44 -40 L96 -46 L78 2 Q46 -4 44 -40Z" fill="#fff" strokeWidth={6} />{[[-54, 6], [-12, -18], [20, 12]].map(([x, y]) => PAPERS[i].p === "star" ? <path key={x} transform={`translate(${x} ${y})`} d={star(13)} fill={PAPERS[i].d} stroke="none" /> : <circle key={x} cx={x} cy={y} r={9} fill={PAPERS[i].d} stroke="none" />)}</g>;
 /** a greeting card that fell out */
-export const Slip: React.FC<At & { c?: string; children?: string }> = ({ c = "#e0304e", children, ...p }) => <g transform={tf(p)} {...J}><path d="M-92 -56 H92 V56 H-92Z" fill="#fffdf2" strokeWidth={8} /><path d="M-78 -42 H78 V42 H-78Z" stroke={c} strokeWidth={5} fill="none" />{children ? <Tx y={17} size={46}>{children}</Tx> : <path d="M-48 -12 H48 M-48 14 H20" stroke="#8a93b0" strokeWidth={9} />}</g>;
+export const Slip: React.FC<At & { c?: string; children?: string }> = ({ c = "#e0304e", children, ...p }) => <g transform={tf(p)} {...J}><path d="M-92 -56 H92 V56 H-92Z" fill="#fffdf2" strokeWidth={8} /><path d="M-78 -42 H78 V42 H-78Z" stroke={c} strokeWidth={5} fill="none" />{children ? <Tx y={children.length > 7 ? 12 : 17} size={children.length > 7 ? 35 : 46}>{children}</Tx> : <path d="M-48 -12 H48 M-48 14 H20" stroke="#8a93b0" strokeWidth={9} />}</g>;
 
 /* ---------- what is inside ---------- */
 /** a plate seen from the front, 200 wide */

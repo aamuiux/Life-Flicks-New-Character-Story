@@ -41,6 +41,7 @@ import { PeteVideo, PETE_FRAMES } from "./videos/pete/Video";
 import { PeteSheet1, PeteSheet2, PeteSheet3 } from "./videos/pete/Sheet";
 import { LineVideo, LINE_FRAMES } from "./videos/line/Video";
 import { LineSheet1, LineSheet2, LineSheet3 } from "./videos/line/Sheet";
+import { PacketVideo, PACKET_FRAMES } from "./videos/packet/Video";
 import { PacketSheet1, PacketSheet2, PacketSheet3 } from "./videos/packet/Sheet";
 import { PeteThumb } from "./videos/pete/Thumb";
 import { AponSheet1, AponSheet2, AponSheet3 } from "./videos/apon/Sheet";
@@ -79,6 +80,7 @@ export const Root: React.FC = () => (
     <Still id="LineSheet1" component={LineSheet1} width={1080} height={1920} />
     <Still id="LineSheet2" component={LineSheet2} width={1080} height={1920} />
     <Still id="LineSheet3" component={LineSheet3} width={1080} height={1920} />
+    <Composition id="PacketVideo" component={PacketVideo} durationInFrames={PACKET_FRAMES} fps={60} width={1080} height={1920} />
     <Still id="PacketSheet1" component={PacketSheet1} width={1080} height={1920} />
     <Still id="PacketSheet2" component={PacketSheet2} width={1080} height={1920} />
     <Still id="PacketSheet3" component={PacketSheet3} width={1080} height={1920} />
